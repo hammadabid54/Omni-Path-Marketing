@@ -78,7 +78,7 @@ export const mangoolsPricing: ReviewArticle = {
 
     { type: "p", text: "Mangools historically offered AppSumo lifetime deals at lower tiers. As of Sept 2026, the official lifetime deal is not actively promoted. The 2026 combo plans bundle [AI Search Watcher PRO](https://mangools.com/ai-search-watcher/) at no extra cost, which adds GEO-tracking value at zero additional price." },
 
-    { type: "p", text: "For an agency committed to Mangools, the Agency plan at $97.70/mo ($1,172.40/yr) is the right ceiling. Above that, you'd be better served by a layered stack with [Semrush Pro+](https://www.semrush.com/pricing/seo-ai-search/) at $248.17/mo or [SE Ranking Growth + Agency Pack](https://seranking.com/subscription.html) at $292.20/mo added." },
+    { type: "p", text: "For an agency committed to Mangools, the Agency plan at $97.70/mo ($1,172.40/yr) is the right ceiling. Above that, you'd be better served by a layered stack with [Semrush Pro+](https://www.semrush.com/pricing/seo-ai-search/) at $117.33/mo or [SE Ranking Growth + Agency Pack](https://seranking.com/subscription.html) at $292.20/mo added." },
 
     { type: "h2", text: "Year-2 renewal math" },
 
@@ -156,7 +156,7 @@ export const mangoolsPricing: ReviewArticle = {
       },
       {
         q: "Is Mangools cheaper than Semrush?",
-        a: "Yes, meaningfully. Mangools Premium at $52.70/mo annual vs Semrush Pro+ at $248.17/mo annual is roughly 4.7x cheaper. The trade-off: Mangools has 5 tools vs Semrush's 40+. If you only need keyword research + rank tracking + backlink checks + SERP analysis, Mangools is the right pick. If you need content audit, PPC data, or AI Visibility, Semrush Pro+ is the better fit.",
+        a: "Yes, meaningfully. Mangools Premium at $52.70/mo annual vs Semrush Pro+ at $117.33/mo annual is roughly 4.7x cheaper. The trade-off: Mangools has 5 tools vs Semrush's 40+. If you only need keyword research + rank tracking + backlink checks + SERP analysis, Mangools is the right pick. If you need content audit, PPC data, or AI Visibility, Semrush Pro+ is the better fit.",
       },
       {
         q: "What is the difference between Premium and Agency?",
@@ -232,7 +232,7 @@ export const mangoolsPricing: ReviewArticle = {
         {
           name: "Semrush: Pricing",
           url: "https://www.semrush.com/pricing/seo-ai-search/",
-          description: "Reference for layered stack with Mangools: Pro+ $248.17/mo annual.",
+          description: "Reference for layered stack with Mangools: Pro+ $117.33/mo annual.",
           sourceType: "vendor",
         },
       ],

@@ -15,6 +15,7 @@ import { ProcessSteps } from "@/components/sections/process-steps";
 import { FaqSection } from "@/components/sections/faq";
 import { CtaSection } from "@/components/sections/cta";
 import { LinkButton } from "@/components/ui/button";
+import Link from "next/link";
 import { ScrollReveal } from "@/components/motion/scroll-reveal";
 import { homeFaq } from "@/content/faqs";
 import { buildMetadata, faqSchema } from "@/lib/seo";
@@ -139,7 +140,12 @@ export default function HomePage() {
         services={SERVICES.slice(0, 4)}
       />
 
-      <div className="container-page pb-8"><LinkButton href="/services" variant="ghost">Explore all eight services <ArrowRight size={16} aria-hidden="true" /></LinkButton></div>
+      <div className="container-page pb-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <LinkButton href="/services" variant="ghost">Explore all eight services <ArrowRight size={16} aria-hidden="true" /></LinkButton>
+        <Link href="/white-label-seo" className="text-sm font-medium text-blue-700 hover:text-blue-800 underline-offset-4 hover:underline">
+          White-label SEO under your brand &rarr;
+        </Link>
+      </div>
 
       {/* Full Growth Stack — hero bundled package + transparent pricing table */}
       <section className="section">

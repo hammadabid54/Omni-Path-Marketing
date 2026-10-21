@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Script from "next/script";
 import {
   Target,
   Ban,
@@ -513,7 +512,7 @@ export default function DentistGoogleAdsPage() {
         secondaryCta={{ label: "Talk to a strategist", href: "/contact" }}
       />
 
-      <Script
+      <script
         id="ld-service-dentist-ppc"
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -527,17 +526,17 @@ export default function DentistGoogleAdsPage() {
               areaServed: "Worldwide",
               priceRange: "$$",
             })
-          ),
+          ).replace(/</g, "\\u003c"),
         }}
       />
-      <Script
+      <script
         id="ld-faq-dentist-ppc"
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(faqSchema(dentistPpcFaq)),
+          __html: JSON.stringify(faqSchema(dentistPpcFaq)).replace(/</g, "\\u003c"),
         }}
       />
-      <Script
+      <script
         id="ld-bc-dentist-ppc"
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -548,7 +547,7 @@ export default function DentistGoogleAdsPage() {
               { name: "Dentists", url: "/industries/dentists" },
               { name: "Google Ads", url: "/industries/dentists/google-ads" },
             ])
-          ),
+          ).replace(/</g, "\\u003c"),
         }}
       />
     </>

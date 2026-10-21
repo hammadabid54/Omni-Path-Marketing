@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Script from "next/script";
 import { notFound } from "next/navigation";
 import { Hero } from "@/components/sections/hero";
 import { Section } from "@/components/ui/section";
@@ -185,10 +184,10 @@ export default async function HubPage({ params }: Props) {
       />
 
       {schema && (
-        <Script
+        <script
           id={`ld-hub-${slug}`}
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }}
         />
       )}
     </>

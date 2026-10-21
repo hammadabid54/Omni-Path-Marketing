@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import { Hero } from "@/components/sections/hero";
 import { Section } from "@/components/ui/section";
 import { StaggerGroup, StaggerItem } from "@/components/motion/scroll-reveal";
@@ -82,7 +81,7 @@ export default function CaseStudiesPage() {
         secondaryCta={{ label: "Request a 15-min call", href: "/contact#enquiry" }}
       />
 
-      <Script
+      <script
         id="ld-bc-case-studies"
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -91,7 +90,7 @@ export default function CaseStudiesPage() {
               { name: "Home", url: "/" },
               { name: "Case studies", url: "/case-studies" },
             ])
-          ),
+          ).replace(/</g, "\\u003c"),
         }}
       />
     </>

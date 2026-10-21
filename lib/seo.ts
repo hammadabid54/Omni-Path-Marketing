@@ -49,9 +49,129 @@ export function buildMetadata(opts: BuildMetadataOptions): Metadata {
       images: [image],
     },
     robots: opts.noindex
-      ? { index: false, follow: false }
-      : { index: true, follow: true, googleBot: { index: true, follow: true } },
+      ? { index: false, follow: false, googleBot: { index: false, follow: false } }
+      : {
+          index: true,
+          follow: true,
+          googleBot: {
+            index: true,
+            follow: true,
+            "max-image-preview": "large",
+            "max-snippet": -1,
+          },
+        },
   };
+}
+
+/* ============================================================
+   Case-study engagement-window dates
+   ============================================================ */
+
+/**
+ * Fallback publish date for a case study that carries no usable engagement
+ * window — the date the case-study template first shipped to production.
+ */
+const CASE_STUDY_TEMPLATE_PUBLISHED = "2026-08-19";
+
+const MONTH_INDEX: Record<string, number> = {
+  jan: 1, january: 1,
+  feb: 2, february: 2,
+  mar: 3, march: 3,
+  apr: 4, april: 4,
+  may: 5,
+  jun: 6, june: 6,
+  jul: 7, july: 7,
+  aug: 8, august: 8,
+  sep: 9, sept: 9, september: 9,
+  oct: 10, october: 10,
+  nov: 11, november: 11,
+  dec: 12, december: 12,
+};
+
+/** Parse "Feb 2026", "2026-02" or an ISO date into an ISO `YYYY-MM-DD` string. */
+function parseMonthYear(value: string): string | null {
+  const raw = value.trim();
+  if (!raw) return null;
+
+  const iso = /^(\d{4})-(\d{2})(?:-(\d{2}))?/.exec(raw);
+  if (iso) return `${iso[1]}-${iso[2]}-${iso[3] ?? "01"}`;
+
+  const named = /^([A-Za-z]+)\.?\s+(\d{4})$/.exec(raw);
+  if (named) {
+    const month = MONTH_INDEX[named[1].toLowerCase()];
+    if (!month) return null;
+    return `${named[2]}-${String(month).padStart(2, "0")}-01`;
+  }
+
+  return null;
+}
+
+/** Last calendar day of an ISO `YYYY-MM` month. */
+function endOfMonth(isoDay: string): string {
+  const [year, month] = isoDay.split("-").map(Number);
+  const last = new Date(Date.UTC(year, month, 0)).getUTCDate();
+  return `${year}-${String(month).padStart(2, "0")}-${String(last).padStart(2, "0")}`;
+}
+
+/**
+ * Split an engagement window into its markers.
+ *
+ * Accepts either a human-readable range ("Feb 2026 — Jul 2026") or an array of
+ * window markers. Array entries may be strings or objects carrying a `label`.
+ */
+function timelineMarkers(timeline: unknown): string[] {
+  if (Array.isArray(timeline)) {
+    return timeline
+      .map((entry) => {
+        if (typeof entry === "string") return entry;
+        if (entry && typeof entry === "object" && "label" in entry) {
+          return String((entry as { label: unknown }).label ?? "");
+        }
+        return "";
+      })
+      .filter(Boolean);
+  }
+  if (typeof timeline !== "string") return [];
+
+  const raw = timeline.trim();
+  if (!raw) return [];
+  if (/^\d{4}-\d{2}(-\d{2})?$/.test(raw)) return [raw];
+
+  return raw
+    .split(/\s*(?:—|–|\bto\b|\buntil\b)\s*|\s+-\s+/i)
+    .map((part) => part.trim())
+    .filter(Boolean);
+}
+
+export interface CaseStudyDateSource {
+  /** Per-case engagement window. */
+  timeline?: unknown;
+  /** Explicit ISO publish date — takes precedence over the engagement window. */
+  datePublished?: string;
+  /** Explicit ISO modified date — takes precedence over the engagement window. */
+  dateModified?: string;
+}
+
+/**
+ * Resolve the publish/modify dates for a case study from its own content.
+ *
+ * Dates are never hard-coded per template: they come from the engagement
+ * window carried by the case study itself, so each page reports the window its
+ * results actually cover. Explicit `datePublished` / `dateModified` values on
+ * the record win when present.
+ */
+export function caseStudyDates(source: CaseStudyDateSource): {
+  datePublished: string;
+  dateModified: string;
+} {
+  const markers = timelineMarkers(source.timeline);
+  const start = markers.length ? parseMonthYear(markers[0]) : null;
+  const end = markers.length ? parseMonthYear(markers[markers.length - 1]) : null;
+
+  const datePublished = source.datePublished ?? start ?? CASE_STUDY_TEMPLATE_PUBLISHED;
+  const dateModified = source.dateModified ?? (end ? endOfMonth(end) : datePublished);
+
+  return { datePublished, dateModified };
 }
 
 /* ============================================================
@@ -232,7 +352,10 @@ export function breadcrumbSchema(items: BreadcrumbItem[]) {
 }
 
 export interface ArticleSchemaOptions {
-  title: string;
+  /** Headline text. Either `title` or `headline` must be supplied. */
+  title?: string;
+  /** Alias for `title` — accepts the schema property name. */
+  headline?: string;
   description: string;
   path: string;
   author?: string;
@@ -244,7 +367,7 @@ export function articleSchema(opts: ArticleSchemaOptions) {
   return {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: opts.title,
+    headline: opts.headline ?? opts.title ?? opts.description,
     description: opts.description,
     url: `${SITE_URL}${opts.path}`,
     image: opts.image ?? `${SITE_URL}/og/default.png`,

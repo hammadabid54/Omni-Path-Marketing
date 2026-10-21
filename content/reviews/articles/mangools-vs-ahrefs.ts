@@ -97,7 +97,7 @@ export const mangoolsVsAhrefs: ReviewArticle = {
 
     { type: "h2", text: "Content tools: Ahrefs is building, neither is the right default" },
 
-    { type: "p", text: "Both tools have shipped content surfaces, but neither is the category leader: The category leader is [Semrush's SEO Writing Assistant + Topic Research](https://www.semrush.com/features/seo-writing-assistant/) at $248.17/mo Pro+, or [Surfer SEO's Content Editor](https://surferseo.com/pricing/) at $99/mo Standard." },
+    { type: "p", text: "Both tools have shipped content surfaces, but neither is the category leader: The category leader is [Semrush's SEO Writing Assistant + Topic Research](https://www.semrush.com/features/seo-writing-assistant/) at $117.33/mo Pro+, or [Surfer SEO's Content Editor](https://surferseo.com/pricing/) at $99/mo Standard." },
 
     { type: "ul", items: [
       "**Ahrefs Content Gap** identifies keywords your competitors rank for that you don't. Useful for content ideation, not optimization.",

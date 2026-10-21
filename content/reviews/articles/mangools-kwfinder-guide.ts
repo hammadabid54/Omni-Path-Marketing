@@ -199,7 +199,7 @@ export const mangoolsKwfinderGuide: ReviewArticle = {
       },
       {
         q: "How does KWFinder compare to Semrush Keyword Magic Tool?",
-        a: "KWFinder wins on UI speed and local SEO data (65k+ locations). Semrush wins on absolute keyword volume (28.8B vs 2.5B per Semrush's data page) and SERP feature filters. For most operators running 1–10 brands, KWFinder at $37.50–$52.70/mo is the better pick. For agencies running 50+ brands needing database depth, Semrush Pro+ at $248.17/mo is the better fit.",
+        a: "KWFinder wins on UI speed and local SEO data (65k+ locations). Semrush wins on absolute keyword volume (28.8B vs 2.5B per Semrush's data page) and SERP feature filters. For most operators running 1–10 brands, KWFinder at $37.50–$52.70/mo is the better pick. For agencies running 50+ brands needing database depth, Semrush Pro+ at $117.33/mo is the better fit.",
       },
     ] },
 

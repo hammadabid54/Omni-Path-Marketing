@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import { ExternalLink } from "lucide-react";
 import { Hero } from "@/components/sections/hero";
 import { Section } from "@/components/ui/section";
@@ -192,13 +191,13 @@ export default function AboutPage() {
         secondaryCta={{ label: "Contact us", href: "/contact" }}
       />
 
-      <Script
+      <script
         id="ld-faq-about"
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(aboutFaq)) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(aboutFaq)).replace(/</g, "\\u003c") }}
       />
 
-      <Script
+      <script
         id="ld-bc-about"
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -207,7 +206,7 @@ export default function AboutPage() {
               { name: "Home", url: "/" },
               { name: "About", url: "/about" },
             ])
-          ),
+          ).replace(/</g, "\\u003c"),
         }}
       />
     </>

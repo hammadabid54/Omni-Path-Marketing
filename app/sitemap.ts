@@ -4,8 +4,9 @@ import { CASE_STUDIES } from "@/content/case-studies";
 import { BLOG_POST_BY_SLUG } from "@/content/blog";
 import { TEAM_BY_SLUG } from "@/content/team";
 import { PROGRAMS } from "./reviews/[program]/_programs";
-import { getAllHubSlugs } from "@/content/hubs";
+import { getAllHubSlugs, getHubArticle } from "@/content/hubs";
 import { getReviewArticle } from "@/content/reviews";
+import { caseStudyDates } from "@/lib/seo";
 
 const SITE = env().NEXT_PUBLIC_SITE_URL;
 
@@ -27,6 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/for-agencies", changeFrequency: "monthly", priority: 0.9 },
     { path: "/for-businesses", changeFrequency: "monthly", priority: 0.9 },
     { path: "/white-label-seo", changeFrequency: "monthly", priority: 0.9 },
+    { path: "/white-label-seo-agency-comparison", changeFrequency: "monthly", priority: 0.9 },
     { path: "/automated-seo", changeFrequency: "monthly", priority: 0.9 },
     { path: "/pricing", changeFrequency: "monthly", priority: 0.8 },
     { path: "/audit", changeFrequency: "monthly", priority: 0.8 },
@@ -39,6 +41,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/blog", changeFrequency: "weekly", priority: 0.7 },
     { path: "/services", changeFrequency: "monthly", priority: 0.7 },
     { path: "/services/seo", changeFrequency: "monthly", priority: 0.9 },
+    { path: "/services/rank-tracking", changeFrequency: "monthly", priority: 0.8 },
     { path: "/services/paid-ads", changeFrequency: "monthly", priority: 0.8 },
     { path: "/services/branding", changeFrequency: "monthly", priority: 0.7 },
     { path: "/services/web-design", changeFrequency: "monthly", priority: 0.7 },
@@ -66,7 +69,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const caseStudyEntries: MetadataRoute.Sitemap = CASE_STUDIES.map((c) => ({
     url: `${SITE}/case-studies/${c.slug}`,
-    lastModified: now,
+    lastModified: caseStudyDates(c).dateModified,
     changeFrequency: "monthly",
     priority: 0.7,
   }));
@@ -74,7 +77,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const blogEntries: MetadataRoute.Sitemap = Object.keys(BLOG_POST_BY_SLUG).map(
     (slug) => ({
       url: `${SITE}/blog/${slug}`,
-      lastModified: now,
+      lastModified: BLOG_POST_BY_SLUG[slug].dateModified ?? BLOG_POST_BY_SLUG[slug].date,
       changeFrequency: "monthly",
       priority: 0.6,
     })
@@ -99,12 +102,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly" as const,
       priority: 0.9,
     })),
-    ...getAllHubSlugs().map((slug) => ({
-      url: `${SITE}/${slug}`,
-      lastModified: now,
-      changeFrequency: "weekly" as const,
-      priority: 0.9,
-    })),
+    ...getAllHubSlugs().map((slug) => {
+      const hub = getHubArticle(slug);
+      return {
+        url: `${SITE}/${slug}`,
+        lastModified: hub?.dateModified ?? hub?.date ?? now,
+        changeFrequency: "weekly" as const,
+        priority: 0.9,
+      };
+    }),
   ];
 
   // Affiliate review cluster articles — only the ones with live articles

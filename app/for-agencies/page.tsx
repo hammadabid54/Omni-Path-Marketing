@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Script from "next/script";
 import { Hero } from "@/components/sections/hero";
 import { Section } from "@/components/ui/section";
@@ -13,11 +14,20 @@ import { agencyFaq } from "@/content/faqs";
 import { buildMetadata, faqSchema, breadcrumbSchema } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "White-Label Marketing Agency Partner Program",
+  title: "White-Label SEO Partner Program for Agencies",
   description:
-    "Add AI-powered SEO, paid ads, and 6 more services to your agency without hiring. White-labeled under your brand. 60-70% margin. 14-day onboarding.",
+    "The white-label partner program: eight services delivered under your brand. Margin math, partner kit, onboarding and agency case studies.",
   path: "/for-agencies",
 });
+
+/* ============================================================
+   The program / partner overview page.
+   Ownership split (decided in gsc-analysis/01-query-analysis.md §4.1):
+   - THIS page owns: the program overview, the margin math, the partner
+     testimonial, the partner kit and the program FAQ.
+   - /white-label-seo owns: the service spec, the deliverables, the tier
+     table, the 80/20 model and the onboarding sequence. Link, do not copy.
+   ============================================================ */
 
 // All white-label services use the same $150/$200/$250 tier structure
 // (1 / 5+ / 15+ clients). Updated 2026-08-22 — same engine at every tier.
@@ -32,17 +42,19 @@ const SERVICES = [
   { label: "Analytics", price: "$150-250/client/mo", margin: "75–92%", resell: "$1,000-1,800/mo" },
 ];
 
-const STEPS = [
-  { number: "1", title: "Sign up", description: "5 minutes. Pick a tier, share your logo + colors, send your initial client domains." },
-  { number: "2", title: "Onboarding (Days 1-14)", description: "We audit every domain, build 90-day roadmaps, set up white-label dashboards, hand you the partner kit." },
-  { number: "3", title: "Delivery (Day 15+)", description: "Monthly content, links, on-page, reports — all shipped under your brand. You sell the next client." },
+/** Program mechanics — the partnership, not the delivery timeline. */
+const PROGRAM_STEPS = [
+  { number: "1", title: "Apply", description: "Send us your agency profile, the clients you already run and the services you want to add. A short form and one call — no forty-page proposal." },
+  { number: "2", title: "Get the partner kit", description: "Logo kit, report template, delivery calendar, proposal language and the client-facing document set. Everything is branded before your first client starts." },
+  { number: "3", title: "Onboard a client", description: "Send us the domain. We audit it, build the 90-day roadmap and start producing deliverables under your brand." },
+  { number: "4", title: "Bill your client", description: "You charge your client. We invoice you per client, per month. No setup fee, no minimum term beyond 30 days' notice." },
 ];
 
 export default function ForAgenciesPage() {
   return (
     <>
       <Hero
-        eyebrow="For agencies · white-label partner program"
+        eyebrow="For agencies · white-label SEO partner program"
         title={
           <>
             Your <em className="font-serif not-italic text-blue-600">unfair advantage.</em>
@@ -89,13 +101,18 @@ export default function ForAgenciesPage() {
 
       <Section>
         <ScrollReveal className="max-w-2xl">
-          <Eyebrow className="mb-4">How it works</Eyebrow>
+          <Eyebrow className="mb-4">The program</Eyebrow>
           <h2 className="text-3xl md:text-5xl font-bold leading-tight tracking-tight">
-            14 days from signup to your <em className="font-serif not-italic text-blue-600">first deliverable.</em>
+            How the <em className="font-serif not-italic text-blue-600">partnership</em> works.
           </h2>
+          <p className="mt-4 text-neutral-900/65 text-sm leading-relaxed">
+            Four steps from application to your first invoice. The delivery itself — the monthly
+            deliverables, the 80/20 model and the onboarding sequence — is documented separately so you
+            can read it before you commit.
+          </p>
         </ScrollReveal>
-        <StaggerGroup className="mt-12 grid gap-4 md:grid-cols-3" stagger={0.1}>
-          {STEPS.map((step) => (
+        <StaggerGroup className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4" stagger={0.07}>
+          {PROGRAM_STEPS.map((step) => (
             <StaggerItem key={step.number}>
               <div className="bento bento-lg h-full">
                 <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-blue-600/15 text-blue-600 font-semibold">
@@ -107,6 +124,20 @@ export default function ForAgenciesPage() {
             </StaggerItem>
           ))}
         </StaggerGroup>
+        <ScrollReveal delay={0.12} className="mt-10">
+          <p className="text-sm text-neutral-900/65 leading-relaxed">
+            Everything you need to evaluate the delivery is on the{" "}
+            <Link
+              href="/white-label-seo"
+              className="text-blue-600 underline underline-offset-4 hover:underline"
+            >
+              white-label SEO service page
+            </Link>
+            : the seven monthly deliverables, the tier table, the 80/20 automation split, the
+            day-by-day onboarding and what white-label means in practice. If you have not read it yet,
+            read it before you talk to us — it answers most of the questions a first call would.
+          </p>
+        </ScrollReveal>
       </Section>
 
       <InlineMarginPanel
@@ -147,11 +178,100 @@ export default function ForAgenciesPage() {
             <StaggerItem key={c.t}>
               <div className="bento h-full">
                 <h3 className="text-lg font-semibold text-neutral-900">{c.t}</h3>
-                <p className="mt-2 text-neutral-900/65 leading-relaxed">{c.d}</p>
+                <p className="mt-2 text-sm text-neutral-900/65 leading-relaxed">{c.d}</p>
               </div>
             </StaggerItem>
           ))}
         </StaggerGroup>
+      </Section>
+
+      <Section>
+        <ScrollReveal className="max-w-2xl">
+          <Eyebrow className="mb-4">Proof</Eyebrow>
+          <h2 className="text-3xl md:text-5xl font-bold leading-tight tracking-tight">
+            The engine, on <em className="font-serif not-italic text-blue-600">real accounts.</em>
+          </h2>
+          <p className="mt-4 text-neutral-900/65 text-sm leading-relaxed">
+            Two engagements where the numbers are public, with the Search Console data behind them. These
+            are the accounts you would point a prospective client at.
+          </p>
+        </ScrollReveal>
+        <StaggerGroup className="mt-10 grid gap-4 md:grid-cols-2" stagger={0.08}>
+          <StaggerItem>
+            <Link
+              href="/case-studies/glenroy-smiles-dental"
+              className="bento bento-lg group block h-full hover:border-blue-600/40 transition-colors"
+            >
+              <span className="pill pill-accent text-[10px]">Local SEO · 6 months</span>
+              <h3 className="mt-4 text-xl font-semibold text-neutral-900 group-hover:text-blue-600 transition-colors">
+                Melbourne metro dental group
+              </h3>
+              <p className="mt-2 text-sm text-neutral-900/65 leading-relaxed">
+                Intent-mapped service and location pages, a technical rebuild and NAP consistency across
+                the footprint. Full search data and the month-by-month trajectory.
+              </p>
+              <span className="mt-4 inline-flex items-center gap-1 text-sm text-blue-600">
+                Read the case study →
+              </span>
+            </Link>
+          </StaggerItem>
+          <StaggerItem>
+            <Link
+              href="/case-studies/route2health"
+              className="bento bento-lg group block h-full hover:border-blue-600/40 transition-colors"
+            >
+              <span className="pill pill-accent text-[10px]">B2B healthcare · 6 months</span>
+              <h3 className="mt-4 text-xl font-semibold text-neutral-900 group-hover:text-blue-600 transition-colors">
+                Healthcare booking platform
+              </h3>
+              <p className="mt-2 text-sm text-neutral-900/65 leading-relaxed">
+                1,800 suburb-level queries mapped to canonical landing pages, then a content engine to
+                serve them. The engagement that proves the model holds up at scale.
+              </p>
+              <span className="mt-4 inline-flex items-center gap-1 text-sm text-blue-600">
+                Read the case study →
+              </span>
+            </Link>
+          </StaggerItem>
+        </StaggerGroup>
+        <ScrollReveal delay={0.12} className="mt-8">
+          <p className="text-sm text-neutral-900/65 leading-relaxed">
+            More engagements, with the same level of detail, in the{" "}
+            <Link
+              href="/case-studies"
+              className="text-blue-600 underline underline-offset-4 hover:underline"
+            >
+              full case study library
+            </Link>
+            .
+          </p>
+        </ScrollReveal>
+      </Section>
+
+      <Section>
+        <ScrollReveal className="max-w-3xl">
+          <Eyebrow className="mb-4">Compare first</Eyebrow>
+          <h2 className="text-3xl md:text-5xl font-bold leading-tight tracking-tight">
+            White-label SEO can be delivered <em className="font-serif not-italic text-blue-600">six ways.</em>
+          </h2>
+          <p className="mt-6 text-neutral-900/70 leading-relaxed">
+            In-house hires, freelancer benches, offshore teams, SaaS reseller programs, local agency
+            subcontractors and AI-native delivery engines. Each one has a different cost, a different
+            management load and a different failure mode. We put all six side by side on cost per
+            client, time to first deliverable, margin, reporting depth and lock-in — including where our
+            own model is the wrong answer.
+          </p>
+          <p className="mt-5 text-neutral-900/70 leading-relaxed">
+            Read it before you read a proposal from anybody, including us:{" "}
+            <Link
+              href="/white-label-seo-agency-comparison"
+              className="text-blue-600 underline underline-offset-4 hover:underline"
+            >
+              the white-label SEO agency comparison
+            </Link>
+            .
+          </p>
+        </ScrollReveal>
       </Section>
 
       <Testimonials

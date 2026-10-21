@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Script from "next/script";
 import {
   Search,
   Megaphone,
@@ -666,7 +665,7 @@ export default function DentistsIndustryPage() {
         secondaryCta={{ label: "Talk to a strategist", href: "/contact" }}
       />
 
-      <Script
+      <script
         id="ld-service-dentists"
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -680,17 +679,17 @@ export default function DentistsIndustryPage() {
               areaServed: "Worldwide",
               priceRange: "$$",
             })
-          ),
+          ).replace(/</g, "\\u003c"),
         }}
       />
-      <Script
+      <script
         id="ld-faq-dentists"
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(faqSchema(dentistsFaq)),
+          __html: JSON.stringify(faqSchema(dentistsFaq)).replace(/</g, "\\u003c"),
         }}
       />
-      <Script
+      <script
         id="ld-bc-dentists"
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -700,7 +699,7 @@ export default function DentistsIndustryPage() {
               { name: "Industries", url: "/industries" },
               { name: "Dentists", url: "/industries/dentists" },
             ])
-          ),
+          ).replace(/</g, "\\u003c"),
         }}
       />
     </>

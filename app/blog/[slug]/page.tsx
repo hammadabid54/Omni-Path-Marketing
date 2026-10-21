@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Section } from "@/components/ui/section";
@@ -287,15 +286,15 @@ export default async function BlogPostPage({
         secondaryCta={{ label: "Request a 15-min call", href: "/contact#enquiry" }}
       />
 
-      <Script
+      <script
         id={`ld-blog-${slug}`}
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }}
       />
 
       {/* ===== Inline HowTo (GBP blog only) ===== */}
       {slug === "dental-google-business-profile-optimization" && (
-        <Script
+        <script
           id={`ld-howto-${slug}`}
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -333,14 +332,14 @@ export default async function BlogPostPage({
                   },
                 ],
               }),
-            ),
+            ).replace(/</g, "\\u003c"),
           }}
         />
       )}
 
       {/* ===== Inline ItemList (dentist SEO checklist blog only) ===== */}
       {slug === "dentist-seo-checklist" && (
-        <Script
+        <script
           id={`ld-itemlist-${slug}`}
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -394,7 +393,7 @@ export default async function BlogPostPage({
                   },
                 ],
               }),
-            ),
+            ).replace(/</g, "\\u003c"),
           }}
         />
       )}

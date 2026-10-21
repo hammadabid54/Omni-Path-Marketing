@@ -1,19 +1,20 @@
 import type { Metadata } from "next";
 import Script from "next/script";
+import Link from "next/link";
 import { Hero } from "@/components/sections/hero";
 import { Section } from "@/components/ui/section";
 import { Eyebrow } from "@/components/ui/badge";
 import { ScrollReveal, StaggerGroup, StaggerItem } from "@/components/motion/scroll-reveal";
 import { FaqSection } from "@/components/sections/faq";
 import { CtaSection } from "@/components/sections/cta";
-import { Testimonials } from "@/components/sections/testimonials";
 import { businessFaq } from "@/content/faqs";
+import { ArrowRight } from "lucide-react";
 import { buildMetadata, faqSchema, breadcrumbSchema } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "AI Digital Marketing Agency for Businesses",
+  title: "AI Marketing Agency for Small Businesses",
   description:
-    "Done-for-you growth for ambitious brands. SEO, paid ads, web, branding, social, email. Bronze / Silver / Gold tiers. One team, one invoice. 60-70% lower than traditional agencies.",
+    "Done-for-you growth for small businesses and ambitious brands: SEO, paid ads, branding, web, social, email and analytics. One team, one invoice, month to month.",
   path: "/for-businesses",
 });
 
@@ -44,7 +45,7 @@ const STEPS = [
   { number: "1", title: "Free audit", description: "Submit your URL. Get a 20-point report in 60 seconds." },
   { number: "2", title: "Strategy call", description: "30 minutes. We learn your business, walk through the audit, recommend the right tier." },
   { number: "3", title: "Onboarding", description: "7 days. We audit deeper, build the 90-day plan, kick off delivery." },
-  { number: "4", title: "Delivery + reporting", description: "Monthly. White-labeled work, monthly report, quarterly review." },
+  { number: "4", title: "Delivery + reporting", description: "Monthly. Work shipped, live dashboard, monthly report, quarterly review." },
 ];
 
 export default function ForBusinessesPage() {
@@ -57,7 +58,7 @@ export default function ForBusinessesPage() {
             Get a full growth team for <em className="font-serif not-italic text-blue-600">less than one senior hire.</em>
           </>
         }
-        subhead="Done-for-you growth services for ambitious brands. SEO, paid ads, branding, content, web, email, social, analytics. All under one roof, one team, one invoice."
+        subhead="Done-for-you growth for small businesses and ambitious brands: SEO, paid ads, branding, content, web, email, social and analytics. One team on an 80% automated, 20% senior model. One roof, one team, one invoice."
         primaryCta={{ label: "Get a free audit", href: "/audit" }}
         secondaryCta={{ label: "See pricing", href: "/pricing?audience=business#plans" }}
       />
@@ -65,17 +66,18 @@ export default function ForBusinessesPage() {
       <Section>
         <div className="grid gap-10 md:grid-cols-2">
           <ScrollReveal>
-            <Eyebrow className="mb-4">The 80/20 story</Eyebrow>
+            <Eyebrow className="mb-4">The 80/20 advantage</Eyebrow>
             <h2 className="text-3xl md:text-4xl font-bold leading-tight tracking-tight">
-              Why we&apos;re <em className="font-serif not-italic text-blue-600">half the cost</em> of other agencies.
+              Why one team{" "}
+              <em className="font-serif not-italic text-blue-600">out-delivers five agencies.</em>
             </h2>
           </ScrollReveal>
           <ScrollReveal delay={0.1} className="text-neutral-900/75 leading-relaxed">
             <p>
-              Most agencies charge $1,500-3,000/month for SEO. We charge $250-450 — Bronze / Silver / Gold. Same strategy, same deliverables, same results. The difference? We built our delivery pipeline on AI + automation, so our costs are 70% lower. We pass the savings to you.
+              Automation carries the repetitive 80% of the work — audits, on-page fixes, scheduling, first drafts, link prospecting, reporting. That leaves our senior strategists the 20% that decides whether a campaign works: positioning, the edge cases, the creative judgement, and the decisions that make the other 80% worth running.
             </p>
             <p className="mt-4">
-              You get a full senior growth team for less than one mid-level hire. We earn your business every month. No long contracts, no setup fees, no surprises.
+              That is the moat. You are not buying cheaper labour or a thinner report; you are buying the output of a team that can run eight disciplines at once without any of them going to a freelancer you have to manage. One senior team, one invoice, month to month.
             </p>
           </ScrollReveal>
         </div>
@@ -135,9 +137,9 @@ export default function ForBusinessesPage() {
         </ScrollReveal>
         <StaggerGroup className="mt-10 grid gap-4 md:grid-cols-2" stagger={0.06}>
           {[
-            { t: "One team, one invoice", d: "No more managing 4 freelancers." },
-            { t: "Half the cost", d: "AI + automation = 70% lower overhead = lower price for you." },
-            { t: "Senior humans on the 20% that matters", d: "Strategy, QA, edge cases. Not just execution." },
+            { t: "One team, one invoice", d: "SEO, ads, branding, web, social, email and analytics without managing four freelancers." },
+            { t: "Eight disciplines, one team", d: "No hand-offs between vendors, no gaps where one ends and the next starts." },
+            { t: "Senior humans on the 20% that matters", d: "Strategy, QA, edge cases. Automation handles the rest, and does it without missing a deadline." },
             { t: "Month-to-month", d: "No long contracts. We earn your business every month." },
           ].map((c) => (
             <StaggerItem key={c.t}>
@@ -150,16 +152,67 @@ export default function ForBusinessesPage() {
         </StaggerGroup>
       </Section>
 
-      <Testimonials
-        items={[
-          {
-            quote:
-              "We went from invisible on Google to ranking top-3 for our top 10 keywords in 6 months. Inbound leads went from 12 to 89 per month. Best money we spend.",
-            attribution: "Founder, Acme Co (SaaS)",
-            highlight: "8 → 47 top-3 keywords",
-          },
-        ]}
-      />
+      {/* Proof — published case studies with real Search Console exports */}
+      <Section>
+        <ScrollReveal className="max-w-2xl">
+          <Eyebrow className="mb-4">Proof, not promises</Eyebrow>
+          <h2 className="text-3xl md:text-5xl font-bold leading-tight tracking-tight">
+            The numbers,{" "}
+            <em className="font-serif not-italic text-blue-600">with the source attached.</em>
+          </h2>
+          <p className="mt-4 text-neutral-900/70 max-w-xl">
+            Every case study below is pulled from the client&apos;s own Google
+            Search Console export over the engagement window. No modelled
+            traffic, no cherry-picked months, no invented testimonials.
+          </p>
+        </ScrollReveal>
+        <StaggerGroup className="mt-10 grid gap-4 md:grid-cols-3" stagger={0.08}>
+          {[
+            {
+              to: "/case-studies/hand-therapy-clinics-sydney",
+              stat: "2,083 → 11,572",
+              label: "organic clicks in 6 months",
+              note: "Multi-clinic hand therapy group. Est. leads 116 → 579 per month, average position 18.0 → 10.0.",
+            },
+            {
+              to: "/case-studies/route2health",
+              stat: "0 → 1,800",
+              label: "ranking queries, 247 in the top 3",
+              note: "Suburb-level health platform. Bookings 38 → 412 per month across 1,800 suburbs.",
+            },
+            {
+              to: "/case-studies/albany-creek-dental",
+              stat: "921 → 2,791",
+              label: "organic clicks in 6 months",
+              note: "Dental group, Brisbane North. Est. leads 28 → 140 per month, average position 19.0 → 9.5.",
+            },
+          ].map((c) => (
+            <StaggerItem key={c.to}>
+              <Link href={c.to} className="block h-full">
+                <div className="bento h-full transition-colors hover:border-blue-600/40">
+                  <p className="text-3xl font-bold text-blue-600">{c.stat}</p>
+                  <p className="mt-1 text-sm font-medium text-neutral-900/80">{c.label}</p>
+                  <p className="mt-3 text-sm text-neutral-900/65 leading-relaxed">{c.note}</p>
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600">
+                    Read the case study
+                    <ArrowRight className="h-4 w-4" />
+                  </span>
+                </div>
+              </Link>
+            </StaggerItem>
+          ))}
+        </StaggerGroup>
+        <ScrollReveal className="mt-8">
+          <p className="text-sm text-neutral-900/65 leading-relaxed">
+            22 client engagements are published in full, with keyword-level
+            Search Console data and month-by-month traffic.{" "}
+            <Link href="/case-studies" className="text-blue-600 hover:underline">
+              Browse all case studies
+            </Link>
+            .
+          </p>
+        </ScrollReveal>
+      </Section>
 
       <FaqSection eyebrow="FAQ" title="Straight answers for business owners." items={businessFaq} />
 

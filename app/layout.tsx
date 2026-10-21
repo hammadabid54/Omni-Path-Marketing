@@ -105,17 +105,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </LenisProvider>
 
         {/* Global JSON-LD */}
-        <Script
+        <script
           id="ld-org"
           type="application/ld+json"
-          strategy="beforeInteractive"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema()) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema()).replace(/</g, "\\u003c") }}
         />
-        <Script
+        <script
           id="ld-website"
           type="application/ld+json"
-          strategy="beforeInteractive"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema()) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema()).replace(/</g, "\\u003c") }}
         />
 
         {/* Google Analytics 4 — load as early as possible */}

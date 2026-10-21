@@ -239,7 +239,7 @@ export const fraseVsJasper: ReviewArticle = {
         {
           name: "Semrush. Pricing",
           url: "https://www.semrush.com/pricing/seo-ai-search/",
-          description: "Pro+ $248.17/mo, Advanced $455.67/mo.",
+          description: "Pro+ $117.33/mo, Advanced $455.67/mo.",
           sourceType: "vendor",
         },
         {

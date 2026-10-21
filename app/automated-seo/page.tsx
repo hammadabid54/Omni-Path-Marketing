@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
+import Link from "next/link";
 import { Hero } from "@/components/sections/hero";
 import { Section } from "@/components/ui/section";
 import { Eyebrow } from "@/components/ui/badge";
@@ -8,14 +9,14 @@ import { FaqSection } from "@/components/sections/faq";
 import { CtaSection } from "@/components/sections/cta";
 import { LinkButton } from "@/components/ui/button";
 import { TldrBox } from "@/components/sections/tldr-box";
-import { Testimonials } from "@/components/sections/testimonials";
 import { automatedSeoFaq } from "@/content/faqs";
+import { ArrowRight } from "lucide-react";
 import { buildMetadata, faqSchema, serviceSchema, breadcrumbSchema } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Automated AI SEO Service · From $400/month",
+  title: "Automated SEO Service — AI-Powered, Always-On",
   description:
-    "AI-driven automated SEO for direct clients. From $400/month. AI audits, content, links, and reporting. No long contracts. First ranking lift in 30-60 days.",
+    "Automated SEO for direct clients: AI audits, on-page work, content, links and reporting. 80% automated, 20% senior. No long contracts.",
   path: "/automated-seo",
 });
 
@@ -56,7 +57,7 @@ export default function AutomatedSeoPage() {
             <em className="font-serif not-italic text-blue-600">Scale faster.</em>
           </>
         }
-        subhead="Done-for-you SEO with AI-powered audits, content, and links. From $400/month. No long contracts. See your site ranking in 90 days."
+        subhead="Done-for-you SEO with AI-powered audits, content and links. 80% runs on automation, 20% on senior strategists. No long contracts, no setup fees, and a live dashboard you can open any time."
         primaryCta={{ label: "Get a free audit", href: "/audit" }}
         secondaryCta={{ label: "See pricing", href: "/pricing" }}
       />
@@ -182,20 +183,61 @@ export default function AutomatedSeoPage() {
         </StaggerGroup>
       </Section>
 
-      <Testimonials
-        items={[
-          {
-            quote:
-              "8 → 47 top-3 keywords in 6 months. Organic traffic 4,200 → 38,000 monthly. Inbound leads 12 → 89/month. ROI in 4 months.",
-            attribution: "Acme Co (SaaS)",
-            highlight: "+312% traffic",
-          },
-        ]}
-      />
+      {/* Proof — published case studies with real Search Console exports */}
+      <Section>
+        <ScrollReveal className="max-w-2xl">
+          <Eyebrow className="mb-4">Proof</Eyebrow>
+          <h2 className="text-3xl md:text-5xl font-bold leading-tight tracking-tight">
+            The numbers,{" "}
+            <em className="font-serif not-italic text-blue-600">with the source attached.</em>
+          </h2>
+          <p className="mt-4 text-neutral-900/70 max-w-xl">
+            These are the published case studies, each with the client&apos;s own
+            Google Search Console export over the engagement window. No modelled
+            traffic, no cherry-picked months.
+          </p>
+        </ScrollReveal>
+        <StaggerGroup className="mt-10 grid gap-4 md:grid-cols-3" stagger={0.08}>
+          {[
+            {
+              to: "/case-studies/hand-therapy-clinics-sydney",
+              stat: "2,083 → 11,572",
+              label: "organic clicks in 6 months",
+              note: "Multi-clinic hand therapy group. Est. leads 116 → 579 per month, average position 18.0 → 10.0.",
+            },
+            {
+              to: "/case-studies/route2health",
+              stat: "0 → 1,800",
+              label: "ranking queries, 247 in the top 3",
+              note: "Suburb-level health platform. Bookings 38 → 412 per month across 1,800 suburbs.",
+            },
+            {
+              to: "/case-studies/albany-creek-dental",
+              stat: "921 → 2,791",
+              label: "organic clicks in 6 months",
+              note: "Dental group, Brisbane North. Est. leads 28 → 140 per month, average position 19.0 → 9.5.",
+            },
+          ].map((c) => (
+            <StaggerItem key={c.to}>
+              <Link href={c.to} className="block h-full">
+                <div className="bento h-full transition-colors hover:border-blue-600/40">
+                  <p className="text-3xl font-bold text-blue-600">{c.stat}</p>
+                  <p className="mt-1 text-sm font-medium text-neutral-900/80">{c.label}</p>
+                  <p className="mt-3 text-sm text-neutral-900/65 leading-relaxed">{c.note}</p>
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600">
+                    Read the case study
+                    <ArrowRight className="h-4 w-4" />
+                  </span>
+                </div>
+              </Link>
+            </StaggerItem>
+          ))}
+        </StaggerGroup>
+      </Section>
 
       <Section>
         <Eyebrow className="mb-4">Related</Eyebrow>
-        <div className="grid gap-3 sm:grid-cols-3">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <LinkButton href="/services/seo" variant="ghost" className="justify-start">
             <span className="block">
               <span className="text-xs uppercase tracking-widest text-neutral-900/45">Service</span>
@@ -215,6 +257,20 @@ export default function AutomatedSeoPage() {
               <span className="text-xs uppercase tracking-widest text-neutral-900/45">Partner</span>
               <span className="block text-neutral-900 font-semibold mt-1">Full partner program</span>
               <span className="block text-xs text-neutral-900/55 mt-1">All 8 services under your brand. One partner agreement.</span>
+            </span>
+          </LinkButton>
+          <LinkButton href="/case-studies" variant="ghost" className="justify-start">
+            <span className="block">
+              <span className="text-xs uppercase tracking-widest text-neutral-900/45">Proof</span>
+              <span className="block text-neutral-900 font-semibold mt-1">Client case studies</span>
+              <span className="block text-xs text-neutral-900/55 mt-1">Search Console exports, keyword-level data, month by month.</span>
+            </span>
+          </LinkButton>
+          <LinkButton href="/reviews/" variant="ghost" className="justify-start">
+            <span className="block">
+              <span className="text-xs uppercase tracking-widest text-neutral-900/45">Tooling</span>
+              <span className="block text-neutral-900 font-semibold mt-1">Tool reviews</span>
+              <span className="block text-xs text-neutral-900/55 mt-1">The SE Ranking, Semrush, Ahrefs and Mangools stack we run.</span>
             </span>
           </LinkButton>
         </div>

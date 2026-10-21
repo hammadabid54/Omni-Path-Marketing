@@ -1,7 +1,6 @@
 import { ServiceVisual } from "@/components/sections/service-visual";
 import type { Metadata } from "next";
 import Link from "next/link";
-import Script from "next/script";
 import { Hero } from "@/components/sections/hero";
 import { Section } from "@/components/ui/section";
 import { Eyebrow } from "@/components/ui/badge";
@@ -126,7 +125,7 @@ export default function BlogPage() {
         secondaryCta={{ label: "See pricing", href: "/pricing" }}
       />
 
-      <Script
+      <script
         id="ld-bc-blog"
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -135,7 +134,7 @@ export default function BlogPage() {
               { name: "Home", url: "/" },
               { name: "Blog", url: "/blog" },
             ])
-          ),
+          ).replace(/</g, "\\u003c"),
         }}
       />
     </>

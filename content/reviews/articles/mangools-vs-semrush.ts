@@ -21,7 +21,7 @@ export const mangoolsVsSemrush: ReviewArticle = {
   status: "live",
 
   body: [
-    { type: "callout", tone: "insight", text: "**Quick answer**: For solo operators running 1–3 brands, [Mangools Premium at $52.70/mo](/reviews/mangools/) is the better default. For agencies and content-led SEO shops, [Semrush Pro+ at $248.17/mo](/reviews/semrush/) is still the right default. Many agencies run both. Mangools for daily keyword + rank tracking, Semrush for content + reporting + PPC data." },
+    { type: "callout", tone: "insight", text: "**Quick answer**: For solo operators running 1–3 brands, [Mangools Premium at $52.70/mo](/reviews/mangools/) is the better default. For agencies and content-led SEO shops, [Semrush Pro+ at $117.33/mo](/reviews/semrush/) is still the right default. Many agencies run both. Mangools for daily keyword + rank tracking, Semrush for content + reporting + PPC data." },
 
     { type: "h2", text: "Why trust this comparison" },
 
@@ -49,7 +49,7 @@ export const mangoolsVsSemrush: ReviewArticle = {
     { type: "h2", text: "Where each wins" },
 
     { type: "ul", items: [
-      "**Mangools wins on**: price ([$52.70/mo Premium](https://mangools.com/plans-and-pricing) vs [$248.17/mo Semrush Pro+](https://www.semrush.com/pricing/seo-ai-search/)), UI simplicity (cleanest in the category, 30-min onboarding), local SEO data ([65,000+ city-level locations](https://mangools.com/kwfinder/). operator note: this is the deepest city-level coverage in the budget tier), daily-use keyword research + rank tracking workflow, real free plan (no credit card, no time limit. Mangools' free tier is genuinely usable for prospect research).",
+      "**Mangools wins on**: price ([$52.70/mo Premium](https://mangools.com/plans-and-pricing) vs [$117.33/mo Semrush Pro+](https://www.semrush.com/pricing/seo-ai-search/)), UI simplicity (cleanest in the category, 30-min onboarding), local SEO data ([65,000+ city-level locations](https://mangools.com/kwfinder/). operator note: this is the deepest city-level coverage in the budget tier), daily-use keyword research + rank tracking workflow, real free plan (no credit card, no time limit. Mangools' free tier is genuinely usable for prospect research).",
       "**Semrush wins on**: database size ([28.8B keywords, 808M domains, 43T backlinks per semrush.com/kb/997](https://www.semrush.com/kb/997-semrush-data)), content tools (SEO Writing Assistant + Topic Research + Content Template. the only one of the two with a real content suite), PPC data (Google Ads + PLA competitor intel. only Semrush has this), integrations ([Looker Studio](https://lookerstudio.google.com/), Zapier, Majestic, Hunter.io, Surfer SEO), white-label reporting (limited at Pro+, full at Advanced + $40/mo).",
     ] },
 
@@ -73,14 +73,14 @@ export const mangoolsVsSemrush: ReviewArticle = {
     { type: "p", text: "Annual billing: US pricing. Monthly billing is meaningfully higher on both. Semrush's monthly rate is roughly 1.2× the annual rate. All prices verified against vendor pages:" },
 
     { type: "table", head: ["Tier", "Mangools", "Semrush"], rows: [
-      ["Entry", "[$37.70/mo Basic](https://mangools.com/plans-and-pricing) / [$52.70/mo Premium](https://mangools.com/plans-and-pricing)", "[$248.17/mo Pro+](https://www.semrush.com/pricing/seo-ai-search/)"],
+      ["Entry", "[$37.70/mo Basic](https://mangools.com/plans-and-pricing) / [$52.70/mo Premium](https://mangools.com/plans-and-pricing)", "[$117.33/mo Pro+](https://www.semrush.com/pricing/seo-ai-search/)"],
       ["Mid", "[$97.70/mo Agency (10 seats, white-label)](https://mangools.com/plans-and-pricing)", "[$455.67/mo Advanced](https://www.semrush.com/pricing/seo-ai-search/)"],
       ["Free tier", "5 lookups/24h, no credit card", "10 searches/day, no credit card"],
       ["First-year promo", "Discounted 30–40% on annual plans", "Discounted 30–60% on annual plans"],
       ["Renewal rate", "Same as published", "Same as published"],
     ] },
 
-    { type: "callout", tone: "tip", text: "**Pricing reality check**: Both vendors push hard on first-year promos. Semrush's annual billing is roughly 17% off the monthly rate (e.g. Pro+ is [$248.17/mo annual](https://www.semrush.com/pricing/seo-ai-search/) vs $299/mo monthly). Budget for renewal sticker shock in year 2: The rates above are the renewal prices." },
+    { type: "callout", tone: "tip", text: "**Pricing reality check**: Both vendors push hard on first-year promos. Semrush's annual billing is roughly 17% off the monthly rate (e.g. Pro+ is [$117.33/mo annual](https://www.semrush.com/pricing/seo-ai-search/) vs $299/mo monthly). Budget for renewal sticker shock in year 2: The rates above are the renewal prices." },
 
     { type: "h2", text: "The keyword research experience" },
 
@@ -173,7 +173,7 @@ export const mangoolsVsSemrush: ReviewArticle = {
 
     { type: "ul", items: [
       "**[Mangools Premium at $52.70/mo](/reviews/mangools/)** for daily keyword research + rank tracking. the operator-facing workflow",
-      "**[Semrush Pro+ at $248.17/mo](/reviews/semrush/)** for content tools + PPC data + backlink monitoring. the strategy-facing workflow",
+      "**[Semrush Pro+ at $117.33/mo](/reviews/semrush/)** for content tools + PPC data + backlink monitoring. the strategy-facing workflow",
       "Combined cost: $300.87/mo, comparable to one Semrush Advanced subscription",
       "The workflow difference: faster daily research (Mangools) + deeper content surface (Semrush) = better outcomes than either alone",
     ] },
@@ -186,9 +186,9 @@ export const mangoolsVsSemrush: ReviewArticle = {
 
     { type: "h2", text: "What I'd do if I were starting fresh" },
 
-    { type: "p", text: "If I were launching a new solo SEO consultancy today with no tool stack and a $100/mo ceiling, I'd start with [Mangools Premium at $52.70/mo](https://mangools.com/plans-and-pricing) and add Semrush Pro+ at $248.17/mo the month the third client signed: That's the staged default that scales without burning budget on features I don't use yet." },
+    { type: "p", text: "If I were launching a new solo SEO consultancy today with no tool stack and a $100/mo ceiling, I'd start with [Mangools Premium at $52.70/mo](https://mangools.com/plans-and-pricing) and add Semrush Pro+ at $117.33/mo the month the third client signed: That's the staged default that scales without burning budget on features I don't use yet." },
 
-    { type: "p", text: "If I were launching an agency with 5+ clients from day one, I'd start with Semrush Pro+ at $248.17/mo and add Mangools Premium the month I started doing daily rank tracking on multiple small accounts: Different starting points for different business models: There's no single right answer, only the right answer for your stage." },
+    { type: "p", text: "If I were launching an agency with 5+ clients from day one, I'd start with Semrush Pro+ at $117.33/mo and add Mangools Premium the month I started doing daily rank tracking on multiple small accounts: Different starting points for different business models: There's no single right answer, only the right answer for your stage." },
 
     { type: "h2", text: "FAQ" },
 
@@ -199,7 +199,7 @@ export const mangoolsVsSemrush: ReviewArticle = {
       },
       {
         q: "Can I just use Semrush for everything?",
-        a: "Yes, and many agencies do. Semrush Pro+ at [$248.17/mo](https://www.semrush.com/pricing/seo-ai-search/) is a complete all-in-one suite. The reason to add Mangools is operational speed and cost. daily keyword research sessions are faster in KWFinder, and [$52.70/mo](https://mangools.com/plans-and-pricing) is meaningfully cheaper than a Semrush seat for the same workflow on smaller accounts.",
+        a: "Yes, and many agencies do. Semrush Pro+ at [$117.33/mo](https://www.semrush.com/pricing/seo-ai-search/) is a complete all-in-one suite. The reason to add Mangools is operational speed and cost. daily keyword research sessions are faster in KWFinder, and [$52.70/mo](https://mangools.com/plans-and-pricing) is meaningfully cheaper than a Semrush seat for the same workflow on smaller accounts.",
       },
       {
         q: "Which has the bigger keyword database?",
@@ -235,7 +235,7 @@ export const mangoolsVsSemrush: ReviewArticle = {
         {
           name: "Semrush. SEO & AI Search Pricing",
           url: "https://www.semrush.com/pricing/seo-ai-search/",
-          description: "Pro+ $248.17/mo annual, Advanced $455.67/mo annual.",
+          description: "Pro+ $117.33/mo annual, Advanced $455.67/mo annual.",
           sourceType: "vendor",
         },
         {

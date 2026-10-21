@@ -28,9 +28,9 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = buildMetadata({
-  title: "AI Social Media Management · From $200/mo Direct · White-Label $150-250/client",
+  title: "Social Media Marketing Services — AI-Powered",
   description:
-    "AI-assisted social media management. Direct Bronze $200 / Silver $300 / Gold $400 per month. White-label $150-250 / client / mo. Posts, community, short-form video, monthly reporting. 70% lower than traditional agencies.",
+    "Social media marketing services: content, posting, community and short-form video. 80% automated, 20% senior. Direct from $200/mo.",
   path: "/services/social-media",
 });
 
@@ -188,13 +188,13 @@ export default function SocialMediaServicePage() {
   return (
     <>
       <Hero
-        eyebrow="Social Media Management"
+        eyebrow="Social media marketing services"
         title={
           <>
-            Social that <em className="font-serif not-italic text-blue-600">shows up.</em>
+            Social media that <em className="font-serif not-italic text-blue-600">shows up.</em>
           </>
         }
-        subhead="Done-for-you social media management for businesses (Bronze $200 / Silver $300 / Gold $400) and agencies ($150-250 / client / mo white-label). Posts, community, short-form video, monthly reporting. AI + senior human production, 70% lower than traditional agencies."
+        subhead="Content, posting, community replies and short-form video across Instagram, Facebook, LinkedIn, X and TikTok. 80% runs on automation; the 20% that grows an audience goes to senior strategists. Month to month, no lock-in."
         primaryCta={{ label: "Request a 15-min call", href: "/contact#enquiry" }}
         secondaryCta={{ label: "See pricing", href: "/pricing" }}
         trustMicrocopy="Cancel anytime · No setup fees · 20% off annual"
@@ -211,7 +211,7 @@ export default function SocialMediaServicePage() {
             Social media management is the work of showing up consistently on the channels where your customers spend time. We handle content creation, posting, community management, and short-form video so you don&apos;t have to. Whether you want organic social that builds a brand or campaigns that convert, we run the full stack.
           </p>
           <p className="mt-4 text-neutral-900/65 leading-relaxed">
-            Most agencies charge $3,000-8,000/mo and still miss posts. We charge less because we automated the repetitive 80% of social media marketing and let senior strategists focus on the 20% that actually grows your audience. Same deliverables, lower overhead, real numbers every month.
+            The model is the advantage: automation carries the repetitive 80% of social media marketing — scheduling, first drafts, repurposing, reporting — so senior strategists spend every remaining hour on the 20% that actually grows an audience. Traditional agencies charge $3,000-8,000/mo per client and still miss posts. You get the same deliverables at a fraction of the overhead, with real numbers every month.
           </p>
         </ScrollReveal>
       </Section>
@@ -305,9 +305,9 @@ export default function SocialMediaServicePage() {
       {/* White-label pricing — standard $150-250 / client / mo */}
       <Section>
         <ScrollReveal className="max-w-2xl">
-          <Eyebrow className="mb-4">White-label pricing</Eyebrow>
+          <Eyebrow className="mb-4">For agencies and resellers</Eyebrow>
           <h2 className="text-3xl md:text-5xl font-bold leading-tight tracking-tight">
-            For agencies. <em className="font-serif not-italic text-blue-600">60%+ margin.</em>
+            Resell social, <em className="font-serif not-italic text-blue-600">keep 60%+ margin.</em>
           </h2>
           <p className="mt-4 text-neutral-900/70">
             {WL_ROW.description} Resell under your brand. We never talk to your client. Reports, posts, and replies ship with your logo, your domain, your voice.
@@ -368,7 +368,14 @@ export default function SocialMediaServicePage() {
                 >
                   white-label SEO
                 </Link>{" "}
-                at $200/client to ship a social + search retainer for $400 cost, $1,500+ client price.
+                at $200/client to ship a social + search retainer for $400 cost, $1,500+ client price.{" "}
+                <Link
+                  href="/for-agencies"
+                  className="text-blue-600 underline underline-offset-4 hover:text-blue-300"
+                >
+                  Agency partner programme
+                </Link>{" "}
+                covers onboarding, partner terms and the delivery cadence across a whole roster.
               </p>
             </div>
           </StaggerItem>

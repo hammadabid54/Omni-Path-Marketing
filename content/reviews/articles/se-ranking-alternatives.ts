@@ -43,7 +43,7 @@ export const seRankingAlternatives: ReviewArticle = {
 
     { type: "ul", items: [
       "**Switch if**: SE Ranking's white-label doesn't fit your workflow, OR you don't need grid-point local rank tracking, OR you can't justify $292.20/mo for Growth + Agency Pack.",
-      "**Add if**: you need content tools + PPC data alongside white-label rank tracking. Run [Semrush Pro+ at $248.17/mo](https://www.semrush.com/pricing/seo-ai-search/) alongside [SE Ranking Growth + Agency Pack at $292.20/mo](https://seranking.com/subscription.html). Total: $540.37/mo for the layered agency stack.",
+      "**Add if**: you need content tools + PPC data alongside white-label rank tracking. Run [Semrush Pro+ at $117.33/mo](https://www.semrush.com/pricing/seo-ai-search/) alongside [SE Ranking Growth + Agency Pack at $292.20/mo](https://seranking.com/subscription.html). Total: $540.37/mo for the layered agency stack.",
     ] },
 
     { type: "p", text: "The 'add' path is what I run on every agency client. SE Ranking handles white-label + rank tracking + grid-point local. Semrush handles content tools + PPC data + AI Visibility. The two together cover the full agency surface for $540.37/mo total." },
@@ -85,7 +85,7 @@ export const seRankingAlternatives: ReviewArticle = {
 
     { type: "ul", items: [
       "**Solo operator on 1–3 brands**: [Mangools Premium at $52.70/mo](https://mangools.com/plans-and-pricing). Skip SE Ranking entirely.",
-      "**Agency running 10–30 clients**: [SE Ranking Growth + Agency Pack at $292.20/mo](https://seranking.com/subscription.html) for white-label + rank tracking. Add [Semrush Pro+ at $248.17/mo](https://www.semrush.com/pricing/seo-ai-search/) for content tools + PPC. Total $540.37/mo, layered.",
+      "**Agency running 10–30 clients**: [SE Ranking Growth + Agency Pack at $292.20/mo](https://seranking.com/subscription.html) for white-label + rank tracking. Add [Semrush Pro+ at $117.33/mo](https://www.semrush.com/pricing/seo-ai-search/) for content tools + PPC. Total $540.37/mo, layered.",
       "**Agency running 30+ clients**: SE Ranking Enterprise (custom) + Semrush Advanced at $455.67/mo. The layered approach scales.",
     ] },
 
@@ -117,7 +117,7 @@ export const seRankingAlternatives: ReviewArticle = {
 
     { type: "h2", text: "How I run this in production" },
 
-    { type: "p", text: "On three agency clients at Omni Path Marketing, I run the 'add' path: [SE Ranking Growth + Agency Pack at $292.20/mo](https://seranking.com/subscription.html) for white-label rank tracking + grid-point local, [Semrush Pro+ at $248.17/mo](https://www.semrush.com/pricing/seo-ai-search/) for content tools + PPC data + AI Visibility. Total stack: $540.37/mo for the layered agency suite." },
+    { type: "p", text: "On three agency clients at Omni Path Marketing, I run the 'add' path: [SE Ranking Growth + Agency Pack at $292.20/mo](https://seranking.com/subscription.html) for white-label rank tracking + grid-point local, [Semrush Pro+ at $117.33/mo](https://www.semrush.com/pricing/seo-ai-search/) for content tools + PPC data + AI Visibility. Total stack: $540.37/mo for the layered agency suite." },
 
     { type: "p", text: "On solo-operator clients and small in-house teams, I run [Mangools Premium at $52.70/mo](https://mangools.com/plans-and-pricing) as the primary keyword + rank tracking tool, with [Semrush Pro+](https://www.semrush.com/pricing/seo-ai-search/) reserved for the content + PPC surface. The total stack at the solo scale is ~$300.87/mo vs the agency scale of $540.37/mo." },
 
@@ -146,7 +146,7 @@ export const seRankingAlternatives: ReviewArticle = {
       },
       {
         q: "Should I switch from SE Ranking or add Semrush alongside?",
-        a: "Add. The switching cost (rebuilding keyword lists, re-onboarding, losing historical data) is higher than the savings. Run [Semrush Pro+ at $248.17/mo](https://www.semrush.com/pricing/seo-ai-search/) alongside [SE Ranking Growth + Agency Pack at $292.20/mo](https://seranking.com/subscription.html). Total $540.37/mo covers content tools + PPC + white-label + grid-point local rank tracking. Most agencies running $50k+/mo SEO retainers run both.",
+        a: "Add. The switching cost (rebuilding keyword lists, re-onboarding, losing historical data) is higher than the savings. Run [Semrush Pro+ at $117.33/mo](https://www.semrush.com/pricing/seo-ai-search/) alongside [SE Ranking Growth + Agency Pack at $292.20/mo](https://seranking.com/subscription.html). Total $540.37/mo covers content tools + PPC + white-label + grid-point local rank tracking. Most agencies running $50k+/mo SEO retainers run both.",
       },
       {
         q: "Is Ahrefs better than SE Ranking for agencies?",
@@ -172,7 +172,7 @@ export const seRankingAlternatives: ReviewArticle = {
         {
           name: "Semrush: Pricing",
           url: "https://www.semrush.com/pricing/seo-ai-search/",
-          description: "Pro+ $248.17/mo annual, Advanced $455.67/mo. Reference for layered-stack math.",
+          description: "Pro+ $117.33/mo annual, Advanced $455.67/mo. Reference for layered-stack math.",
           sourceType: "vendor",
         },
         {

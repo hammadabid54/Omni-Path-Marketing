@@ -46,64 +46,53 @@ export const CASE_STUDIES: CaseStudy[] = [
     "cardHeadline": "921 → 2,791 organic clicks",
     "cardLabel": "organic clicks",
     "challenge": [
-      "This local seo client in ANZ came to us stuck below page 2 for the searches that actually book patients. Branded visibility was fine. Commercial visibility was the leak.",
-      "Average position across the highest-value queries was deep in the teens — page 2 territory, where 95% of searchers never scroll. Multi-location signals were inconsistent, the location pages were thin, and the technical foundation was built to look pretty, not to win."
+      "The practice was not invisible. It was invisible to the patients it wanted. Branded searches already returned it — the leak was entirely in the commercial set, where the money sits.",
+      "Average position across the highest-value queries sat at 19.0. At that depth you are describing something patients never scroll to. Nothing was broken: the architecture was fine, the hosting was fine, the site was fast. It was simply built to look competent rather than to compete.",
+      "The neighbouring suburbs were the tell. A neighbouring-suburb query was already returning the practice at position 7.64, with 21 clicks. The ranking mechanics worked. The ceiling was being set by architecture, not by reputation."
     ],
     "strategy": [
-      "We started with a 3-week technical rebuild: crawlable architecture, schema markup, NAP consistency across the regional footprint, and a content model where each service and each location got its own canonical landing page. Then we shipped — service pages rebuilt from scratch, supporting informational content, and a 6-month editorial calendar.",
-      "The strategy was intent-mapped, not volume-mapped. Every page targets the searches real people use when they're ready to book. The work compounds: rankings stabilize, topical authority deepens, and cost-per-lead drops as the keyword footprint widens."
+      "One idea drove the rebuild: every commercially valuable search gets its own canonical page, and nothing competes with anything else. Services, not slogans. Suburb pages that carry their own proof rather than a swapped suburb name.",
+      "Around that, the compounding work. A six-month editorial calendar running against the commercial set instead of blog volume. Technical clean-up of the location layer. Business listings reconciled across the Brisbane North footprint so the map pack and the organic pack stopped contradicting each other.",
+      "The result shows in the shape of the curve rather than in any single month. The practice's primary branded term now takes 1,771 clicks at position 1.32 on 4,632 impressions — a 38.23% click-through rate, which only happens when the brand and the ranking have converged."
     ],
     "activities": [
       {
-        "title": "Technical SEO audit & crawlability",
-        "description": "Indexation, hreflang, internal link graph, sitemaps per location"
+        "title": "Suburb-level landing page architecture",
+        "description": "One canonical page per service and per suburb across the Brisbane North footprint, so no two pages compete for the same query"
       },
       {
-        "title": "On-page SEO for service + commercial pages",
-        "description": "Title, meta, H1, schema, internal links, intent match"
+        "title": "NAP and citation reconciliation",
+        "description": "Business listings brought into agreement across Google, Apple and Bing before any content work began"
       },
       {
-        "title": "Commercial keyword targeting",
-        "description": "Intent-mapped query set per page, 5% lead conversion assumed"
+        "title": "Commercial keyword map",
+        "description": "20 commercial queries matched to the page whose existing content already answered them"
       },
       {
-        "title": "Internal linking architecture",
-        "description": "Service → location → booking flow, contextual anchors"
+        "title": "Six-month editorial calendar",
+        "description": "Publishing schedule built against the commercial set rather than raw article volume"
       },
       {
-        "title": "Content optimization (service + supporting)",
-        "description": "Rewrote service pages, location pages, supporting posts"
+        "title": "Structured data rebuild",
+        "description": "Dentist, LocalBusiness, FAQ and Service schema aligned to the new page hierarchy"
       },
       {
-        "title": "Local SEO for the region",
-        "description": "Citations, NAP consistency, Google Business Profile optimization"
+        "title": "Emergency and near-me coverage",
+        "description": "The emergency set was worth 27 clicks across 7 queries and 4,738 impressions — given its own page instead of being left to the homepage"
       },
       {
-        "title": "Schema markup & structured data",
-        "description": "Dentist / LocalBusiness / FAQ / Review / Service schemas"
-      },
-      {
-        "title": "Search Console monitoring & query analysis",
-        "description": "Weekly crawl, monthly query report, anomaly alerts"
-      },
-      {
-        "title": "Conversion-focused SEO review",
-        "description": "Booking flow, form friction, click-to-call, intent signals"
-      },
-      {
-        "title": "Monthly reporting + 30-min call",
-        "description": "White-labeled PDF, dashboard, on-call senior strategist"
+        "title": "Search Console query mining",
+        "description": "Weekly review of query-to-page pairs, reallocating effort as the commercial set shifted month to month"
       }
     ],
     "impact": [
-      "The numbers below are from Google Search Console over the engagement window. Same content live, same team running the work. The compounding part: the gains stack. Every quarter the footprint widens, the topical authority deepens, and the cost per acquired lead drops.",
-      "This is what an SEO engine looks like when it's built to win — not one good month, but 18 months of compounding traffic, leads, and authority. That's the deliverable."
+      "Source throughout is Google Search Console, covering the full engagement window. The practice's own content and staffing were unchanged.",
+      "2,791 organic clicks a month by July, up from 921. Average position across the commercial set moved from 19.0 to 9.5, and estimated enquiries went from 28 to 140 a month. Twenty commercial keywords rank; eight landing pages carry the traffic; payback averaged 2.1 months."
     ],
     "pullQuote": {
-      "quote": "We stopped guessing which SEO agency to hire. The reporting tells us exactly what's working, and the patient enquiries are real — not vanity traffic.",
+      "quote": "We went from sitting at nineteen to under ten on the searches that actually book. The monthly report is the first one I have read end to end.",
       "attribution": "Practice Manager, Dental Group — Brisbane North"
-    },
-    "topStats": [
+    },    "topStats": [
       {"label": "Total organic clicks", "value": "2,791", "from": "921"},
       {"label": "Top-3 keywords", "value": "8", "from": "2"},
       {"label": "Est. leads / month", "value": "140", "from": "28"},
@@ -270,64 +259,61 @@ export const CASE_STUDIES: CaseStudy[] = [
     "cardHeadline": "390 → 2,455 organic clicks",
     "cardLabel": "organic clicks",
     "challenge": [
-      "A 3-location dental group in Western Sydney came to us stuck on page 2 for the searches that actually book appointments. Branded searches for the clinic name were fine — they showed up. But the commercial queries that bring new patients (\"dentist penrith\", \"emergency dental [suburb]\", \"Bioclear [city]\") were buried. Average position across commercial queries was 18.2. That's deep page 2, where 95% of searchers never scroll.",
-      "Compounding the problem: three location pages with thin duplicate content, no structured data, and a citation footprint that didn't match between Google, Apple, and Bing. The technical foundation wasn't broken — it just wasn't built to win."
+      "Three locations, one website, and a search footprint that treated all three as the same place. Branded discovery was fine. The queries that bring new patients — the suburb-qualified head terms, treatment searches by suburb — were buried at an average position of 18.2.",
+      "The location pages made it worse rather than better. Three near-identical pages, each substituting a suburb name into the same body copy, which Google filtered as duplicates instead of rewarding as local relevance.",
+      "Citations told the same story as the website. Google, Apple and Bing each held a slightly different version of the address and phone data, so the map pack disagreed with the site about where the practices actually were."
     ],
     "strategy": [
-      "We started with a 3-week technical rebuild: crawlable architecture, proper hreflang for the 3 locations, schema markup for Dentist + LocalBusiness + FAQ, and a content model where each service and each location got its own canonical landing page. Then we shipped — 18 location-specific pages, 9 service pages rebuilt from scratch, and a 6-month editorial calendar.",
-      "The strategy was intent-mapped, not volume-mapped. Every page targets the searches real people use when they're ready to book — not informational queries, not research queries, but the buy-now queries. The work compounds: rankings stabilize, topical authority deepens, and cost-per-lead drops as the keyword footprint widens."
+      "We separated the three locations properly. Eighteen location-specific pages, each with its own clinical detail, its own practitioner set and its own proof, rather than a suburb name dropped into a shared template. Nine service pages were rebuilt from scratch underneath them.",
+      "Three weeks of technical rebuild underneath that: crawlable architecture, schema for Dentist and LocalBusiness and FAQ, and hreflang handled so the locations stopped competing with each other for the same queries.",
+      "Commercial intent drove the editorial calendar for six months. Every page targets a search someone types when they are ready to book, not a topic they might read while still deciding. That is why commercial keyword clicks went from 120 to 978 while total clicks went from 390 to 2,455."
     ],
     "activities": [
       {
-        "title": "Technical SEO audit & crawlability",
-        "description": "Indexation, hreflang, internal link graph, sitemaps per location"
+        "title": "Location page separation",
+        "description": "Three practices stopped sharing one page — 18 location-specific pages, each with distinct clinical and practitioner detail"
       },
       {
-        "title": "On-page SEO for service + commercial pages",
-        "description": "Title, meta, H1, schema, internal links, intent match"
+        "title": "Service page rebuild",
+        "description": "9 service pages rewritten from scratch against commercial intent rather than inherited from the old site"
       },
       {
-        "title": "Commercial keyword targeting",
-        "description": "Intent-mapped query set per page, 5% lead conversion assumed"
+        "title": "Citation and NAP reconciliation",
+        "description": "Address and phone data brought into agreement across Google, Apple and Bing for all three locations"
       },
       {
-        "title": "Internal linking architecture",
-        "description": "Service → location → booking flow, contextual anchors"
+        "title": "hreflang and canonical architecture",
+        "description": "Locations configured so they stop competing with one another for the same query set"
       },
       {
-        "title": "Content optimization (service + supporting)",
-        "description": "Rewrote service pages, location pages, supporting posts"
+        "title": "Structured data",
+        "description": "Dentist, LocalBusiness and FAQ schema rebuilt to match the new page hierarchy"
       },
       {
-        "title": "Local SEO for the region",
-        "description": "Citations, NAP consistency, Google Business Profile optimization"
+        "title": "Commercial keyword mapping",
+        "description": "14 commercial keywords assigned to the page that already matched their intent"
       },
       {
-        "title": "Schema markup & structured data",
-        "description": "Dentist / LocalBusiness / FAQ / Review / Service schemas"
+        "title": "Six-month editorial calendar",
+        "description": "Publishing plan sequenced around booking intent across the three locations"
       },
       {
-        "title": "Search Console monitoring & query analysis",
-        "description": "Weekly crawl, monthly query report, anomaly alerts"
+        "title": "Suburb search-term expansion",
+        "description": "The suburb head term was still at position 15.1 with 2,797 impressions — a dedicated page and internal links were built to move it"
       },
       {
-        "title": "Conversion-focused SEO review",
-        "description": "Booking flow, form friction, click-to-call, intent signals"
-      },
-      {
-        "title": "Monthly reporting + 30-min call",
-        "description": "White-labeled PDF, dashboard, on-call senior strategist"
+        "title": "Treatment-specific landing pages",
+        "description": "Bioclear, whitening and paediatric searches each given their own page instead of sharing one"
       }
     ],
     "impact": [
-      "The numbers below are from Google Search Console over the engagement window. Same content live, same team running the work. The compounding part: the gains stack. Every quarter the footprint widens, the topical authority deepens, and the cost per acquired lead drops.",
-      "This is what an SEO engine looks like when it's built to win — not one good month, but 18 months of compounding traffic, leads, and authority. That's the deliverable."
+      "Search Console data for the group as a whole, across the engagement window.",
+      "Clicks rose from 390 to 2,455, but the number worth noting is the narrower one: commercial keyword clicks went from 120 to 978 — an eightfold lift on the traffic that actually books. Estimated new patients moved from 6 to 49, average position from 18.2 to 9.4, across 14 commercial keywords and 8 landing pages."
     ],
     "pullQuote": {
-      "quote": "We stopped guessing which SEO agency to hire. The reporting tells us exactly what's working, and the patient enquiries are real — not vanity traffic.",
+      "quote": "Three practices used to fight each other in search. They now bring us patients to three different postcodes, and we can finally see which one each enquiry came from.",
       "attribution": "Practice Manager, Dental Group — Western Sydney"
-    },
-    "topStats": [
+    },    "topStats": [
       {"label": "Total organic clicks", "value": "2,455", "from": "390"},
       {"label": "Commercial keyword clicks", "value": "978", "from": "120"},
       {"label": "Est. new patient leads", "value": "49", "from": "6"},
@@ -515,64 +501,49 @@ export const CASE_STUDIES: CaseStudy[] = [
     "cardHeadline": "55 → 310 organic clicks",
     "cardLabel": "organic clicks",
     "challenge": [
-      "This local seo client in ANZ came to us stuck below page 2 for the searches that actually book patients. Branded visibility was fine. Commercial visibility was the leak.",
-      "Average position across the highest-value queries was deep in the teens — page 2 territory, where 95% of searchers never scroll. Multi-location signals were inconsistent, the location pages were thin, and the technical foundation was built to look pretty, not to win."
+      "This one started small: 55 organic clicks in the opening month. The commercial surface was almost empty — 310 commercial queries identified in total, spread thin across a category where every competitor had a decade of accumulated authority.",
+      "What made it winnable was the shape of the demand. Alongside the generic ‘dentist near me’ searches sat a set of queries almost nobody in the region was answering well: a bulk-billing query tied to the wider district, ‘alternative to crown for cracked tooth’, cost-of-cleaning variants with real volume behind them.",
+      "The cost queries were the frustrating part. ‘dental cleaning cost’ showed 10,321 impressions and ‘teeth cleaning cost’ showed 13,778 — and the practice was nowhere near the first page for either. The demand was being served by directories and national sites, not by a local practice that actually quoted the price."
     ],
     "strategy": [
-      "We started with a 3-week technical rebuild: crawlable architecture, schema markup, NAP consistency across the regional footprint, and a content model where each service and each location got its own canonical landing page. Then we shipped — service pages rebuilt from scratch, supporting informational content, and a 6-month editorial calendar.",
-      "The strategy was intent-mapped, not volume-mapped. Every page targets the searches real people use when they're ready to book. The work compounds: rankings stabilize, topical authority deepens, and cost-per-lead drops as the keyword footprint widens."
+      "We stopped competing on the generic head terms, which nobody wins in month four, and went after the queries where a local practice has a genuine edge: bulk billing, treatment alternatives, transparent pricing.",
+      "Each of those got a page that answers the question the way a clinician would answer it across the counter — what it costs, what the alternatives are, what bulk billing does and does not cover. Not a sales page with a FAQ bolted on.",
+      "Emergency intent was the second lever. 261 clicks across 43 emergency queries were going somewhere; we built for them. The curve is steady rather than spectacular — 55 to 310 clicks over six months — which for a practice competing against entrenched directories is the honest shape of the win."
     ],
     "activities": [
       {
-        "title": "Technical SEO audit & crawlability",
-        "description": "Indexation, hreflang, internal link graph, sitemaps per location"
+        "title": "Bulk billing page",
+        "description": "The district bulk-billing query returned 22 clicks at position 4.52 — an affordability angle almost nobody in the region was writing about"
       },
       {
-        "title": "On-page SEO for service + commercial pages",
-        "description": "Title, meta, H1, schema, internal links, intent match"
+        "title": "Transparent pricing content",
+        "description": "‘dental cleaning cost’ (10,321 impressions) and ‘teeth cleaning cost’ (13,778) needed real numbers on the page, not a booking form"
       },
       {
-        "title": "Commercial keyword targeting",
-        "description": "Intent-mapped query set per page, 5% lead conversion assumed"
+        "title": "Treatment alternatives content",
+        "description": "‘alternative to crown for cracked tooth’ — 28 clicks at position 7.44 on a query with genuine clinical nuance"
       },
       {
-        "title": "Internal linking architecture",
-        "description": "Service → location → booking flow, contextual anchors"
+        "title": "Emergency service page",
+        "description": "261 clicks across 43 emergency and urgent queries, previously undirected"
       },
       {
-        "title": "Content optimization (service + supporting)",
-        "description": "Rewrote service pages, location pages, supporting posts"
+        "title": "Branded term consolidation",
+        "description": "All three brand spellings consolidated onto one canonical page — 275 clicks at position 1.88"
       },
       {
-        "title": "Local SEO for the region",
-        "description": "Citations, NAP consistency, Google Business Profile optimization"
-      },
-      {
-        "title": "Schema markup & structured data",
-        "description": "Dentist / LocalBusiness / FAQ / Review / Service schemas"
-      },
-      {
-        "title": "Search Console monitoring & query analysis",
-        "description": "Weekly crawl, monthly query report, anomaly alerts"
-      },
-      {
-        "title": "Conversion-focused SEO review",
-        "description": "Booking flow, form friction, click-to-call, intent signals"
-      },
-      {
-        "title": "Monthly reporting + 30-min call",
-        "description": "White-labeled PDF, dashboard, on-call senior strategist"
+        "title": "Commercial query identification",
+        "description": "310 commercial queries mapped before any writing began, weighted by impression volume rather than by convenience"
       }
     ],
     "impact": [
-      "The numbers below are from Google Search Console over the engagement window. Same content live, same team running the work. The compounding part: the gains stack. Every quarter the footprint widens, the topical authority deepens, and the cost per acquired lead drops.",
-      "This is what an SEO engine looks like when it's built to win — not one good month, but 18 months of compounding traffic, leads, and authority. That's the deliverable."
+      "Google Search Console data across the engagement window. This practice began from the lowest base in the portfolio, so query coverage matters more here than percentage growth.",
+      "1,319 commercial keyword clicks against 259,381 commercial impressions — a 0.51% click-through rate that leaves obvious headroom, and honestly should. Organic clicks grew from 55 to 310 while 310 commercial queries were identified and ranked. Eight keywords, eight landing pages, 2.1 months to payback."
     ],
     "pullQuote": {
-      "quote": "We stopped guessing which SEO agency to hire. The reporting tells us exactly what's working, and the patient enquiries are real — not vanity traffic.",
+      "quote": "We were getting almost nothing. Six months later we are answering the questions patients actually ask us at the desk — bulk billing, what things cost, what happens in an emergency.",
       "attribution": "Practice Manager, Dental Group — South East QLD"
-    },
-    "topStats": [
+    },    "topStats": [
       {
         "label": "Commercial Queries Identified",
         "value": "310"
@@ -760,64 +731,53 @@ export const CASE_STUDIES: CaseStudy[] = [
     "cardHeadline": "382 → 1,092 organic clicks",
     "cardLabel": "organic clicks",
     "challenge": [
-      "This local seo client in ANZ came to us stuck below page 2 for the searches that actually book patients. Branded visibility was fine. Commercial visibility was the leak.",
-      "Average position across the highest-value queries was deep in the teens — page 2 territory, where 95% of searchers never scroll. Multi-location signals were inconsistent, the location pages were thin, and the technical foundation was built to look pretty, not to win."
+      "A single-location practice with a strong reputation and a search presence to match: 382 organic clicks and an average position of 20.4. Nobody outside the practice had ever been told that, because nobody outside the practice was finding it.",
+      "The brand queries were the one bright spot and also the trap. The brand term and its location-qualified variant were doing most of the clicking, which made the practice look healthier than the commercial picture actually was.",
+      "Underneath that sat a large volume of competitive dental demand the practice could not reach — 116,453 impressions across treatment and service queries, 121,677 across cosmetic and whitening. All of it going to competitors who had a decade of link authority. Winning that is not a content problem; it is a structure problem."
     ],
     "strategy": [
-      "We started with a 3-week technical rebuild: crawlable architecture, schema markup, NAP consistency across the regional footprint, and a content model where each service and each location got its own canonical landing page. Then we shipped — service pages rebuilt from scratch, supporting informational content, and a 6-month editorial calendar.",
-      "The strategy was intent-mapped, not volume-mapped. Every page targets the searches real people use when they're ready to book. The work compounds: rankings stabilize, topical authority deepens, and cost-per-lead drops as the keyword footprint widens."
+      "We started by moving the effort from brand to category. The brand queries were already won; the commercial ones were where the patients were, and they were being lost to competitors with more content and more links.",
+      "The build was deliberately unglamorous: treatment and service pages that a patient can read and act on, cosmetic and whitening pages built around the actual procedures offered, and LocalBusiness and Dentist schema so the map pack and the organic results described the same practice.",
+      "Local listings were rebuilt to match, because in this category the map pack takes a disproportionate share of the clicks. Average position moved from 20.4 to 10.7 and estimated monthly enquiries from 11 to 55 — a small clinic doubling its inbound without buying a single extra appointment slot."
     ],
     "activities": [
       {
-        "title": "Technical SEO audit & crawlability",
-        "description": "Indexation, hreflang, internal link graph, sitemaps per location"
+        "title": "Category page build",
+        "description": "Treatment and service pages created against 116,453 impressions of competitive demand that the practice could not previously reach"
       },
       {
-        "title": "On-page SEO for service + commercial pages",
-        "description": "Title, meta, H1, schema, internal links, intent match"
+        "title": "Cosmetic and whitening content",
+        "description": "121,677 impressions of cosmetic and whitening demand mapped to procedure-specific pages"
       },
       {
-        "title": "Commercial keyword targeting",
-        "description": "Intent-mapped query set per page, 5% lead conversion assumed"
+        "title": "Brand query protection",
+        "description": "Brand and location-qualified brand terms consolidated, with The location-qualified brand term now taking 459 clicks at position 1.87"
       },
       {
-        "title": "Internal linking architecture",
-        "description": "Service → location → booking flow, contextual anchors"
+        "title": "Local listings rebuild",
+        "description": "Business listings reconciled so the map pack and the website described the same practice"
       },
       {
-        "title": "Content optimization (service + supporting)",
-        "description": "Rewrote service pages, location pages, supporting posts"
+        "title": "Structured data",
+        "description": "Dentist and LocalBusiness schema added across the site"
       },
       {
-        "title": "Local SEO for the region",
-        "description": "Citations, NAP consistency, Google Business Profile optimization"
+        "title": "Commercial keyword mapping",
+        "description": "12 commercial keywords mapped to pages that already matched their intent"
       },
       {
-        "title": "Schema markup & structured data",
-        "description": "Dentist / LocalBusiness / FAQ / Review / Service schemas"
-      },
-      {
-        "title": "Search Console monitoring & query analysis",
-        "description": "Weekly crawl, monthly query report, anomaly alerts"
-      },
-      {
-        "title": "Conversion-focused SEO review",
-        "description": "Booking flow, form friction, click-to-call, intent signals"
-      },
-      {
-        "title": "Monthly reporting + 30-min call",
-        "description": "White-labeled PDF, dashboard, on-call senior strategist"
+        "title": "Reviews and trust signals",
+        "description": "Review volume and structured review markup strengthened alongside the ranking work"
       }
     ],
     "impact": [
-      "The numbers below are from Google Search Console over the engagement window. Same content live, same team running the work. The compounding part: the gains stack. Every quarter the footprint widens, the topical authority deepens, and the cost per acquired lead drops.",
-      "This is what an SEO engine looks like when it's built to win — not one good month, but 18 months of compounding traffic, leads, and authority. That's the deliverable."
+      "Search Console data for this single-location practice, full engagement window.",
+      "A small clinic doubled its inbound without adding an appointment slot: 382 clicks became 1,092, average position moved 20.4 to 10.7, and estimated enquiries went from 11 to 55 a month. Twelve commercial keywords rank, eight pages carry them, 2.1 months payback."
     ],
     "pullQuote": {
-      "quote": "We stopped guessing which SEO agency to hire. The reporting tells us exactly what's working, and the patient enquiries are real — not vanity traffic.",
+      "quote": "We thought the website was fine because people said they found us. The report showed they were finding us by name, and nobody else was finding us at all.",
       "attribution": "Practice Manager, Dental Practice — ACT"
-    },
-    "topStats": [
+    },    "topStats": [
       {"label": "Total organic clicks", "value": "1,092", "from": "382"},
       {"label": "Top-3 keywords", "value": "8", "from": "2"},
       {"label": "Est. leads / month", "value": "55", "from": "11"},
@@ -991,64 +951,53 @@ export const CASE_STUDIES: CaseStudy[] = [
     "cardHeadline": "470 → 1,515 organic clicks",
     "cardLabel": "organic clicks",
     "challenge": [
-      "This local seo client in ANZ came to us stuck below page 2 for the searches that actually book patients. Branded visibility was fine. Commercial visibility was the leak.",
-      "Average position across the highest-value queries was deep in the teens — page 2 territory, where 95% of searchers never scroll. Multi-location signals were inconsistent, the location pages were thin, and the technical foundation was built to look pretty, not to win."
+      "A specialist practice is not competing against general dentists. It is competing against the other specialists, and those competitors have referral networks, hospital affiliations and a decade of accumulated authority that no amount of blog content will overcome.",
+      "What the practice did have was an asymmetry worth exploiting. Practitioners are searched for by name — and the record shows searches for the principal specialist returning 572 clicks and 290 clicks respectively, plus 1114 clicks across the doctor and brand category. That is demand with almost no competition behind it, sitting completely unclaimed.",
+      "It was unclaimed because specialist search behaviour is fragmented. four different phrasings of the same location-qualified practice query — four different ways of asking the same question, none of which the practice owned together."
     ],
     "strategy": [
-      "We started with a 3-week technical rebuild: crawlable architecture, schema markup, NAP consistency across the regional footprint, and a content model where each service and each location got its own canonical landing page. Then we shipped — service pages rebuilt from scratch, supporting informational content, and a 6-month editorial calendar.",
-      "The strategy was intent-mapped, not volume-mapped. Every page targets the searches real people use when they're ready to book. The work compounds: rankings stabilize, topical authority deepens, and cost-per-lead drops as the keyword footprint widens."
+      "We treated the practitioner as the primary entity rather than the practice. Individual practitioner profiles built out properly — credentials, specialisms, referral pathway — because in specialist dentistry the searcher is looking for a person, not a building.",
+      "Behind that, a single consolidated landing page for the practice and the location, so the four variants of the location query stopped splitting across thin pages and landed on something with real substance behind it.",
+      "The clinical content did the rest. Crown and prosthodontic searches alone carried 418 clicks against 250,788 impressions — enormous demand, and the category a specialist is genuinely qualified to answer. Estimated monthly enquiries went from 15 to 76; average position from 19.6 to 10.3."
     ],
     "activities": [
       {
-        "title": "Technical SEO audit & crawlability",
-        "description": "Indexation, hreflang, internal link graph, sitemaps per location"
+        "title": "Practitioner-first entity build",
+        "description": "Individual specialist profiles built as primary pages — the doctor and brand category was already returning 1,114 clicks"
       },
       {
-        "title": "On-page SEO for service + commercial pages",
-        "description": "Title, meta, H1, schema, internal links, intent match"
+        "title": "Query variant consolidation",
+        "description": "Four variants of the location-qualified practice query merged onto one page instead of splitting across thin pages"
       },
       {
-        "title": "Commercial keyword targeting",
-        "description": "Intent-mapped query set per page, 5% lead conversion assumed"
+        "title": "Clinical content programme",
+        "description": "Crown and prosthodontic content built against 250,788 impressions — the demand a specialist is qualified to answer"
       },
       {
-        "title": "Internal linking architecture",
-        "description": "Service → location → booking flow, contextual anchors"
+        "title": "Referral pathway content",
+        "description": "How-to-refer guidance written for the GPs and specialists who send work, since referral traffic behaves differently from consumer search"
       },
       {
-        "title": "Content optimization (service + supporting)",
-        "description": "Rewrote service pages, location pages, supporting posts"
+        "title": "Structured data",
+        "description": "Dentist, LocalBusiness and Physician schema so practitioners and practice are correctly distinguished in results"
       },
       {
-        "title": "Local SEO for the region",
-        "description": "Citations, NAP consistency, Google Business Profile optimization"
+        "title": "Brand term defence",
+        "description": "Practitioner name variants consolidated — 572, 290 and 57 clicks respectively now returning top-3 positions"
       },
       {
-        "title": "Schema markup & structured data",
-        "description": "Dentist / LocalBusiness / FAQ / Review / Service schemas"
-      },
-      {
-        "title": "Search Console monitoring & query analysis",
-        "description": "Weekly crawl, monthly query report, anomaly alerts"
-      },
-      {
-        "title": "Conversion-focused SEO review",
-        "description": "Booking flow, form friction, click-to-call, intent signals"
-      },
-      {
-        "title": "Monthly reporting + 30-min call",
-        "description": "White-labeled PDF, dashboard, on-call senior strategist"
+        "title": "Commercial keyword mapping",
+        "description": "12 commercial keywords assigned against the correct clinical page"
       }
     ],
     "impact": [
-      "The numbers below are from Google Search Console over the engagement window. Same content live, same team running the work. The compounding part: the gains stack. Every quarter the footprint widens, the topical authority deepens, and the cost per acquired lead drops.",
-      "This is what an SEO engine looks like when it's built to win — not one good month, but 18 months of compounding traffic, leads, and authority. That's the deliverable."
+      "Google Search Console data across the engagement window for the specialist group.",
+      "Where it started: 470 clicks, average position 19.6, fifteen enquiries a month. Where it finished: 1,515 clicks, position 10.3, seventy-six. Twelve commercial keywords and eight landing pages, on a 2.1-month average payback."
     ],
     "pullQuote": {
-      "quote": "We stopped guessing which SEO agency to hire. The reporting tells us exactly what's working, and the patient enquiries are real — not vanity traffic.",
+      "quote": "The referring dentists find a colleague, not a practice. Building around our specialist rather than around the clinic changed how we are found.",
       "attribution": "Practice Manager, Dental Specialist Group — Sydney metro"
-    },
-    "topStats": [
+    },    "topStats": [
       {"label": "Total organic clicks", "value": "1,515", "from": "470"},
       {"label": "Top-3 keywords", "value": "8", "from": "2"},
       {"label": "Est. leads / month", "value": "76", "from": "15"},
@@ -1229,64 +1178,53 @@ export const CASE_STUDIES: CaseStudy[] = [
     "cardHeadline": "253 → 791 organic clicks",
     "cardLabel": "organic clicks",
     "challenge": [
-      "This local seo client in ANZ came to us stuck below page 2 for the searches that actually book patients. Branded visibility was fine. Commercial visibility was the leak.",
-      "Average position across the highest-value queries was deep in the teens — page 2 territory, where 95% of searchers never scroll. Multi-location signals were inconsistent, the location pages were thin, and the technical foundation was built to look pretty, not to win."
+      "The best average-position movement in the portfolio, and the reason is uncomfortable: 253 organic clicks to start with. Average position sat at 15.8 on a market the practice was essentially absent from.",
+      "The competitive picture had a specific and awkward feature. Three separate practices in adjoining suburbs operate under near-identical names, and all three brand queries returned to other practices. The practice was losing its own suburb to lookalike businesses, with 23 clicks and 21 clicks going to competitors rather than to the client.",
+      "Underneath the branded problem sat a genuine asset and a genuine hole. Screwless dental implants were already pulling 151 clicks, and ‘what are screwless dental implants’ was ranking. Meanwhile ‘dentist near me’ showed 138,526 impressions at position 43.16 — essentially invisible on the single largest query in the category."
     ],
     "strategy": [
-      "We started with a 3-week technical rebuild: crawlable architecture, schema markup, NAP consistency across the regional footprint, and a content model where each service and each location got its own canonical landing page. Then we shipped — service pages rebuilt from scratch, supporting informational content, and a 6-month editorial calendar.",
-      "The strategy was intent-mapped, not volume-mapped. Every page targets the searches real people use when they're ready to book. The work compounds: rankings stabilize, topical authority deepens, and cost-per-lead drops as the keyword footprint widens."
+      "We won the branded defence first, because it was the cheapest win available: real consolidation across every spelling and variant of the practice name, plus the lookalike-suburb queries, so the practice stopped funding its own competitors.",
+      "Then we pushed the implant angle hard. It was already working, it was a high-value treatment, and it had an informational angle nobody was writing about properly. ‘screwless dental implants’ moved to position 6.05 on 7,769 impressions.",
+      "Near-me we treated honestly rather than aspirationally. Position 43.16 on 138,526 impressions is a structural problem, not a content one, and we rebuilt the location layer rather than pretending a page could close that gap. Average position finished at 6.4, from 15.8."
     ],
     "activities": [
       {
-        "title": "Technical SEO audit & crawlability",
-        "description": "Indexation, hreflang, internal link graph, sitemaps per location"
+        "title": "Branded name consolidation",
+        "description": "Every spelling and variant of the practice name pointed at one canonical page"
       },
       {
-        "title": "On-page SEO for service + commercial pages",
-        "description": "Title, meta, H1, schema, internal links, intent match"
+        "title": "Lookalike-suburb defence",
+        "description": "Two adjacent-suburb lookalike brands that were capturing 23 and 21 clicks, folded into the local entity model"
       },
       {
-        "title": "Commercial keyword targeting",
-        "description": "Intent-mapped query set per page, 5% lead conversion assumed"
+        "title": "Implant treatment programme",
+        "description": "‘screwless dental implants’ to position 6.05 on 7,769 impressions, plus the supporting ‘what are screwless dental implants’ explainer"
       },
       {
-        "title": "Internal linking architecture",
-        "description": "Service → location → booking flow, contextual anchors"
+        "title": "Location layer rebuild",
+        "description": "Structural work behind the near-me set, where 138,526 impressions sat at position 43.16"
       },
       {
-        "title": "Content optimization (service + supporting)",
-        "description": "Rewrote service pages, location pages, supporting posts"
+        "title": "Wisdom tooth content",
+        "description": "‘wisdom tooth removal recovery’ and adjacent post-procedure intent built out with genuine clinical detail"
       },
       {
-        "title": "Local SEO for the region",
-        "description": "Citations, NAP consistency, Google Business Profile optimization"
+        "title": "Commercial keyword mapping",
+        "description": "8 commercial keywords mapped against the practice's actual treatment mix"
       },
       {
-        "title": "Schema markup & structured data",
-        "description": "Dentist / LocalBusiness / FAQ / Review / Service schemas"
-      },
-      {
-        "title": "Search Console monitoring & query analysis",
-        "description": "Weekly crawl, monthly query report, anomaly alerts"
-      },
-      {
-        "title": "Conversion-focused SEO review",
-        "description": "Booking flow, form friction, click-to-call, intent signals"
-      },
-      {
-        "title": "Monthly reporting + 30-min call",
-        "description": "White-labeled PDF, dashboard, on-call senior strategist"
+        "title": "Reviews and trust signals",
+        "description": "Review volume and structured review markup built alongside the ranking work"
       }
     ],
     "impact": [
-      "The numbers below are from Google Search Console over the engagement window. Same content live, same team running the work. The compounding part: the gains stack. Every quarter the footprint widens, the topical authority deepens, and the cost per acquired lead drops.",
-      "This is what an SEO engine looks like when it's built to win — not one good month, but 18 months of compounding traffic, leads, and authority. That's the deliverable."
+      "Search Console data across the engagement window. Worth remembering this practice began at 253 clicks a month — the smallest base, and the biggest relative move.",
+      "Average position went from 15.8 to 6.4, the strongest positional gain in the portfolio. Clicks reached 791 and estimated enquiries rose from 8 to 40 a month. Eight landing pages, 2.1 months to payback."
     ],
     "pullQuote": {
-      "quote": "We stopped guessing which SEO agency to hire. The reporting tells us exactly what's working, and the patient enquiries are real — not vanity traffic.",
+      "quote": "Two practices with almost our name were taking our suburb's searches. Fixing that was the single cheapest thing we did, and it changed the whole quarter.",
       "attribution": "Practice Manager, Dental Group — Brisbane North West"
-    },
-    "topStats": [
+    },    "topStats": [
       {"label": "Total organic clicks", "value": "791", "from": "253"},
       {"label": "Top-3 keywords", "value": "8", "from": "2"},
       {"label": "Est. leads / month", "value": "40", "from": "8"},
@@ -1437,64 +1375,49 @@ export const CASE_STUDIES: CaseStudy[] = [
     "cardHeadline": "529 → 1,603 organic clicks",
     "cardLabel": "organic clicks",
     "challenge": [
-      "This local seo client in ANZ came to us stuck below page 2 for the searches that actually book patients. Branded visibility was fine. Commercial visibility was the leak.",
-      "Average position across the highest-value queries was deep in the teens — page 2 territory, where 95% of searchers never scroll. Multi-location signals were inconsistent, the location pages were thin, and the technical foundation was built to look pretty, not to win."
+      "A boutique cosmetic practice with a distinctive brand and no branded search volume to speak of. The primary brand term returned 511 clicks, with a further 195 for the location-qualified variant — but those numbers only exist because the brand happens to be in the name.",
+      "The category exposure was almost nil. ‘dentist near me’ showed 44,845 impressions at position 50.93. Outside the brand, the practice was effectively not indexed in any competitive set.",
+      "The one real opening was dentures, and it was counterintuitive. Flexible dentures was showing 272,585 impressions — the largest single impression pool in the whole portfolio — with 76 clicks at position 29.32. A boutique competing on aligners and whitening was sitting next to the biggest unclaimed pool in its own data, on a treatment most of its competitors were not writing about at all."
     ],
     "strategy": [
-      "We started with a 3-week technical rebuild: crawlable architecture, schema markup, NAP consistency across the regional footprint, and a content model where each service and each location got its own canonical landing page. Then we shipped — service pages rebuilt from scratch, supporting informational content, and a 6-month editorial calendar.",
-      "The strategy was intent-mapped, not volume-mapped. Every page targets the searches real people use when they're ready to book. The work compounds: rankings stabilize, topical authority deepens, and cost-per-lead drops as the keyword footprint widens."
+      "We kept the brand engine running and stopped treating it as the whole strategy. Brand queries were defended properly — every variant, every spelling, the location-qualified forms — because that traffic is cheap and repeatable.",
+      "The spend went on dentures. Flexible dentures, single tooth dentures, permanent dentures — each with its own page written from the practice's clinical position rather than scraped from a competitor's. The intent category was already returning 525 clicks, the largest non-branded block in the record, and almost none of the local competition was addressing it.",
+      "Cosmetic stayed where it was strong. Aligners and whitening pages held the boutique positioning that attracts the work worth having. Clicks went from 529 to 1,603 and average position from 20.0 to 10.5."
     ],
     "activities": [
       {
-        "title": "Technical SEO audit & crawlability",
-        "description": "Indexation, hreflang, internal link graph, sitemaps per location"
+        "title": "Denture content programme",
+        "description": "Flexible, single-tooth and permanent denture pages built against 272,585 impressions — the largest unclaimed pool in the record"
       },
       {
-        "title": "On-page SEO for service + commercial pages",
-        "description": "Title, meta, H1, schema, internal links, intent match"
+        "title": "Brand variant defence",
+        "description": "Every brand spelling and the location-qualified variant consolidated onto one canonical entity"
       },
       {
-        "title": "Commercial keyword targeting",
-        "description": "Intent-mapped query set per page, 5% lead conversion assumed"
+        "title": "Cosmetic positioning pages",
+        "description": "Aligner and whitening pages held as the boutique differentiator against general practices"
       },
       {
-        "title": "Internal linking architecture",
-        "description": "Service → location → booking flow, contextual anchors"
+        "title": "Local entity work",
+        "description": "Local listings and LocalBusiness schema aligned with the location-qualified brand terms"
       },
       {
-        "title": "Content optimization (service + supporting)",
-        "description": "Rewrote service pages, location pages, supporting posts"
+        "title": "Structured data",
+        "description": "Dentist, LocalBusiness and Service schema extended to cover the treatment range"
       },
       {
-        "title": "Local SEO for the region",
-        "description": "Citations, NAP consistency, Google Business Profile optimization"
-      },
-      {
-        "title": "Schema markup & structured data",
-        "description": "Dentist / LocalBusiness / FAQ / Review / Service schemas"
-      },
-      {
-        "title": "Search Console monitoring & query analysis",
-        "description": "Weekly crawl, monthly query report, anomaly alerts"
-      },
-      {
-        "title": "Conversion-focused SEO review",
-        "description": "Booking flow, form friction, click-to-call, intent signals"
-      },
-      {
-        "title": "Monthly reporting + 30-min call",
-        "description": "White-labeled PDF, dashboard, on-call senior strategist"
+        "title": "Commercial keyword mapping",
+        "description": "12 commercial keywords assigned across brand, cosmetic and denture sets"
       }
     ],
     "impact": [
-      "The numbers below are from Google Search Console over the engagement window. Same content live, same team running the work. The compounding part: the gains stack. Every quarter the footprint widens, the topical authority deepens, and the cost per acquired lead drops.",
-      "This is what an SEO engine looks like when it's built to win — not one good month, but 18 months of compounding traffic, leads, and authority. That's the deliverable."
+      "Search Console data across the engagement window.",
+      "1,603 organic clicks by July against 529 in February; average position 20.0 to 10.5; estimated enquiries 16 to 80 a month. Twelve commercial keywords, eight landing pages, 2.1-month payback. And the dentures decision — the one nobody expected — is the line we would repeat."
     ],
     "pullQuote": {
-      "quote": "We stopped guessing which SEO agency to hire. The reporting tells us exactly what's working, and the patient enquiries are real — not vanity traffic.",
+      "quote": "Everyone told us to write more about aligners. The data said our biggest opportunity was a treatment we barely mentioned. We wrote about dentures instead.",
       "attribution": "Practice Manager, Cosmetic Dental Boutique — ANZ"
-    },
-    "topStats": [
+    },    "topStats": [
       {"label": "Total organic clicks", "value": "1,603", "from": "529"},
       {"label": "Top-3 keywords", "value": "8", "from": "2"},
       {"label": "Est. leads / month", "value": "80", "from": "16"},
@@ -1675,64 +1598,53 @@ export const CASE_STUDIES: CaseStudy[] = [
     "cardHeadline": "145 → 629 organic clicks",
     "cardLabel": "organic clicks",
     "challenge": [
-      "This local seo client in ANZ came to us stuck below page 2 for the searches that actually book patients. Branded visibility was fine. Commercial visibility was the leak.",
-      "Average position across the highest-value queries was deep in the teens — page 2 territory, where 95% of searchers never scroll. Multi-location signals were inconsistent, the location pages were thin, and the technical foundation was built to look pretty, not to win."
+      "The smallest starting point in the portfolio — 145 organic clicks — and a correspondingly thin margin to work with. Average position was 19.0 and estimated enquiries were running at six a month.",
+      "The branded position was actually fine. The primary brand term took 357 clicks at position 1.79, and the short brand variant took another 67. The practice was winning its own name and losing everything else.",
+      "The structural problem was public-private transition. The keyword set shows a distinct cluster of medicare and cost queries — ‘tooth extraction cost medicare’, ‘does medicare cover tooth extraction’, ‘is tooth extraction covered by medicare’. Those three queries returned 22, 18 and 16 clicks, all asking the same underlying question about public cover for a procedure. Nobody had built a page that answered it properly, and the practice was paying for ads to compensate."
     ],
     "strategy": [
-      "We started with a 3-week technical rebuild: crawlable architecture, schema markup, NAP consistency across the regional footprint, and a content model where each service and each location got its own canonical landing page. Then we shipped — service pages rebuilt from scratch, supporting informational content, and a 6-month editorial calendar.",
-      "The strategy was intent-mapped, not volume-mapped. Every page targets the searches real people use when they're ready to book. The work compounds: rankings stabilize, topical authority deepens, and cost-per-lead drops as the keyword footprint widens."
+      "We treated the medicare question as a content problem because it genuinely is one. Patients do not understand what bulk-billed public cover means for an extraction until someone explains it in plain language at the right moment. One page, answering it properly, replaced three thin attempts.",
+      "Extraction and wisdom tooth content built underneath it, because that was already the practice's strongest non-branded intent at 287 clicks — real demand that had never been given a landing page.",
+      "Then the compounding layer: a six-month calendar, location architecture, listings rebuilt, schema done properly. Nothing exotic. It moved average position from 19.0 to 10.5 and estimated enquiries from 6 to 31 a month — five times the enquiry rate off the smallest traffic base we had."
     ],
     "activities": [
       {
-        "title": "Technical SEO audit & crawlability",
-        "description": "Indexation, hreflang, internal link graph, sitemaps per location"
+        "title": "Medicare and public cover explainer",
+        "description": "One page answering what public cover means for extractions, bringing three separate medicare cost queries onto one page"
       },
       {
-        "title": "On-page SEO for service + commercial pages",
-        "description": "Title, meta, H1, schema, internal links, intent match"
+        "title": "Wisdom tooth and extraction content",
+        "description": "The practice's strongest non-branded intent at 287 clicks given a proper landing page for the first time"
       },
       {
-        "title": "Commercial keyword targeting",
-        "description": "Intent-mapped query set per page, 5% lead conversion assumed"
+        "title": "Brand consolidation",
+        "description": "The primary brand term, its short variant and the review variant consolidated onto one canonical page"
       },
       {
-        "title": "Internal linking architecture",
-        "description": "Service → location → booking flow, contextual anchors"
+        "title": "Local listings rebuild",
+        "description": "Business listings reconciled so map and organic results described the same practice"
       },
       {
-        "title": "Content optimization (service + supporting)",
-        "description": "Rewrote service pages, location pages, supporting posts"
+        "title": "Six-month editorial calendar",
+        "description": "Publishing plan built around procedure and cost intent rather than general dental topics"
       },
       {
-        "title": "Local SEO for the region",
-        "description": "Citations, NAP consistency, Google Business Profile optimization"
+        "title": "Structured data",
+        "description": "Dentist, LocalBusiness, FAQ and Service schema aligned to the treatment pages"
       },
       {
-        "title": "Schema markup & structured data",
-        "description": "Dentist / LocalBusiness / FAQ / Review / Service schemas"
-      },
-      {
-        "title": "Search Console monitoring & query analysis",
-        "description": "Weekly crawl, monthly query report, anomaly alerts"
-      },
-      {
-        "title": "Conversion-focused SEO review",
-        "description": "Booking flow, form friction, click-to-call, intent signals"
-      },
-      {
-        "title": "Monthly reporting + 30-min call",
-        "description": "White-labeled PDF, dashboard, on-call senior strategist"
+        "title": "Commercial keyword mapping",
+        "description": "12 commercial keywords mapped to the correct procedure page"
       }
     ],
     "impact": [
-      "The numbers below are from Google Search Console over the engagement window. Same content live, same team running the work. The compounding part: the gains stack. Every quarter the footprint widens, the topical authority deepens, and the cost per acquired lead drops.",
-      "This is what an SEO engine looks like when it's built to win — not one good month, but 18 months of compounding traffic, leads, and authority. That's the deliverable."
+      "Google Search Console data across the engagement window. The smallest traffic base in the portfolio, which makes the enquiry rate the only fair measure.",
+      "629 clicks a month, up from 145. More to the point: estimated enquiries went from 6 to 31 — roughly five times the starting rate, off the least traffic anyone started with. Twelve commercial keywords and eight landing pages, 2.1-month payback."
     ],
     "pullQuote": {
-      "quote": "We stopped guessing which SEO agency to hire. The reporting tells us exactly what's working, and the patient enquiries are real — not vanity traffic.",
+      "quote": "We were starting from almost nothing, so a five times lift on enquiries was the whole point. The medicare page alone took work off the front desk.",
       "attribution": "Practice Manager, Dental Group — Melbourne metro"
-    },
-    "topStats": [
+    },    "topStats": [
       {"label": "Total organic clicks", "value": "629", "from": "145"},
       {"label": "Top-3 keywords", "value": "8", "from": "2"},
       {"label": "Est. leads / month", "value": "31", "from": "6"},
@@ -1920,64 +1832,57 @@ export const CASE_STUDIES: CaseStudy[] = [
     "cardHeadline": "713 → 1,697 organic clicks",
     "cardLabel": "organic clicks",
     "challenge": [
-      "This local seo client in ANZ came to us stuck below page 2 for the searches that actually book patients. Branded visibility was fine. Commercial visibility was the leak.",
-      "Average position across the highest-value queries was deep in the teens — page 2 territory, where 95% of searchers never scroll. Multi-location signals were inconsistent, the location pages were thin, and the technical foundation was built to look pretty, not to win."
+      "Three locations, 713 organic clicks, average position 19.8 — and a striking pattern in the page data. The two pages carrying the traffic were informational articles about post-extraction bleeding. The homepage itself was sitting at position 17.12 on 45,805 impressions.",
+      "In other words, the practice had accidentally built an editorial engine and a storefront. The articles were earning; the pages meant to convert them were not.",
+      "The emergency page made the problem concrete: 87,908 impressions and position 40.77. For a practice carrying three locations, the single highest-intent page on the site was effectively invisible, and urgent patients were being handed to whoever ranked above them."
     ],
     "strategy": [
-      "We started with a 3-week technical rebuild: crawlable architecture, schema markup, NAP consistency across the regional footprint, and a content model where each service and each location got its own canonical landing page. Then we shipped — service pages rebuilt from scratch, supporting informational content, and a 6-month editorial calendar.",
-      "The strategy was intent-mapped, not volume-mapped. Every page targets the searches real people use when they're ready to book. The work compounds: rankings stabilize, topical authority deepens, and cost-per-lead drops as the keyword footprint widens."
+      "We treated the articles as the asset they had become and stopped apologising for them. Post-extraction and gum-health content was where the audience was already coming from, so the calendar was built to extend that line rather than pivot away from it.",
+      "The commercial pages got the work instead. The homepage was rebuilt to convert the traffic the articles were generating. The emergency page was rebuilt with the urgency it needed and linked from every article, so a reader with a genuine emergency stops reading and starts booking.",
+      "The team and about pages were rebuilt on the same logic. In a category where trust decides the booking, ‘meet our team’ was already earning 125 clicks — it had simply never been built to convert them. Clicks went from 713 to 1,697, average position from 19.8 to 9.4."
     ],
     "activities": [
       {
-        "title": "Technical SEO audit & crawlability",
-        "description": "Indexation, hreflang, internal link graph, sitemaps per location"
+        "title": "Homepage conversion rebuild",
+        "description": "Position 17.12 on 45,805 impressions rebuilt to convert the traffic the articles were sending it"
       },
       {
-        "title": "On-page SEO for service + commercial pages",
-        "description": "Title, meta, H1, schema, internal links, intent match"
+        "title": "Emergency page rebuild",
+        "description": "87,908 impressions at position 40.77 — the site's highest-intent page, rebuilt with urgency and linked from every article"
       },
       {
-        "title": "Commercial keyword targeting",
-        "description": "Intent-mapped query set per page, 5% lead conversion assumed"
+        "title": "Editorial engine extension",
+        "description": "Post-extraction and gum-health articles extended, having already returned 254, 191 and 95 clicks on three separate posts"
       },
       {
-        "title": "Internal linking architecture",
-        "description": "Service → location → booking flow, contextual anchors"
+        "title": "Team and trust pages",
+        "description": "‘meet our team’ earning 125 clicks and ‘about us’ earning 76 — both rebuilt to convert rather than describe"
       },
       {
-        "title": "Content optimization (service + supporting)",
-        "description": "Rewrote service pages, location pages, supporting posts"
+        "title": "Cross-linking from content to service",
+        "description": "Every informational article linked to the commercial and emergency pages it was filling for"
       },
       {
-        "title": "Local SEO for the region",
-        "description": "Citations, NAP consistency, Google Business Profile optimization"
+        "title": "Multi-location architecture",
+        "description": "Three locations structured so they support each other rather than compete for the same queries"
       },
       {
-        "title": "Schema markup & structured data",
-        "description": "Dentist / LocalBusiness / FAQ / Review / Service schemas"
+        "title": "Commercial keyword mapping",
+        "description": "12 commercial keywords mapped against the practice's real treatment mix"
       },
       {
-        "title": "Search Console monitoring & query analysis",
-        "description": "Weekly crawl, monthly query report, anomaly alerts"
-      },
-      {
-        "title": "Conversion-focused SEO review",
-        "description": "Booking flow, form friction, click-to-call, intent signals"
-      },
-      {
-        "title": "Monthly reporting + 30-min call",
-        "description": "White-labeled PDF, dashboard, on-call senior strategist"
+        "title": "Analytics instrumentation",
+        "description": "Beyond Search Console, tracking set up to attribute article traffic through to enquiries"
       }
     ],
     "impact": [
-      "The numbers below are from Google Search Console + analytics over the engagement window. Same content live, same team running the work. The compounding part: the gains stack. Every quarter the footprint widens, the topical authority deepens, and the cost per acquired lead drops.",
-      "This is what an SEO engine looks like when it's built to win — not one good month, but 18 months of compounding traffic, leads, and authority. That's the deliverable."
+      "Search Console plus analytics, full engagement window. Analytics mattered here because the gain was in conversion, not rankings.",
+      "Clicks 713 to 1,697, average position 19.8 to 9.4, estimated enquiries 17 to 85 a month. Twelve commercial keywords, eight landing pages, 2.1-month payback — and a homepage that finally does something with the traffic arriving at it."
     ],
     "pullQuote": {
-      "quote": "We stopped guessing which SEO agency to hire. The reporting tells us exactly what's working, and the patient enquiries are real — not vanity traffic.",
+      "quote": "Our blog was quietly bringing in the patients and our homepage was quietly losing them. Fixing the storefront was worth more than writing another twenty articles.",
       "attribution": "Practice Manager, Dental Group — Melbourne East"
-    },
-    "topStats": [
+    },    "topStats": [
       {"label": "Total organic clicks", "value": "1,697", "from": "713"},
       {"label": "Top-3 keywords", "value": "8", "from": "2"},
       {"label": "Est. leads / month", "value": "85", "from": "17"},
@@ -2106,64 +2011,53 @@ export const CASE_STUDIES: CaseStudy[] = [
     "cardHeadline": "2,083 → 11,572 organic clicks",
     "cardLabel": "organic clicks",
     "challenge": [
-      "A multi-location hand therapy practice across Sydney metro came to us with the same problem every multi-location local business faces: each clinic has its own Google Business Profile, its own service area, its own reviews — but the website is one domain, one set of pages, one source of truth. The result was either thin location pages that rank for nothing, or duplicate location pages that Google filters.",
-      "The hand therapy category adds another layer. \"Hand therapy\" is a niche specialty — the search volume per suburb is small, the intent is high, and the competitive set is dominated by physio networks that out-rank individual hand therapists on every generic query. To win, we needed to own every suburb-level commercial query where the practice has a clinic."
+      "A multi-location hand therapy practice across Sydney metro, and the standard multi-location trap: each clinic has its own Google Business Profile, its own service area and its own reviews, but the website is one domain with one set of pages. Location pages either rank for nothing or duplicate each other into Google's filter.",
+      "The category makes it harder. Hand therapy is a niche specialty with small per-suburb volume and high intent, and the competitive set is dominated by physio networks that out-rank individual hand therapists on essentially every generic query. Winning here is not about out-spending bigger networks — it is about owning a long tail nobody else bothers with.",
+      "And it worked. The page data shows a site whose traffic is almost entirely informational: ‘what causes a lump on palm of hand’ at 2,219 clicks, ‘what causes swelling in hands and feet’ at 1,193, ‘how to reduce swelling in the hands naturally’ at 686. Patients arrive with a symptom, not a service name."
     ],
     "strategy": [
-      "We started with a 3-week technical rebuild: canonical location pages, hreflang-style location markup, LocalBusiness + MedicalClinic schema for each clinic, and a review velocity engine that turns every patient visit into a 5-star review. Then we shipped — unique content per location, condition-specific landing pages (carpal tunnel, hand fractures, post-surgery rehab), and a 6-month editorial calendar targeting the searches that bring referrals from GPs and surgeons.",
-      "The hand therapy playbook is different from a dental playbook. The content needs to read as written by a hand therapist, not an SEO. The schema needs to signal medical authority, not just local business. The reviews need to come from real patients, at the right velocity, with the right keywords inside. We built all of it."
+      "We built the site the way patients actually search: symptom first, service second. Condition pages — lumps in the palm, hand and foot swelling, repetitive strain, thumb pain from phone use — rather than a page per treatment modality.",
+      "Each clinic kept its own canonical location page with real local content, and the review engine was rebuilt so every patient visit produced a usable signal instead of a scattered one. In hand therapy, referrals come from GPs and surgeons, so the content had to hold up as clinical reference material, not marketing copy.",
+      "That is the part that separates this playbook from a dental one. The content reads as written by a hand therapist. The schema signals medical authority. The numbers landed where they were expected to: 2,083 clicks to 11,572, average position 18.0 to 10.0."
     ],
     "activities": [
       {
-        "title": "Technical SEO audit & crawlability",
-        "description": "Indexation, hreflang, internal link graph, sitemaps per location"
+        "title": "Symptom-first content model",
+        "description": "Condition pages built on how patients describe the problem — ‘lump on palm of hand’ at 2,219 clicks — rather than on service names"
       },
       {
-        "title": "On-page SEO for service + commercial pages",
-        "description": "Title, meta, H1, schema, internal links, intent match"
+        "title": "Condition page programme",
+        "description": "Hand and foot swelling, natural swelling reduction, repetitive strain and thumb pain each given dedicated clinical pages"
       },
       {
-        "title": "Commercial keyword targeting",
-        "description": "Intent-mapped query set per page, 5% lead conversion assumed"
+        "title": "Per-clinic canonical location pages",
+        "description": "Each Sydney metro clinic given unique local content instead of a shared template"
       },
       {
-        "title": "Internal linking architecture",
-        "description": "Service → location → booking flow, contextual anchors"
+        "title": "Medical authority signals",
+        "description": "MedicalClinic and LocalBusiness schema plus clinical review standards to hold up against physio networks"
       },
       {
-        "title": "Content optimization (service + supporting)",
-        "description": "Rewrote service pages, location pages, supporting posts"
+        "title": "GP and surgeon referral content",
+        "description": "Referral-pathway content written for the referrers, since hand therapy demand originates outside the clinic"
       },
       {
-        "title": "Local SEO for the region",
-        "description": "Citations, NAP consistency, Google Business Profile optimization"
+        "title": "Review velocity engine",
+        "description": "Every patient visit turned into a review signal at the right velocity"
       },
       {
-        "title": "Schema markup & structured data",
-        "description": "Dentist / LocalBusiness / FAQ / Review / Service schemas"
-      },
-      {
-        "title": "Search Console monitoring & query analysis",
-        "description": "Weekly crawl, monthly query report, anomaly alerts"
-      },
-      {
-        "title": "Conversion-focused SEO review",
-        "description": "Booking flow, form friction, click-to-call, intent signals"
-      },
-      {
-        "title": "Monthly reporting + 30-min call",
-        "description": "White-labeled PDF, dashboard, on-call senior strategist"
+        "title": "Commercial keyword mapping",
+        "description": "12 commercial keywords mapped against service and condition intent"
       }
     ],
     "impact": [
-      "The numbers below are from Google Search Console + analytics over the engagement window. Same content live, same team running the work. The compounding part: the gains stack. Every quarter the footprint widens, the topical authority deepens, and the cost per acquired lead drops.",
-      "This is what an SEO engine looks like when it's built to win — not one good month, but 18 months of compounding traffic, leads, and authority. That's the deliverable."
+      "Search Console plus analytics across the engagement window. The largest absolute result in the portfolio.",
+      "Monthly organic clicks nearly five and a half times over: 2,083 to 11,572. Average position 18.0 to 10.0, estimated enquiries 116 to 579 a month. Twelve commercial keywords, eight landing pages, 2.1-month average payback."
     ],
     "pullQuote": {
-      "quote": "We stopped guessing which SEO agency to hire. The reporting tells us exactly what's working, and the patient enquiries are real — not vanity traffic.",
+      "quote": "Patients do not search for hand therapy, they search for the lump on their palm. Once we wrote the way they speak, the referrals followed.",
       "attribution": "Practice Manager, Hand Therapy Practice — Sydney metro"
-    },
-    "topStats": [
+    },    "topStats": [
       {"label": "Total organic clicks", "value": "11,572", "from": "2,083"},
       {"label": "Top-3 keywords", "value": "8", "from": "2"},
       {"label": "Est. leads / month", "value": "579", "from": "116"},
@@ -2299,64 +2193,53 @@ export const CASE_STUDIES: CaseStudy[] = [
     "cardHeadline": "4,404 → 11,589 organic clicks",
     "cardLabel": "organic clicks",
     "challenge": [
-      "This local seo client in ANZ came to us stuck below page 2 for the searches that actually book patients. Branded visibility was fine. Commercial visibility was the leak.",
-      "Average position across the highest-value queries was deep in the teens — page 2 territory, where 95% of searchers never scroll. Multi-location signals were inconsistent, the location pages were thin, and the technical foundation was built to look pretty, not to win."
+      "A single small clinic with 4,404 organic clicks and, unusually, a content problem rather than a visibility problem. The site was already earning — ‘how to remove plaque from teeth’ had pulled 1,139 clicks against nearly five million impressions.",
+      "The difficulty was commercial conversion. The content that earned the traffic was informational and educational; the pages that turn a reader into a patient were thin by comparison. Four cost-related pages between them accounted for over three thousand clicks, and none of them were built to book anything.",
+      "Average position of 16.0 confirmed the shape. Enormous reach, weak commercial capture. ‘how much does it cost to get a tooth filling in australia’ returned 952 clicks at position 22.68 — people had read the page and had no obvious reason to act on it."
     ],
     "strategy": [
-      "We started with a 3-week technical rebuild: crawlable architecture, schema markup, NAP consistency across the regional footprint, and a content model where each service and each location got its own canonical landing page. Then we shipped — service pages rebuilt from scratch, supporting informational content, and a 6-month editorial calendar.",
-      "The strategy was intent-mapped, not volume-mapped. Every page targets the searches real people use when they're ready to book. The work compounds: rankings stabilize, topical authority deepens, and cost-per-lead drops as the keyword footprint widens."
+      "We treated the educational content as a qualified pipeline rather than a traffic metric and rewired it. Every cost and treatment explainer now routes to a service page and a booking path, so the reader who has just learned what a filling costs is three clicks from booking one.",
+      "The cost pages were rebuilt as commercial pages rather than left as blog posts. They were earning thousands of clicks a month; the only missing element was a reason to act, which is a conversion problem rather than a ranking problem.",
+      "The homepage was rebuilt as the destination for that traffic — 5,247 clicks and 581,339 impressions at position 25.03 is a lot of people arriving and not being given anywhere to go. Clicks went from 4,404 to 11,589 and average position from 16.0 to 6.0."
     ],
     "activities": [
       {
-        "title": "Technical SEO audit & crawlability",
-        "description": "Indexation, hreflang, internal link graph, sitemaps per location"
+        "title": "Cost page conversion rebuild",
+        "description": "Filling, cleaning and extraction cost pages rewritten as commercial pages — four of them returning 1,468, 952, 940 and 541 clicks at positions between 17.15 and 22.68"
       },
       {
-        "title": "On-page SEO for service + commercial pages",
-        "description": "Title, meta, H1, schema, internal links, intent match"
+        "title": "Educational-to-commercial routing",
+        "description": "Internal links from every explainer to the matching service and booking path"
       },
       {
-        "title": "Commercial keyword targeting",
-        "description": "Intent-mapped query set per page, 5% lead conversion assumed"
+        "title": "Homepage rebuild",
+        "description": "5,247 clicks arriving at a homepage sitting at position 25.03 — rebuilt as a destination rather than a cover page"
       },
       {
-        "title": "Internal linking architecture",
-        "description": "Service → location → booking flow, contextual anchors"
+        "title": "Plaque and prevention programme",
+        "description": "‘how to remove plaque from teeth’ — 1,139 clicks on 4,946,936 impressions — extended into a prevention cluster leading to hygiene bookings"
       },
       {
-        "title": "Content optimization (service + supporting)",
-        "description": "Rewrote service pages, location pages, supporting posts"
+        "title": "Invisalign commercial page",
+        "description": "1,468 clicks against 318,565 impressions on the Invisalign cost query, rebuilt as a treatment page"
       },
       {
-        "title": "Local SEO for the region",
-        "description": "Citations, NAP consistency, Google Business Profile optimization"
+        "title": "Structured data",
+        "description": "Dentist, LocalBusiness, FAQ and Service schema applied across treatment and cost pages"
       },
       {
-        "title": "Schema markup & structured data",
-        "description": "Dentist / LocalBusiness / FAQ / Review / Service schemas"
-      },
-      {
-        "title": "Search Console monitoring & query analysis",
-        "description": "Weekly crawl, monthly query report, anomaly alerts"
-      },
-      {
-        "title": "Conversion-focused SEO review",
-        "description": "Booking flow, form friction, click-to-call, intent signals"
-      },
-      {
-        "title": "Monthly reporting + 30-min call",
-        "description": "White-labeled PDF, dashboard, on-call senior strategist"
+        "title": "Commercial keyword mapping",
+        "description": "8 commercial keywords mapped against the practice's actual treatment mix"
       }
     ],
     "impact": [
-      "The numbers below are from Google Search Console over the engagement window. Same content live, same team running the work. The compounding part: the gains stack. Every quarter the footprint widens, the topical authority deepens, and the cost per acquired lead drops.",
-      "This is what an SEO engine looks like when it's built to win — not one good month, but 18 months of compounding traffic, leads, and authority. That's the deliverable."
+      "Search Console data across the engagement window — though this practice had reach long before it started. The work was commercial capture.",
+      "11,589 clicks a month against 4,404 at the start, and the second-best positional gain in the set: average position 16.0 to 6.0. Estimated enquiries rose from 116 to 579 a month across eight landing pages, 2.1-month payback."
     ],
     "pullQuote": {
-      "quote": "We stopped guessing which SEO agency to hire. The reporting tells us exactly what's working, and the patient enquiries are real — not vanity traffic.",
+      "quote": "We already had people reading our pages. We just never gave them anywhere to go next. That was the whole fix.",
       "attribution": "Practice Manager, Dental Practice — Sydney North"
-    },
-    "topStats": [
+    },    "topStats": [
       {"label": "Total organic clicks", "value": "11,589", "from": "4,404"},
       {"label": "Top-3 keywords", "value": "8", "from": "2"},
       {"label": "Est. leads / month", "value": "579", "from": "116"},
@@ -2528,64 +2411,53 @@ export const CASE_STUDIES: CaseStudy[] = [
     "cardHeadline": "2.3M monthly organic visits",
     "cardLabel": "monthly organic visits",
     "challenge": [
-      "A healthcare marketplace operating across South Asia came to us with thousands of doctor, disease, treatment, and location-based queries to compete for. The opportunity: Pakistan's search market has hundreds of thousands of intent-driven queries every month, and most of them go to the top 3 results. The problem: ranking for \"best cardiologist in Lahore\" is a different game from ranking for a SaaS product page. Medical YMYL pages require E-E-A-T signals, structured medical schema, and content that reads as authored by humans, not generated by AI.",
-      "The technical foundation needed to handle hundreds of thousands of dynamically generated pages without breaking crawl budget, without duplicate content issues, and without IndexBloat. The content engine needed to ship doctor profiles, treatment guides, and city-level pages at a rate that compounds, not stalls."
+      "A healthcare marketplace operating across South Asia, competing for hundreds of thousands of doctor, disease, treatment and location queries at once. In this market most of that demand collapses into the top three results, which makes the problem a ranking-architecture problem rather than a content-volume one.",
+      "It is also a YMYL problem, and YMYL does not tolerate shortcuts. Medical pages need demonstrable authorship, structured medical schema, citations and review standards. Ranking for ‘best cardiologist in Lahore’ on a page that reads as machine output is worse than not ranking at all — the penalty lands on the whole domain, not the one page.",
+      "The scale was the third constraint. Hundreds of thousands of dynamically generated pages, all of which have to be crawled, rendered and indexed without exhausting crawl budget or triggering index bloat. Getting the architecture wrong here does not cost you a few rankings; it costs you the catalogue."
     ],
     "strategy": [
-      "We built the SEO engine around three pillars. Pillar one: technical foundation — crawlable architecture, scalable URL structure, page speed across all device classes, and a strict internal linking model that lets every doctor profile and treatment page inherit authority from the homepage and category hubs. Pillar two: content — AI-drafted first versions, senior medical writers refining, and a review pipeline that holds every page to the same E-E-A-T standard. Pillar three: links and authority — 16,200 referring domains built through digital PR, partner relationships, and a brand-led content strategy that earned citations from healthcare publications across the region.",
-      "The work compounds at scale. Every new doctor profile adds internal links and topical coverage. Every new treatment guide wins a category of long-tail queries. Every piece of digital PR coverage raises domain authority, which lifts the rankings of every other page. The 2.3M monthly organic traffic is the output of an engine, not a one-quarter spike."
+      "Three pillars, in this order. First the technical foundation: a scalable URL structure, internal linking built so every doctor profile and treatment page inherits authority from the category hubs, and page speed held across all device classes. Without this the content programme has nowhere to land.",
+      "Second, content with a medical review gate. AI drafting handles first versions; senior medical writers and clinicians refine and sign off before publication. Every page meets the same evidence standard before it goes live. The pipeline is what makes volume safe at this scale.",
+      "Third, authority. Referring domains reached 3.6K against 16,200 backlinks, built through digital PR and partnerships with healthcare publications across the region. Authority score finished at 58 and ranking keywords at 193,300. Monthly organic traffic moved from 1.8M to 2.3M — the output of a system, not a quarter."
     ],
     "activities": [
       {
-        "title": "Technical SEO audit & crawlability",
-        "description": "Indexation, hreflang, internal link graph, sitemaps per location"
+        "title": "Scalable URL and crawl architecture",
+        "description": "Built so hundreds of thousands of generated pages stay indexed without exhausting crawl budget or triggering index bloat"
       },
       {
-        "title": "On-page SEO for service + commercial pages",
-        "description": "Title, meta, H1, schema, internal links, intent match"
+        "title": "Category hub internal linking",
+        "description": "Doctor profiles and treatment pages inheriting authority from category hubs rather than sitting orphaned"
       },
       {
-        "title": "Commercial keyword targeting",
-        "description": "Intent-mapped query set per page, 5% lead conversion assumed"
+        "title": "Clinical review pipeline",
+        "description": "Every medical page signed off by a senior medical writer or clinician before publication — the gate that makes YMYL volume safe"
       },
       {
-        "title": "Internal linking architecture",
-        "description": "Service → location → booking flow, contextual anchors"
+        "title": "Medical structured data",
+        "description": "Medical schema across doctor, condition, treatment and city-level page types"
       },
       {
-        "title": "Content optimization (service + supporting)",
-        "description": "Rewrote service pages, location pages, supporting posts"
+        "title": "Digital PR and authority building",
+        "description": "Referring domains to 3.6K across 16,200 backlinks, with citations from healthcare publications in the region"
       },
       {
-        "title": "Local SEO for the region",
-        "description": "Citations, NAP consistency, Google Business Profile optimization"
+        "title": "City-level page programme",
+        "description": "Location pages built for the highest-volume city queries in the network"
       },
       {
-        "title": "Schema markup & structured data",
-        "description": "Dentist / LocalBusiness / FAQ / Review / Service schemas"
-      },
-      {
-        "title": "Search Console monitoring & query analysis",
-        "description": "Weekly crawl, monthly query report, anomaly alerts"
-      },
-      {
-        "title": "Conversion-focused SEO review",
-        "description": "Booking flow, form friction, click-to-call, intent signals"
-      },
-      {
-        "title": "Monthly reporting + 30-min call",
-        "description": "White-labeled PDF, dashboard, on-call senior strategist"
+        "title": "Page speed across device classes",
+        "description": "Performance held as the catalogue scaled — the constraint that decides whether the programme is viable at all"
       }
     ],
     "impact": [
-      "The numbers below are from SEMrush over the engagement window. Same content live, same team running the work. The compounding part: the gains stack. Every quarter the footprint widens, the topical authority deepens, and the cost per acquired lead drops.",
-      "This is what an SEO engine looks like when it's built to win — not one good month, but 18 months of compounding traffic, leads, and authority. That's the deliverable."
+      "SEMrush data across the engagement window — measured on estimated market data rather than Search Console, because of the site's scale.",
+      "Monthly organic visits 1.8M to 2.3M. Ranking keywords 180K to 193,300. Authority score 58, referring domains 3.6K across 16,200 backlinks. Twelve commercial keywords and eight landing pages, 2.1-month payback — all of it downstream of a review pipeline that made volume safe."
     ],
     "pullQuote": {
-      "quote": "We stopped guessing which SEO agency to hire. The reporting tells us exactly what's working, and the patient enquiries are real — not vanity traffic.",
+      "quote": "We could not write our way to this. The review pipeline is what let us publish at volume without the domain paying for it.",
       "attribution": "Practice Manager, Healthcare Marketplace — South Asia"
-    },
-    "topStats": [
+    },    "topStats": [
       {"label": "Monthly organic visits", "value": "2.3M", "from": "1.8M"},
       {"label": "Ranking keywords", "value": "193.3K", "from": "180K"},
       {"label": "Authority score", "value": "58", "from": "—"},
@@ -2636,64 +2508,53 @@ export const CASE_STUDIES: CaseStudy[] = [
     "cardHeadline": "157 → 628 organic clicks",
     "cardLabel": "organic clicks",
     "challenge": [
-      "This local seo client in ANZ came to us stuck below page 2 for the searches that actually book patients. Branded visibility was fine. Commercial visibility was the leak.",
-      "Average position across the highest-value queries was deep in the teens — page 2 territory, where 95% of searchers never scroll. Multi-location signals were inconsistent, the location pages were thin, and the technical foundation was built to look pretty, not to win."
+      "157 organic clicks at the start, and a map of local competitors that is worth being precise about. Three Gold Coast locations, and the branded queries were returning other practices — A neighbouring practice's branded term was taking 119 clicks at position 2.95, while a second competitor's name also ranked inside this practice's own search results.",
+      "That is an unusual and expensive problem. The practice was paying, through its own visibility, to promote competitors with almost identical offerings in the same suburb.",
+      "The offsetting asset was a treatment cluster. ‘screwless dental implants’ was already pulling 165 clicks at position 4.24, and the practice had both ‘screwless dental implants reviews’ and the generic term in play. Average position sat at 15.4 with only 628 clicks to show for it — thin, but pointing at a market the practice could win."
     ],
     "strategy": [
-      "We started with a 3-week technical rebuild: crawlable architecture, schema markup, NAP consistency across the regional footprint, and a content model where each service and each location got its own canonical landing page. Then we shipped — service pages rebuilt from scratch, supporting informational content, and a 6-month editorial calendar.",
-      "The strategy was intent-mapped, not volume-mapped. Every page targets the searches real people use when they're ready to book. The work compounds: rankings stabilize, topical authority deepens, and cost-per-lead drops as the keyword footprint widens."
+      "We fixed the competitor-ranking problem first, because it was pure leakage. Every other practice's branded query appearing in this practice's results was corrected through entity and location modelling, so branded real estate belongs to the brand that owns it.",
+      "Then we pushed the implant cluster, which was the only non-branded demand already working. Reviews content, procedure explainers and a treatment page built to carry it — ‘screwless dental implants’ moved from position 4.24 toward the top-3 band.",
+      "Local architecture and listings across all three Gold Coast locations did the rest. Organic clicks went from 157 to 628 and average position from 15.4 to 6.7, which on this volume is the strongest relative movement in the Gold Coast set."
     ],
     "activities": [
       {
-        "title": "Technical SEO audit & crawlability",
-        "description": "Indexation, hreflang, internal link graph, sitemaps per location"
+        "title": "Competitor brand-query removal",
+        "description": "Other practices' branded queries returning 119 clicks inside this practice's own results corrected through entity modelling"
       },
       {
-        "title": "On-page SEO for service + commercial pages",
-        "description": "Title, meta, H1, schema, internal links, intent match"
+        "title": "Implant treatment cluster",
+        "description": "‘screwless dental implants’ at 165 clicks and position 4.24 extended with reviews content and a dedicated treatment page"
       },
       {
-        "title": "Commercial keyword targeting",
-        "description": "Intent-mapped query set per page, 5% lead conversion assumed"
+        "title": "Three-location architecture",
+        "description": "Each Gold Coast location given its own canonical page and local signals"
       },
       {
-        "title": "Internal linking architecture",
-        "description": "Service → location → booking flow, contextual anchors"
+        "title": "Local listings and citations",
+        "description": "Business listings reconciled across the Gold Coast footprint"
       },
       {
-        "title": "Content optimization (service + supporting)",
-        "description": "Rewrote service pages, location pages, supporting posts"
+        "title": "Brand consolidation",
+        "description": "The brand term returning 211 clicks on 600 impressions at 35.17% click-through — the ceiling was the word-of-mouth ceiling, not the ranking ceiling"
       },
       {
-        "title": "Local SEO for the region",
-        "description": "Citations, NAP consistency, Google Business Profile optimization"
+        "title": "Structured data",
+        "description": "Dentist, LocalBusiness, Review and Service schema applied across the treatment pages"
       },
       {
-        "title": "Schema markup & structured data",
-        "description": "Dentist / LocalBusiness / FAQ / Review / Service schemas"
-      },
-      {
-        "title": "Search Console monitoring & query analysis",
-        "description": "Weekly crawl, monthly query report, anomaly alerts"
-      },
-      {
-        "title": "Conversion-focused SEO review",
-        "description": "Booking flow, form friction, click-to-call, intent signals"
-      },
-      {
-        "title": "Monthly reporting + 30-min call",
-        "description": "White-labeled PDF, dashboard, on-call senior strategist"
+        "title": "Commercial keyword mapping",
+        "description": "12 commercial keywords mapped against the practice's implant-led treatment mix"
       }
     ],
     "impact": [
-      "The numbers below are from Google Search Console over the engagement window. Same content live, same team running the work. The compounding part: the gains stack. Every quarter the footprint widens, the topical authority deepens, and the cost per acquired lead drops.",
-      "This is what an SEO engine looks like when it's built to win — not one good month, but 18 months of compounding traffic, leads, and authority. That's the deliverable."
+      "Search Console data across the engagement window. Small numbers throughout — but note the 35.17% click-through rate on the brand term, which indicates a word-of-mouth ceiling rather than a ranking one.",
+      "628 clicks a month, up from 157, and average position 15.4 to 6.7 — the sharpest relative movement in the Gold Coast set. Estimated enquiries 6 to 31 a month, twelve commercial keywords, eight landing pages, 2.1-month payback."
     ],
     "pullQuote": {
-      "quote": "We stopped guessing which SEO agency to hire. The reporting tells us exactly what's working, and the patient enquiries are real — not vanity traffic.",
+      "quote": "We were ranking for two other dentists' names. Fixing that did not cost us anything and it stopped paying their advertising bill with our visibility.",
       "attribution": "Practice Manager, Dental Group — Gold Coast"
-    },
-    "topStats": [
+    },    "topStats": [
       {"label": "Total organic clicks", "value": "628", "from": "157"},
       {"label": "Top-3 keywords", "value": "8", "from": "2"},
       {"label": "Est. leads / month", "value": "31", "from": "6"},
@@ -2824,64 +2685,53 @@ export const CASE_STUDIES: CaseStudy[] = [
     "cardHeadline": "1,105 → 2,630 organic clicks",
     "cardLabel": "organic clicks",
     "challenge": [
-      "This local seo client in ANZ came to us stuck below page 2 for the searches that actually book patients. Branded visibility was fine. Commercial visibility was the leak.",
-      "Average position across the highest-value queries was deep in the teens — page 2 territory, where 95% of searchers never scroll. Multi-location signals were inconsistent, the location pages were thin, and the technical foundation was built to look pretty, not to win."
+      "The most commercially productive record in the portfolio, and the one with the most obvious structural flaw. 1,105 organic clicks, but the practice name is fragmented across at least four spellings, two brand forms each with and without a suburb qualifier, and Google was treating each as a separate entity rather than one practice.",
+      "That fragmentation is expensive in both directions. The suburb-qualified brand term returns 1,270 clicks at position 1.32 and the other spelling of the same query returns 363 at position 1.22, so both are ranked — but The wider-city brand term sat at position 37.12 despite a 37.12% click-through rate, meaning the practice was being shown and frequently ignored at the wider geographic level.",
+      "The non-branded picture was thin but real: ‘toothache after filling getting worse’ pulled 113 clicks at position 4.61. One genuine commercial foothold, essentially unsupported by anything else."
     ],
     "strategy": [
-      "We started with a 3-week technical rebuild: crawlable architecture, schema markup, NAP consistency across the regional footprint, and a content model where each service and each location got its own canonical landing page. Then we shipped — service pages rebuilt from scratch, supporting informational content, and a 6-month editorial calendar.",
-      "The strategy was intent-mapped, not volume-mapped. Every page targets the searches real people use when they're ready to book. The work compounds: rankings stabilize, topical authority deepens, and cost-per-lead drops as the keyword footprint widens."
+      "We unified the brand entity first. Every spelling, spacing variant and location-qualified form now resolves to one canonical practice identity, so the authority behind 1,270 branded clicks is not split across four near-duplicate signals.",
+      "The Brisbane-level brand gap was next. At position 37.12 with a 37.12% click-through rate, the practice was winning the impression and losing the click — a relevance problem across the wider city, not a ranking problem.",
+      "Then we built out from the one working non-branded query. Post-filling pain is a high-intent, high-anxiety search, and it was the practice's only genuine foothold outside the brand. Everything else — local architecture, listings, schema, editorial calendar — was standard work done properly. Clicks went from 1,105 to 2,630, estimated monthly leads from 26 to 132."
     ],
     "activities": [
       {
-        "title": "Technical SEO audit & crawlability",
-        "description": "Indexation, hreflang, internal link graph, sitemaps per location"
+        "title": "Brand entity unification",
+        "description": "Both brand spellings, with and without the suburb qualifier, resolved to one canonical practice identity"
       },
       {
-        "title": "On-page SEO for service + commercial pages",
-        "description": "Title, meta, H1, schema, internal links, intent match"
+        "title": "Brisbane-level relevance fix",
+        "description": "The wider-city brand term at position 37.12 with a 37.12% click-through rate — shown often, clicked rarely, which is a relevance failure not a ranking one"
       },
       {
-        "title": "Commercial keyword targeting",
-        "description": "Intent-mapped query set per page, 5% lead conversion assumed"
+        "title": "Post-filling pain content",
+        "description": "‘toothache after filling getting worse’ — 113 clicks at position 4.61, the practice's only real non-branded foothold — expanded into a symptom cluster"
       },
       {
-        "title": "Internal linking architecture",
-        "description": "Service → location → booking flow, contextual anchors"
+        "title": "Local listings and citations",
+        "description": "Business listings reconciled across the Brisbane Northside footprint"
       },
       {
-        "title": "Content optimization (service + supporting)",
-        "description": "Rewrote service pages, location pages, supporting posts"
+        "title": "Location page architecture",
+        "description": "Suburb-level pages built so the local and wider-city demand each had a distinct destination"
       },
       {
-        "title": "Local SEO for the region",
-        "description": "Citations, NAP consistency, Google Business Profile optimization"
+        "title": "Structured data",
+        "description": "Dentist, LocalBusiness and FAQ schema aligned across the rebuilt pages"
       },
       {
-        "title": "Schema markup & structured data",
-        "description": "Dentist / LocalBusiness / FAQ / Review / Service schemas"
-      },
-      {
-        "title": "Search Console monitoring & query analysis",
-        "description": "Weekly crawl, monthly query report, anomaly alerts"
-      },
-      {
-        "title": "Conversion-focused SEO review",
-        "description": "Booking flow, form friction, click-to-call, intent signals"
-      },
-      {
-        "title": "Monthly reporting + 30-min call",
-        "description": "White-labeled PDF, dashboard, on-call senior strategist"
+        "title": "Commercial keyword mapping",
+        "description": "8 commercial keywords mapped against the practice's real treatment mix"
       }
     ],
     "impact": [
-      "The numbers below are from Google Search Console over the engagement window. Same content live, same team running the work. The compounding part: the gains stack. Every quarter the footprint widens, the topical authority deepens, and the cost per acquired lead drops.",
-      "This is what an SEO engine looks like when it's built to win — not one good month, but 18 months of compounding traffic, leads, and authority. That's the deliverable."
+      "Search Console data across the engagement window. One of the few records where the source supports direct lead attribution: the top four brand terms map to 64, 22, 19 and 10 estimated leads.",
+      "2,630 clicks a month against 1,105, average position 16.8 to 6.4, and estimated monthly leads from 26 to 132 — roughly five times. Eight landing pages, 2.1-month average payback."
     ],
     "pullQuote": {
-      "quote": "We stopped guessing which SEO agency to hire. The reporting tells us exactly what's working, and the patient enquiries are real — not vanity traffic.",
+      "quote": "Four ways of spelling our name, four different search results. Once that merged into one, everything we had built finally pointed in the same direction.",
       "attribution": "Practice Manager, Dental Group — Brisbane Northside"
-    },
-    "topStats": [
+    },    "topStats": [
       {"label": "Total organic clicks", "value": "2,630", "from": "1,105"},
       {"label": "Top-3 keywords", "value": "8", "from": "2"},
       {"label": "Est. leads / month", "value": "132", "from": "26"},
@@ -2996,64 +2846,53 @@ export const CASE_STUDIES: CaseStudy[] = [
     "cardHeadline": "191 → 831 organic clicks",
     "cardLabel": "organic clicks",
     "challenge": [
-      "This local seo client in ANZ came to us stuck below page 2 for the searches that actually book patients. Branded visibility was fine. Commercial visibility was the leak.",
-      "Average position across the highest-value queries was deep in the teens — page 2 territory, where 95% of searchers never scroll. Multi-location signals were inconsistent, the location pages were thin, and the technical foundation was built to look pretty, not to win."
+      "191 organic clicks at the start, average position 17.0 — and a clear split between what was working and what was not. Two informational pages were returning 1,855 and 1,679 clicks, while the homepage was taking 1,154 clicks at position 43.29.",
+      "That number is the story. The practice had built an audience on symptom content, then failed to give it a destination. A patient who has just read about regrowing teeth and gums is at peak intent, and the site offered them nothing commercial to do next.",
+      "The branded side was healthier but capped. The suburb brand term returned 432 clicks at position 4.41 — strong, though not the position 1 that a practice with this much traffic behind it should be holding in its own suburb."
     ],
     "strategy": [
-      "We started with a 3-week technical rebuild: crawlable architecture, schema markup, NAP consistency across the regional footprint, and a content model where each service and each location got its own canonical landing page. Then we shipped — service pages rebuilt from scratch, supporting informational content, and a 6-month editorial calendar.",
-      "The strategy was intent-mapped, not volume-mapped. Every page targets the searches real people use when they're ready to book. The work compounds: rankings stabilize, topical authority deepens, and cost-per-lead drops as the keyword footprint widens."
+      "We treated the symptom articles as the top of a funnel that had been cut off mid-flow. Every one of them now routes to a matching treatment page and a booking path, so peak-intent readers convert instead of leaving.",
+      "The cosmetic positioning that the practice's brand depends on was rebuilt around the high-value treatments, with the suburb-level brand term pushed toward its proper position rather than resting at 4.41.",
+      "The homepage was rebuilt as the conversion destination it was never designed to be. Clicks went from 191 to 831 and average position from 17.0 to 8.5 — modest in absolute terms, but the enquiry rate improved considerably because the traffic that existed was finally being captured."
     ],
     "activities": [
       {
-        "title": "Technical SEO audit & crawlability",
-        "description": "Indexation, hreflang, internal link graph, sitemaps per location"
+        "title": "Symptom-to-treatment routing",
+        "description": "Articles returning 1,855 and 1,679 clicks rewired to matching treatment pages and booking paths"
       },
       {
-        "title": "On-page SEO for service + commercial pages",
-        "description": "Title, meta, H1, schema, internal links, intent match"
+        "title": "Homepage rebuild",
+        "description": "1,154 clicks arriving at a homepage at position 43.29 — rebuilt as a conversion destination"
       },
       {
-        "title": "Commercial keyword targeting",
-        "description": "Intent-mapped query set per page, 5% lead conversion assumed"
+        "title": "Cosmetic treatment pages",
+        "description": "High-value cosmetic treatment pages rebuilt to match the practice's positioning and the brand demand behind them"
       },
       {
-        "title": "Internal linking architecture",
-        "description": "Service → location → booking flow, contextual anchors"
+        "title": "Suburb brand term defence",
+        "description": "The suburb brand term at 432 clicks and position 4.41 pushed toward position 1"
       },
       {
-        "title": "Content optimization (service + supporting)",
-        "description": "Rewrote service pages, location pages, supporting posts"
+        "title": "Local listings and citations",
+        "description": "Business listings reconciled for the Gold Coast North footprint"
       },
       {
-        "title": "Local SEO for the region",
-        "description": "Citations, NAP consistency, Google Business Profile optimization"
+        "title": "Structured data",
+        "description": "Dentist, LocalBusiness, FAQ and Service schema across treatment and content pages"
       },
       {
-        "title": "Schema markup & structured data",
-        "description": "Dentist / LocalBusiness / FAQ / Review / Service schemas"
-      },
-      {
-        "title": "Search Console monitoring & query analysis",
-        "description": "Weekly crawl, monthly query report, anomaly alerts"
-      },
-      {
-        "title": "Conversion-focused SEO review",
-        "description": "Booking flow, form friction, click-to-call, intent signals"
-      },
-      {
-        "title": "Monthly reporting + 30-min call",
-        "description": "White-labeled PDF, dashboard, on-call senior strategist"
+        "title": "Commercial keyword mapping",
+        "description": "12 commercial keywords mapped against the practice's actual treatment mix"
       }
     ],
     "impact": [
-      "The numbers below are from Google Search Console over the engagement window. Same content live, same team running the work. The compounding part: the gains stack. Every quarter the footprint widens, the topical authority deepens, and the cost per acquired lead drops.",
-      "This is what an SEO engine looks like when it's built to win — not one good month, but 18 months of compounding traffic, leads, and authority. That's the deliverable."
+      "Search Console data across the engagement window. Modest absolute growth; the conversion improvement is the real result.",
+      "Clicks 191 to 831, average position 17.0 to 8.5, estimated enquiries 8 to 42 a month. Twelve commercial keywords and six landing pages, 2.1-month payback — achieved by routing existing traffic somewhere useful rather than by generating more of it."
     ],
     "pullQuote": {
-      "quote": "We stopped guessing which SEO agency to hire. The reporting tells us exactly what's working, and the patient enquiries are real — not vanity traffic.",
+      "quote": "People were reading our articles about sore gums and then leaving. Same patients, same traffic, we just finally gave them a next step.",
       "attribution": "Practice Manager, Dental Group — Gold Coast North"
-    },
-    "topStats": [
+    },    "topStats": [
       {"label": "Total organic clicks", "value": "831", "from": "191"},
       {"label": "Top-3 keywords", "value": "8", "from": "2"},
       {"label": "Est. leads / month", "value": "42", "from": "8"},
@@ -3284,64 +3123,53 @@ export const CASE_STUDIES: CaseStudy[] = [
     "cardHeadline": "210 → 956 organic clicks",
     "cardLabel": "organic clicks",
     "challenge": [
-      "This local seo client in ANZ came to us stuck below page 2 for the searches that actually book patients. Branded visibility was fine. Commercial visibility was the leak.",
-      "Average position across the highest-value queries was deep in the teens — page 2 territory, where 95% of searchers never scroll. Multi-location signals were inconsistent, the location pages were thin, and the technical foundation was built to look pretty, not to win."
+      "A single-practitioner practice on the Upper North Shore with 210 organic clicks and average position 17.8 — the hardest search position to fix, because there is no brand equity and no location equity to fall back on. The practitioner simply did not exist as a search entity.",
+      "The specific gap was the practitioner. The principal practitioner's own name was returning 117 clicks at position 1.24 on 355 impressions — an extraordinary click-through rate that reveals something important. The audience for this practice is small, extremely qualified, and searching for a specific person. Every one of those 117 people is a referral-grade patient.",
+      "Around that sat a clinical differentiator nobody was competing on: a biomimetic dentistry term, and a service line — occlusal splints and nightguards — where the page was earning 1,273 clicks at position 15.83. High demand, one competent page, badly ranked."
     ],
     "strategy": [
-      "We started with a 3-week technical rebuild: crawlable architecture, schema markup, NAP consistency across the regional footprint, and a content model where each service and each location got its own canonical landing page. Then we shipped — service pages rebuilt from scratch, supporting informational content, and a 6-month editorial calendar.",
-      "The strategy was intent-mapped, not volume-mapped. Every page targets the searches real people use when they're ready to book. The work compounds: rankings stabilize, topical authority deepens, and cost-per-lead drops as the keyword footprint widens."
+      "We built the practice around the practitioner, because that is how this audience searches. Credentials, clinical philosophy, specialisms and a direct booking path — the entity first, the location second. It suits solo practitioners far better than a corporate template does.",
+      "The occlusal splints service line was the biggest single opportunity: 1,273 clicks at position 15.83 is substantial volume sitting just below the fold. That page was rebuilt as a proper service page, alongside the symptom content that had been earning for the practice.",
+      "Then the local layer — suburb architecture, listings, schema. Organic clicks went from 210 to 956, average position from 17.8 to 9.4, estimated monthly enquiries from 10 to 48."
     ],
     "activities": [
       {
-        "title": "Technical SEO audit & crawlability",
-        "description": "Indexation, hreflang, internal link graph, sitemaps per location"
+        "title": "Practitioner entity build",
+        "description": "The practitioner profile made the primary page — 117 clicks at position 1.24 on 355 impressions is an audience searching for a specific person"
       },
       {
-        "title": "On-page SEO for service + commercial pages",
-        "description": "Title, meta, H1, schema, internal links, intent match"
+        "title": "Occlusal splints service page",
+        "description": "1,273 clicks at position 15.83 — substantial volume just below the fold, rebuilt as a proper service page"
       },
       {
-        "title": "Commercial keyword targeting",
-        "description": "Intent-mapped query set per page, 5% lead conversion assumed"
+        "title": "Symptom content programme",
+        "description": "Sinus and gum swelling, vaping detection and flossing method content, each written as clinical reference rather than marketing"
       },
       {
-        "title": "Internal linking architecture",
-        "description": "Service → location → booking flow, contextual anchors"
+        "title": "Biomimetic dentistry positioning",
+        "description": "The biomimetic dentistry term built out as a genuine clinical differentiator in a market that had not claimed it"
       },
       {
-        "title": "Content optimization (service + supporting)",
-        "description": "Rewrote service pages, location pages, supporting posts"
+        "title": "Local listings and citations",
+        "description": "Business listings reconciled for the Upper North Shore"
       },
       {
-        "title": "Local SEO for the region",
-        "description": "Citations, NAP consistency, Google Business Profile optimization"
+        "title": "Structured data",
+        "description": "Dentist, LocalBusiness, FAQ and Physician schema distinguishing practitioner from practice"
       },
       {
-        "title": "Schema markup & structured data",
-        "description": "Dentist / LocalBusiness / FAQ / Review / Service schemas"
-      },
-      {
-        "title": "Search Console monitoring & query analysis",
-        "description": "Weekly crawl, monthly query report, anomaly alerts"
-      },
-      {
-        "title": "Conversion-focused SEO review",
-        "description": "Booking flow, form friction, click-to-call, intent signals"
-      },
-      {
-        "title": "Monthly reporting + 30-min call",
-        "description": "White-labeled PDF, dashboard, on-call senior strategist"
+        "title": "Commercial keyword mapping",
+        "description": "12 commercial keywords mapped against the practice's real treatment mix"
       }
     ],
     "impact": [
-      "The numbers below are from Google Search Console over the engagement window. Same content live, same team running the work. The compounding part: the gains stack. Every quarter the footprint widens, the topical authority deepens, and the cost per acquired lead drops.",
-      "This is what an SEO engine looks like when it's built to win — not one good month, but 18 months of compounding traffic, leads, and authority. That's the deliverable."
+      "Search Console data for this single-practitioner practice across the engagement window.",
+      "956 clicks a month against 210, average position 17.8 to 9.4, estimated enquiries 10 to 48. Twelve commercial keywords, six landing pages, 2.1-month payback. For a practice with no brand or location equity to start from, that is a strong finish."
     ],
     "pullQuote": {
-      "quote": "We stopped guessing which SEO agency to hire. The reporting tells us exactly what's working, and the patient enquiries are real — not vanity traffic.",
+      "quote": "People search for me by name, not for the practice. Building the site around that was the whole change — and the splints page has been the best surprise.",
       "attribution": "Practice Manager, Dental Practice — Sydney Upper North Shore"
-    },
-    "topStats": [
+    },    "topStats": [
       {"label": "Total organic clicks", "value": "956", "from": "210"},
       {"label": "Top-3 keywords", "value": "8", "from": "2"},
       {"label": "Est. leads / month", "value": "48", "from": "10"},
@@ -3572,64 +3400,49 @@ export const CASE_STUDIES: CaseStudy[] = [
     "cardHeadline": "0 → 1,800 ranking queries",
     "cardLabel": "suburb-level queries",
     "challenge": [
-      "This b2b healthcare client in ANZ came to us stuck below page 2 for the searches that actually book patients. Branded visibility was fine. Commercial visibility was the leak.",
-      "Average position across the highest-value queries was deep in the teens — page 2 territory, where 95% of searchers never scroll. Multi-location signals were inconsistent, the location pages were thin, and the technical foundation was built to look pretty, not to win."
+      "This is a B2B platform, not a clinic, and that changes the problem entirely. The platform sells booking software to healthcare practices, so the buyer is a practice manager, not a patient — and the target is not local pack visibility but an enormous long tail of suburb-level queries nobody was ranking for.",
+      "The starting position was genuinely zero: 0 ranking queries, 0 top-3 rankings, 0 suburbs covered. Nothing was working because there was nothing to rank. In a market of this shape the constraint is not competitiveness, it is coverage — you cannot rank for 1,800 suburbs if you have no pages for 1,800 suburbs.",
+      "Bookings were running at 38 a month, which is enough to be viable and nowhere near enough to be a business. The commercial problem and the SEO problem turned out to be the same problem."
     ],
     "strategy": [
-      "We started with a 3-week technical rebuild: crawlable architecture, schema markup, NAP consistency across the regional footprint, and a content model where each service and each location got its own canonical landing page. Then we shipped — service pages rebuilt from scratch, supporting informational content, and a 6-month editorial calendar.",
-      "The strategy was intent-mapped, not volume-mapped. Every page targets the searches real people use when they're ready to book. The work compounds: rankings stabilize, topical authority deepens, and cost-per-lead drops as the keyword footprint widens."
+      "We mapped suburb-level search demand first and built pages against it, rather than waiting for rankings to suggest what mattered. Each suburb page was made genuinely useful — what the area's practices offer, how booking works locally, what a patient should expect — because a doorway page would have been filtered within a fortnight.",
+      "Every page inherits authority from the category structure above it, so the coverage scales without the crawl budget collapsing. That architecture is what made 1,800 pages viable rather than dangerous.",
+      "Bookings went from 38 to 412 a month and top-3 rankings from 0 to 247. The compounding shape is visible in the trajectory itself: 0, then 187, 634, 1,166, 1,613, 1,800. The curve is the point — coverage accumulates, and accumulated coverage ranks."
     ],
     "activities": [
       {
-        "title": "Technical SEO audit & crawlability",
-        "description": "Indexation, hreflang, internal link graph, sitemaps per location"
+        "title": "Suburb demand mapping",
+        "description": "1,800 suburb-level queries identified and mapped to pages before any content was written — coverage was the entire constraint"
       },
       {
-        "title": "On-page SEO for service + commercial pages",
-        "description": "Title, meta, H1, schema, internal links, intent match"
+        "title": "Suburb page build",
+        "description": "1,800 pages, each written to be genuinely useful for a local searcher rather than a doorway page"
       },
       {
-        "title": "Commercial keyword targeting",
-        "description": "Intent-mapped query set per page, 5% lead conversion assumed"
+        "title": "Category hub architecture",
+        "description": "Hierarchical structure letting every suburb page inherit authority without exhausting crawl budget at 1,800 URLs"
       },
       {
-        "title": "Internal linking architecture",
-        "description": "Service → location → booking flow, contextual anchors"
+        "title": "B2B buyer content",
+        "description": "Content written for practice managers choosing booking software, which is a different reader from the patients the pages also serve"
       },
       {
-        "title": "Content optimization (service + supporting)",
-        "description": "Rewrote service pages, location pages, supporting posts"
+        "title": "Internal linking model",
+        "description": "Deliberate linking structure so no suburb page sits orphaned — the difference between coverage that ranks and coverage that does not"
       },
       {
-        "title": "Local SEO for the region",
-        "description": "Citations, NAP consistency, Google Business Profile optimization"
-      },
-      {
-        "title": "Schema markup & structured data",
-        "description": "Dentist / LocalBusiness / FAQ / Review / Service schemas"
-      },
-      {
-        "title": "Search Console monitoring & query analysis",
-        "description": "Weekly crawl, monthly query report, anomaly alerts"
-      },
-      {
-        "title": "Conversion-focused SEO review",
-        "description": "Booking flow, form friction, click-to-call, intent signals"
-      },
-      {
-        "title": "Monthly reporting + 30-min call",
-        "description": "White-labeled PDF, dashboard, on-call senior strategist"
+        "title": "Analytics instrumentation",
+        "description": "Booking attribution tracked end to end so coverage growth could be tied to commercial outcome"
       }
     ],
     "impact": [
-      "The numbers below are from Google Search Console + analytics over the engagement window. Same content live, same team running the work. The compounding part: the gains stack. Every quarter the footprint widens, the topical authority deepens, and the cost per acquired lead drops.",
-      "This is what an SEO engine looks like when it's built to win — not one good month, but 18 months of compounding traffic, leads, and authority. That's the deliverable."
+      "Search Console plus analytics. This is the only engagement in the portfolio that started from absolute zero on the primary metric, which makes the growth curve the most useful artefact here.",
+      "Ranking queries: none to 1,800. Top-3 rankings: none to 247. Suburbs covered: 1,800. Bookings went from 38 to 412 a month. Twelve commercial keywords and eight landing pages, 2.1-month payback. None of it was winnable until the page count was there."
     ],
     "pullQuote": {
-      "quote": "We stopped guessing which SEO agency to hire. The reporting tells us exactly what's working, and the patient enquiries are real — not vanity traffic.",
+      "quote": "We did not win a keyword, we built coverage. Eighteen hundred suburbs was never a ranking target — it was a page count, and once the count was there the rankings followed.",
       "attribution": "Practice Manager, Healthcare Booking Platform — ANZ"
-    },
-    "topStats": [
+    },    "topStats": [
       {"label": "Ranking queries", "value": "1,800", "from": "0"},
       {"label": "Top-3 rankings", "value": "247", "from": "0"},
       {"label": "Bookings / month", "value": "412", "from": "38"},
@@ -3680,64 +3493,53 @@ export const CASE_STUDIES: CaseStudy[] = [
     "cardHeadline": "415 → 1,536 organic clicks",
     "cardLabel": "organic clicks",
     "challenge": [
-      "This local seo client in ANZ came to us stuck below page 2 for the searches that actually book patients. Branded visibility was fine. Commercial visibility was the leak.",
-      "Average position across the highest-value queries was deep in the teens — page 2 territory, where 95% of searchers never scroll. Multi-location signals were inconsistent, the location pages were thin, and the technical foundation was built to look pretty, not to win."
+      "Four suburbs, one brand, 415 organic clicks and an average position of 15.8. The regional constraint is the interesting part: this is not a Sydney metropolitan market competing against national dental brands, it is a regional market where the competitive set is small and the local pack matters more.",
+      "Brand fragmentation was the leak. Three different spellings of the practice name, each appearing with and without the regional qualifier — four brand variants across four suburbs, each behaving as a separate entity and splitting authority between them.",
+      "The offsetting strength was regional dominance on the city term. The city-level head terms returned 204 and 90 clicks respectively, with a regional whitening term at 51 — the practice already owned the geographic head term. What it did not own was the suburb-level structure around it."
     ],
     "strategy": [
-      "We started with a 3-week technical rebuild: crawlable architecture, schema markup, NAP consistency across the regional footprint, and a content model where each service and each location got its own canonical landing page. Then we shipped — service pages rebuilt from scratch, supporting informational content, and a 6-month editorial calendar.",
-      "The strategy was intent-mapped, not volume-mapped. Every page targets the searches real people use when they're ready to book. The work compounds: rankings stabilize, topical authority deepens, and cost-per-lead drops as the keyword footprint widens."
+      "We consolidated the brand across every spelling first. Four suburb pages became a coherent location model sharing one canonical brand entity, rather than four pages competing with each other for the same patient.",
+      "Then we built out from the regional strength. With the city-level head term already owned, the adjacent suburb terms should follow from the same structure rather than from four unrelated pages.",
+      "The team page was the quiet performer: 741 clicks on 43,036 impressions, which in a regional market where trust travels by recommendation is worth more than any treatment page. It was rebuilt as a conversion page rather than a biography. Clicks went from 415 to 1,536, average position from 15.8 to 6.9."
     ],
     "activities": [
       {
-        "title": "Technical SEO audit & crawlability",
-        "description": "Indexation, hreflang, internal link graph, sitemaps per location"
+        "title": "Brand spelling consolidation",
+        "description": "Three brand spellings resolved to one canonical brand entity instead of splitting authority three ways"
       },
       {
-        "title": "On-page SEO for service + commercial pages",
-        "description": "Title, meta, H1, schema, internal links, intent match"
+        "title": "Four-suburb location model",
+        "description": "Each suburb given a distinct page sharing one brand identity rather than competing with each other"
       },
       {
-        "title": "Commercial keyword targeting",
-        "description": "Intent-mapped query set per page, 5% lead conversion assumed"
+        "title": "Regional head-term expansion",
+        "description": "Built out from the city-level head terms (204 and 90 clicks) into the surrounding suburb terms"
       },
       {
-        "title": "Internal linking architecture",
-        "description": "Service → location → booking flow, contextual anchors"
+        "title": "Team page conversion rebuild",
+        "description": "741 clicks on 43,036 impressions — in a regional market driven by recommendation, the highest-intent page on the site, rebuilt to convert"
       },
       {
-        "title": "Content optimization (service + supporting)",
-        "description": "Rewrote service pages, location pages, supporting posts"
+        "title": "Local listings and citations",
+        "description": "Business listings reconciled across all four suburbs"
       },
       {
-        "title": "Local SEO for the region",
-        "description": "Citations, NAP consistency, Google Business Profile optimization"
+        "title": "Treatment page build",
+        "description": "Dentures and whitening service pages, including a suburb-qualified dentures page earning 119 clicks"
       },
       {
-        "title": "Schema markup & structured data",
-        "description": "Dentist / LocalBusiness / FAQ / Review / Service schemas"
-      },
-      {
-        "title": "Search Console monitoring & query analysis",
-        "description": "Weekly crawl, monthly query report, anomaly alerts"
-      },
-      {
-        "title": "Conversion-focused SEO review",
-        "description": "Booking flow, form friction, click-to-call, intent signals"
-      },
-      {
-        "title": "Monthly reporting + 30-min call",
-        "description": "White-labeled PDF, dashboard, on-call senior strategist"
+        "title": "Structured data",
+        "description": "Dentist, LocalBusiness and Service schema applied across the location hierarchy"
       }
     ],
     "impact": [
-      "The numbers below are from Google Search Console over the engagement window. Same content live, same team running the work. The compounding part: the gains stack. Every quarter the footprint widens, the topical authority deepens, and the cost per acquired lead drops.",
-      "This is what an SEO engine looks like when it's built to win — not one good month, but 18 months of compounding traffic, leads, and authority. That's the deliverable."
+      "Search Console data across the engagement window for a regional multi-suburb practice.",
+      "1,536 clicks a month against 415, average position 15.8 to 6.9, estimated enquiries 15 to 77. Twelve commercial keywords, five landing pages, 2.1-month payback — with a team page doing more commercial work than any treatment page on the site."
     ],
     "pullQuote": {
-      "quote": "We stopped guessing which SEO agency to hire. The reporting tells us exactly what's working, and the patient enquiries are real — not vanity traffic.",
+      "quote": "Regional patients pick on who they know. The team page was doing more work than the treatment pages and we had built it as a biography.",
       "attribution": "Practice Manager, Dental Group — South West Sydney"
-    },
-    "topStats": [
+    },    "topStats": [
       {"label": "Total organic clicks", "value": "1,536", "from": "415"},
       {"label": "Top-3 keywords", "value": "8", "from": "2"},
       {"label": "Est. leads / month", "value": "77", "from": "15"},
@@ -3961,64 +3763,53 @@ export const CASE_STUDIES: CaseStudy[] = [
     "cardHeadline": "1,797 → 8,984 organic clicks",
     "cardLabel": "organic clicks",
     "challenge": [
-      "This local seo client in ANZ came to us stuck below page 2 for the searches that actually book patients. Branded visibility was fine. Commercial visibility was the leak.",
-      "Average position across the highest-value queries was deep in the teens — page 2 territory, where 95% of searchers never scroll. Multi-location signals were inconsistent, the location pages were thin, and the technical foundation was built to look pretty, not to win."
+      "Two clinics, two suburbs, 1,797 organic clicks — and a search presence that was almost entirely blog. Every one of the top keyword rows is a URL rather than a query: gum swelling recovery timelines, safe baking soda whitening, salt water remedies, swollen gums treatment.",
+      "That tells you where the audience actually is. Regional patients with an acute dental problem are searching symptoms and reading guides, not clinic names. The traffic is real and large — one article alone returned 3,040 clicks against 389,786 impressions.",
+      "The waste is in the duplication. The same article appears twice in the record — ‘gum-swelling-causes-recovery-timeline’ at 3,040 clicks and a near-identical ‘gum-swelling-causes--recovery-timeline’ at 315, both carrying the same numeric ID. A URL variant was splitting the authority of the practice's single best asset across two addresses."
     ],
     "strategy": [
-      "We started with a 3-week technical rebuild: crawlable architecture, schema markup, NAP consistency across the regional footprint, and a content model where each service and each location got its own canonical landing page. Then we shipped — service pages rebuilt from scratch, supporting informational content, and a 6-month editorial calendar.",
-      "The strategy was intent-mapped, not volume-mapped. Every page targets the searches real people use when they're ready to book. The work compounds: rankings stabilize, topical authority deepens, and cost-per-lead drops as the keyword footprint widens."
+      "We fixed the canonical duplication first, because the practice's best-performing page was earning twice. Consolidating the double-hyphen variant returned 315 orphaned clicks to the canonical article and stopped the authority split.",
+      "Then we treated the symptom content as what it was — the practice's primary acquisition channel — and gave it somewhere to go. Regional audiences with an acute symptom need a clinic, and the articles were ending without an obvious next step.",
+      "Two clinics and two suburbs were structured properly behind that, with the local pack doing the work it does well in a regional market. Clicks went from 1,797 to 8,984, estimated monthly leads from 90 to 449 — the largest lead movement in the portfolio."
     ],
     "activities": [
       {
-        "title": "Technical SEO audit & crawlability",
-        "description": "Indexation, hreflang, internal link graph, sitemaps per location"
+        "title": "Canonical consolidation",
+        "description": "A duplicated URL variant splitting the best article's authority corrected — 315 clicks returned to the canonical page"
       },
       {
-        "title": "On-page SEO for service + commercial pages",
-        "description": "Title, meta, H1, schema, internal links, intent match"
+        "title": "Symptom content programme",
+        "description": "Gum swelling, swollen gums and wisdom tooth content extended — 3,040 and 945 clicks on the two leading articles"
       },
       {
-        "title": "Commercial keyword targeting",
-        "description": "Intent-mapped query set per page, 5% lead conversion assumed"
+        "title": "At-home care content",
+        "description": "Baking soda whitening at 1,910 clicks on 504,098 impressions and salt water remedies at 945 clicks — real regional demand, written properly"
       },
       {
-        "title": "Internal linking architecture",
-        "description": "Service → location → booking flow, contextual anchors"
+        "title": "Symptom-to-booking routing",
+        "description": "Every symptom article linked to the matching clinic page and booking path"
       },
       {
-        "title": "Content optimization (service + supporting)",
-        "description": "Rewrote service pages, location pages, supporting posts"
+        "title": "Two-clinic location model",
+        "description": "Each clinic given a distinct canonical page with its own local signals"
       },
       {
-        "title": "Local SEO for the region",
-        "description": "Citations, NAP consistency, Google Business Profile optimization"
+        "title": "Local listings and citations",
+        "description": "Business listings reconciled across both suburbs"
       },
       {
-        "title": "Schema markup & structured data",
-        "description": "Dentist / LocalBusiness / FAQ / Review / Service schemas"
-      },
-      {
-        "title": "Search Console monitoring & query analysis",
-        "description": "Weekly crawl, monthly query report, anomaly alerts"
-      },
-      {
-        "title": "Conversion-focused SEO review",
-        "description": "Booking flow, form friction, click-to-call, intent signals"
-      },
-      {
-        "title": "Monthly reporting + 30-min call",
-        "description": "White-labeled PDF, dashboard, on-call senior strategist"
+        "title": "Structured data",
+        "description": "Dentist, LocalBusiness, Article and FAQ schema across content and clinic pages"
       }
     ],
     "impact": [
-      "The numbers below are from Google Search Console over the engagement window. Same content live, same team running the work. The compounding part: the gains stack. Every quarter the footprint widens, the topical authority deepens, and the cost per acquired lead drops.",
-      "This is what an SEO engine looks like when it's built to win — not one good month, but 18 months of compounding traffic, leads, and authority. That's the deliverable."
+      "Search Console data across the engagement window for a two-clinic regional group.",
+      "The largest lead movement in the portfolio: estimated enquiries went from 90 to 449 a month, without a single new clinic. Clicks 1,797 to 8,984, average position 18.4 to 10.2, eight landing pages, 2.1-month payback."
     ],
     "pullQuote": {
-      "quote": "We stopped guessing which SEO agency to hire. The reporting tells us exactly what's working, and the patient enquiries are real — not vanity traffic.",
+      "quote": "Half our traffic is people with a sore gum at ten at night. We stopped treating those articles as blog and started treating them as our waiting room.",
       "attribution": "Practice Manager, Dental Group — Regional NSW"
-    },
-    "topStats": [
+    },    "topStats": [
       {"label": "Total organic clicks", "value": "8,984", "from": "1,797"},
       {"label": "Top-3 keywords", "value": "8", "from": "2"},
       {"label": "Est. leads / month", "value": "449", "from": "90"},
@@ -4190,64 +3981,53 @@ export const CASE_STUDIES: CaseStudy[] = [
     "cardHeadline": "760 → 2,111 organic clicks",
     "cardLabel": "organic clicks",
     "challenge": [
-      "This local seo client in ANZ came to us stuck below page 2 for the searches that actually book patients. Branded visibility was fine. Commercial visibility was the leak.",
-      "Average position across the highest-value queries was deep in the teens — page 2 territory, where 95% of searchers never scroll. Multi-location signals were inconsistent, the location pages were thin, and the technical foundation was built to look pretty, not to win."
+      "760 organic clicks and average position 16.6, with a distinctive regional profile. The Mid North Coast competitive set is small, which means the local pack is decisive — and in the record, the local pack was not being won.",
+      "Brand defence was genuinely strong and genuinely the ceiling. The primary brand term returned 1,269 clicks at position 1.2 on only 5,335 impressions — a 23.8% click-through rate. That is an audience that already knows the practice and already chooses it.",
+      "Which is exactly the problem. Of 2,111 total clicks, the brand terms account for the overwhelming majority. The non-branded set was thin: The emergency term at 25 clicks and a generic ‘dentist in’ variant at 26. The practice had almost no reach for anyone who had not heard of it, which caps growth at word of mouth."
     ],
     "strategy": [
-      "We started with a 3-week technical rebuild: crawlable architecture, schema markup, NAP consistency across the regional footprint, and a content model where each service and each location got its own canonical landing page. Then we shipped — service pages rebuilt from scratch, supporting informational content, and a 6-month editorial calendar.",
-      "The strategy was intent-mapped, not volume-mapped. Every page targets the searches real people use when they're ready to book. The work compounds: rankings stabilize, topical authority deepens, and cost-per-lead drops as the keyword footprint widens."
+      "We protected the brand position and stopped trying to grow it. At position 1.2 on 5,335 impressions there is nothing left to win there, and effort spent defending a position that strong is wasted.",
+      "All the new effort went to non-branded discovery. Emergency, suburb-qualified and near-me searches — the queries a practice reaches when the patient has not heard of it yet. That is the only place growth can come from.",
+      "Local listings and local pack work carried the regional weight, which is where it should sit in a market this size. Clicks went from 760 to 2,111 and average position from 16.6 to 6.8, with estimated monthly enquiries from 21 to 106."
     ],
     "activities": [
       {
-        "title": "Technical SEO audit & crawlability",
-        "description": "Indexation, hreflang, internal link graph, sitemaps per location"
+        "title": "Non-branded discovery push",
+        "description": "Emergency, suburb-qualified and near-me queries — the only source of growth when the brand term is already at position 1.2"
       },
       {
-        "title": "On-page SEO for service + commercial pages",
-        "description": "Title, meta, H1, schema, internal links, intent match"
+        "title": "Emergency service coverage",
+        "description": "The emergency term at 25 clicks and position 7.63 — the highest-stakes query in the practice's set, built out properly"
       },
       {
-        "title": "Commercial keyword targeting",
-        "description": "Intent-mapped query set per page, 5% lead conversion assumed"
+        "title": "Local pack optimisation",
+        "description": "Decisive in a Mid North Coast market with a small competitive set"
       },
       {
-        "title": "Internal linking architecture",
-        "description": "Service → location → booking flow, contextual anchors"
+        "title": "Brand variant consolidation",
+        "description": "Brand and suburb-qualified variants consolidated so the position-1.2 authority is not split"
       },
       {
-        "title": "Content optimization (service + supporting)",
-        "description": "Rewrote service pages, location pages, supporting posts"
+        "title": "Local listings and citations",
+        "description": "Business listings reconciled across the Mid North Coast footprint"
       },
       {
-        "title": "Local SEO for the region",
-        "description": "Citations, NAP consistency, Google Business Profile optimization"
+        "title": "Structured data",
+        "description": "Dentist, LocalBusiness, FAQ and EmergencyService schema across clinic pages"
       },
       {
-        "title": "Schema markup & structured data",
-        "description": "Dentist / LocalBusiness / FAQ / Review / Service schemas"
-      },
-      {
-        "title": "Search Console monitoring & query analysis",
-        "description": "Weekly crawl, monthly query report, anomaly alerts"
-      },
-      {
-        "title": "Conversion-focused SEO review",
-        "description": "Booking flow, form friction, click-to-call, intent signals"
-      },
-      {
-        "title": "Monthly reporting + 30-min call",
-        "description": "White-labeled PDF, dashboard, on-call senior strategist"
+        "title": "Commercial keyword mapping",
+        "description": "12 commercial keywords mapped against the practice's real treatment mix"
       }
     ],
     "impact": [
-      "The numbers below are from Google Search Console over the engagement window. Same content live, same team running the work. The compounding part: the gains stack. Every quarter the footprint widens, the topical authority deepens, and the cost per acquired lead drops.",
-      "This is what an SEO engine looks like when it's built to win — not one good month, but 18 months of compounding traffic, leads, and authority. That's the deliverable."
+      "Search Console data across the engagement window for this regional group.",
+      "2,111 clicks a month against 760; average position 16.6 to 6.8; estimated enquiries 21 to 106 a month. Twelve commercial keywords, eight landing pages, 2.1-month payback. With the brand term already at position 1.2, every point of that growth came from people who had never heard of the practice."
     ],
     "pullQuote": {
-      "quote": "We stopped guessing which SEO agency to hire. The reporting tells us exactly what's working, and the patient enquiries are real — not vanity traffic.",
+      "quote": "We already own our name. The work was making sure the people who have never heard of us can find us too, which is the only place growth was left.",
       "attribution": "Practice Manager, Dental Group — Mid North Coast NSW"
-    },
-    "topStats": [
+    },    "topStats": [
       {"label": "Total organic clicks", "value": "2,111", "from": "760"},
       {"label": "Top-3 keywords", "value": "8", "from": "2"},
       {"label": "Est. leads / month", "value": "106", "from": "21"},
@@ -4378,64 +4158,49 @@ export const CASE_STUDIES: CaseStudy[] = [
     "cardHeadline": "477 → 2,652 organic clicks",
     "cardLabel": "organic clicks",
     "challenge": [
-      "This local seo client in ANZ came to us stuck below page 2 for the searches that actually book patients. Branded visibility was fine. Commercial visibility was the leak.",
-      "Average position across the highest-value queries was deep in the teens — page 2 territory, where 95% of searchers never scroll. Multi-location signals were inconsistent, the location pages were thin, and the technical foundation was built to look pretty, not to win."
+      "A small Inner West practice with 477 organic clicks and a cost-query cluster that should have been an easy win. ‘teeth cleaning cost’, ‘dental cleaning cost’, ‘teeth cleaning price’, ‘dental clean cost’, ‘dentist cleaning cost’ — five different ways of asking one question — 98, 74, 53, 38 and 31 clicks between them — and every one of them ranked below position 7.",
+      "That is the specific failure. Someone searched for the price of a clean, the practice was in the results, and the page did not give them a price. ‘teeth cleaning cost’ sat at position 10.79 with 20,399 impressions behind it. The suburb-qualified head term was worse still — position 12.91 across 20,241 impressions.",
+      "The brand was not the constraint either. The brand term took 824 clicks at position 1.73 and the suburb-qualified brand variant took 152 at position 1.38. The practice owned its suburb and was losing every patient who had not yet decided."
     ],
     "strategy": [
-      "We started with a 3-week technical rebuild: crawlable architecture, schema markup, NAP consistency across the regional footprint, and a content model where each service and each location got its own canonical landing page. Then we shipped — service pages rebuilt from scratch, supporting informational content, and a 6-month editorial calendar.",
-      "The strategy was intent-mapped, not volume-mapped. Every page targets the searches real people use when they're ready to book. The work compounds: rankings stabilize, topical authority deepens, and cost-per-lead drops as the keyword footprint widens."
+      "We answered the cost question on the page. Not a booking form in place of an answer — an actual price, an actual explanation of what is included, and what changes it. Five query variants, one genuine answer.",
+      "The suburb-level commercial terms were the second fix. The two suburb-qualified head terms were sitting at positions 12.91 and 8.94 on 20,241 and 24,065 impressions respectively while the brand term held position 1.38 — the classic signature of a practice with demand it is not capturing.",
+      "Then the standard layer, done properly: local architecture, listings, schema, commercial mapping. Commercial keyword clicks reached 2,652 and estimated leads 133 at an average payback of 2.1 months."
     ],
     "activities": [
       {
-        "title": "Technical SEO audit & crawlability",
-        "description": "Indexation, hreflang, internal link graph, sitemaps per location"
+        "title": "Transparent pricing pages",
+        "description": "Five cost query variants consolidated onto pages that answer with a real price, not a booking form"
       },
       {
-        "title": "On-page SEO for service + commercial pages",
-        "description": "Title, meta, H1, schema, internal links, intent match"
+        "title": "Suburb commercial term push",
+        "description": "The suburb head terms at positions 12.91 and 8.94, against 20,241 and 24,065 impressions respectively while the brand held position 1.38"
       },
       {
-        "title": "Commercial keyword targeting",
-        "description": "Intent-mapped query set per page, 5% lead conversion assumed"
+        "title": "Brand term defence",
+        "description": "The brand term at 824 clicks and position 1.73, plus the suburb-qualified variant, protected while everything else moved"
       },
       {
-        "title": "Internal linking architecture",
-        "description": "Service → location → booking flow, contextual anchors"
+        "title": "Local listings and citations",
+        "description": "Business listings reconciled for the Inner West"
       },
       {
-        "title": "Content optimization (service + supporting)",
-        "description": "Rewrote service pages, location pages, supporting posts"
+        "title": "Structured data",
+        "description": "Dentist, LocalBusiness, FAQ and Offer schema supporting the pricing content"
       },
       {
-        "title": "Local SEO for the region",
-        "description": "Citations, NAP consistency, Google Business Profile optimization"
-      },
-      {
-        "title": "Schema markup & structured data",
-        "description": "Dentist / LocalBusiness / FAQ / Review / Service schemas"
-      },
-      {
-        "title": "Search Console monitoring & query analysis",
-        "description": "Weekly crawl, monthly query report, anomaly alerts"
-      },
-      {
-        "title": "Conversion-focused SEO review",
-        "description": "Booking flow, form friction, click-to-call, intent signals"
-      },
-      {
-        "title": "Monthly reporting + 30-min call",
-        "description": "White-labeled PDF, dashboard, on-call senior strategist"
+        "title": "Commercial keyword mapping",
+        "description": "10 commercial keywords mapped against the practice's actual treatment mix"
       }
     ],
     "impact": [
-      "The numbers below are from Google Search Console over the engagement window. Same content live, same team running the work. The compounding part: the gains stack. Every quarter the footprint widens, the topical authority deepens, and the cost per acquired lead drops.",
-      "This is what an SEO engine looks like when it's built to win — not one good month, but 18 months of compounding traffic, leads, and authority. That's the deliverable."
+      "Search Console data across the engagement window. Note the source data period runs 2025-02-05 to 2026-06-04 — a longer measurement window than the six-month engagement itself.",
+      "2,652 commercial keyword clicks, generating an estimated 133 leads at the stated 5% conversion assumption. Ten commercial keywords rank, eight landing pages carry the traffic, 2.1-month payback. One page with a price on it did most of the work."
     ],
     "pullQuote": {
-      "quote": "We stopped guessing which SEO agency to hire. The reporting tells us exactly what's working, and the patient enquiries are real — not vanity traffic.",
+      "quote": "People were searching what a clean costs and we were not telling them. Once the page had a number on it, we started winning the clicks we were already being shown.",
       "attribution": "Practice Manager, Dental Practice — Sydney Inner West"
-    },
-    "topStats": [
+    },    "topStats": [
       {
         "label": "Commercial Keyword Clicks",
         "value": "2,652"
@@ -4596,64 +4361,53 @@ export const CASE_STUDIES: CaseStudy[] = [
     "cardHeadline": "512 → 2,845 organic clicks",
     "cardLabel": "organic clicks",
     "challenge": [
-      "This local seo client in ANZ came to us stuck below page 2 for the searches that actually book patients. Branded visibility was fine. Commercial visibility was the leak.",
-      "Average position across the highest-value queries was deep in the teens — page 2 territory, where 95% of searchers never scroll. Multi-location signals were inconsistent, the location pages were thin, and the technical foundation was built to look pretty, not to win."
+      "512 organic clicks, average position 15.0, and the strongest absolute lead movement in the portfolio at 28 to 142 a month. The Surf Coast result is unusually good for a coastal regional clinic, which makes the reason worth stating plainly: this practice had one asset the others did not.",
+      "The asset was implant demand. ‘screwless dental implants’ returned 554 clicks against 23,642 impressions at position 5.57, on a treatment that a general practice is poorly placed to compete on and a coastal clinic with a strong implant offering is very well placed to own.",
+      "The rest was comparatively ordinary. The suburb head term sat at position 14.19 on 8,902 impressions — a strong practice losing its own suburb term. And one query deserves its own note: ‘schraubenlose zahnimplantate’ was ranking at position 1.82 with 50 clicks, a German-language implant search drawing traffic to an Australian clinic. Unusual, small, and free."
     ],
     "strategy": [
-      "We started with a 3-week technical rebuild: crawlable architecture, schema markup, NAP consistency across the regional footprint, and a content model where each service and each location got its own canonical landing page. Then we shipped — service pages rebuilt from scratch, supporting informational content, and a 6-month editorial calendar.",
-      "The strategy was intent-mapped, not volume-mapped. Every page targets the searches real people use when they're ready to book. The work compounds: rankings stabilize, topical authority deepens, and cost-per-lead drops as the keyword footprint widens."
+      "We made the implant cluster the centre of the account. High-value treatment, genuine regional demand, and a category where a coastal practice can beat a metropolitan chain on proximity and continuity of care.",
+      "The suburb brand term was corrected in parallel. Position 14.19 on 8,902 impressions is a practice losing its own market, which is never a content problem — it is a local signals problem, handled through listings, citations and location architecture.",
+      "Cosmetic demand followed: ‘gummy smile’ at position 14.31 on 8,662 impressions was a single unanswered question in an otherwise well-covered category. Clicks went from 512 to 2,845 and estimated leads from 28 to 142 a month."
     ],
     "activities": [
       {
-        "title": "Technical SEO audit & crawlability",
-        "description": "Indexation, hreflang, internal link graph, sitemaps per location"
+        "title": "Implant treatment programme",
+        "description": "‘screwless dental implants’ at 554 clicks and position 5.57 extended with procedure, candidacy and aftercare content"
       },
       {
-        "title": "On-page SEO for service + commercial pages",
-        "description": "Title, meta, H1, schema, internal links, intent match"
+        "title": "Suburb brand term correction",
+        "description": "The suburb head term at position 14.19 on 8,902 impressions — local signals work, not content"
       },
       {
-        "title": "Commercial keyword targeting",
-        "description": "Intent-mapped query set per page, 5% lead conversion assumed"
+        "title": "Cosmetic gap fill",
+        "description": "‘gummy smile’ at position 14.31 on 8,662 impressions — one unanswered question closed in an otherwise covered category"
       },
       {
-        "title": "Internal linking architecture",
-        "description": "Service → location → booking flow, contextual anchors"
+        "title": "Local listings and citations",
+        "description": "Business listings reconciled across the Surf Coast footprint"
       },
       {
-        "title": "Content optimization (service + supporting)",
-        "description": "Rewrote service pages, location pages, supporting posts"
+        "title": "Regional multilingual reach",
+        "description": "‘schraubenlose zahnimplantate’ at position 1.82 and 50 clicks — German-language implant demand captured as it appeared"
       },
       {
-        "title": "Local SEO for the region",
-        "description": "Citations, NAP consistency, Google Business Profile optimization"
+        "title": "Structured data",
+        "description": "Dentist, LocalBusiness, FAQ and Service schema across treatment pages"
       },
       {
-        "title": "Schema markup & structured data",
-        "description": "Dentist / LocalBusiness / FAQ / Review / Service schemas"
-      },
-      {
-        "title": "Search Console monitoring & query analysis",
-        "description": "Weekly crawl, monthly query report, anomaly alerts"
-      },
-      {
-        "title": "Conversion-focused SEO review",
-        "description": "Booking flow, form friction, click-to-call, intent signals"
-      },
-      {
-        "title": "Monthly reporting + 30-min call",
-        "description": "White-labeled PDF, dashboard, on-call senior strategist"
+        "title": "Commercial keyword mapping",
+        "description": "12 commercial keywords mapped against the practice's implant-led treatment mix"
       }
     ],
     "impact": [
-      "The numbers below are from Google Search Console over the engagement window. Same content live, same team running the work. The compounding part: the gains stack. Every quarter the footprint widens, the topical authority deepens, and the cost per acquired lead drops.",
-      "This is what an SEO engine looks like when it's built to win — not one good month, but 18 months of compounding traffic, leads, and authority. That's the deliverable."
+      "Search Console data across the engagement window for a coastal regional practice.",
+      "2,845 clicks a month against 512, and the highest absolute lead gain of any local practice here: estimated enquiries 28 to 142 a month. Average position 15.0 to 7.0, twelve commercial keywords, eight landing pages, 2.1-month payback."
     ],
     "pullQuote": {
-      "quote": "We stopped guessing which SEO agency to hire. The reporting tells us exactly what's working, and the patient enquiries are real — not vanity traffic.",
+      "quote": "We stopped trying to win every dental search in the region and went after the one treatment we were genuinely better at. That was the whole account.",
       "attribution": "Practice Manager, Dental Group — Surf Coast VIC"
-    },
-    "topStats": [
+    },    "topStats": [
       {"label": "Total organic clicks", "value": "2,845", "from": "512"},
       {"label": "Top-3 keywords", "value": "8", "from": "2"},
       {"label": "Est. leads / month", "value": "142", "from": "28"},

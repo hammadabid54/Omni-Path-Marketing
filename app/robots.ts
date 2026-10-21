@@ -43,6 +43,5 @@ export default function robots(): MetadataRoute.Robots {
       { userAgent: "CCBot", allow: "/" },
     ],
     sitemap: `${SITE}/sitemap.xml`,
-    host: SITE,
   };
 }

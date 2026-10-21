@@ -195,7 +195,7 @@ export const fraseVsSurferSeo: ReviewArticle = {
       },
       {
         q: "Can I just use Semrush SEO Writing Assistant instead?",
-        a: "Yes. Semrush's [SEO Writing Assistant](https://www.semrush.com/features/seo-writing-assistant/) is included in Semrush Pro+ at $248.17/mo. It covers ~80% of Surfer Content Editor's surface. The 20% gap is real-time SERP-based scoring (Surfer's headline feature), NLP entity recommendations at depth, and Topical Map. If you're already paying for Semrush Pro+, you don't strictly need Surfer.",
+        a: "Yes. Semrush's [SEO Writing Assistant](https://www.semrush.com/features/seo-writing-assistant/) is included in Semrush Pro+ at $117.33/mo. It covers ~80% of Surfer Content Editor's surface. The 20% gap is real-time SERP-based scoring (Surfer's headline feature), NLP entity recommendations at depth, and Topical Map. If you're already paying for Semrush Pro+, you don't strictly need Surfer.",
       },
       {
         q: "Which is better for AI Overview optimization?",
@@ -203,7 +203,7 @@ export const fraseVsSurferSeo: ReviewArticle = {
       },
       {
         q: "Do I need both Frase and Surfer, or just one?",
-        a: "If you publish fewer than 5 articles/mo, just Frase Professional at $103.20/mo covers the SERP analysis + outline + AI Visibility layer, and you can use Semrush's SEO Writing Assistant or your existing workflow for the on-page step. If you publish 10+ articles/mo and the on-page optimization step is the bottleneck, the layered Surfer + Frase stack at $202.20/mo earns its place. If you publish 30+ articles/mo with content-led SEO as your primary growth channel, layer Semrush Pro+ at $248.17/mo on top. that's the content-led default at Omni Path.",
+        a: "If you publish fewer than 5 articles/mo, just Frase Professional at $103.20/mo covers the SERP analysis + outline + AI Visibility layer, and you can use Semrush's SEO Writing Assistant or your existing workflow for the on-page step. If you publish 10+ articles/mo and the on-page optimization step is the bottleneck, the layered Surfer + Frase stack at $202.20/mo earns its place. If you publish 30+ articles/mo with content-led SEO as your primary growth channel, layer Semrush Pro+ at $117.33/mo on top. that's the content-led default at Omni Path.",
       },
     ] },
 
@@ -239,7 +239,7 @@ export const fraseVsSurferSeo: ReviewArticle = {
         {
           name: "Semrush. Pricing",
           url: "https://www.semrush.com/pricing/seo-ai-search/",
-          description: "Pro+ $248.17/mo, Advanced $455.67/mo.",
+          description: "Pro+ $117.33/mo, Advanced $455.67/mo.",
           sourceType: "vendor",
         },
       ],

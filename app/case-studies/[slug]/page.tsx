@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { Section } from "@/components/ui/section";
@@ -12,7 +11,7 @@ import { KeywordTable, LandingPageTable } from "@/components/case-study/data-tab
 import { ActivityChecklist } from "@/components/case-study/activity-checklist";
 import { CaseStudyToc, type TocItem } from "@/components/case-study/case-study-toc";
 import { CaseStudyCard } from "@/components/case-study/case-study-card";
-import { buildMetadata } from "@/lib/seo";
+import { buildMetadata, caseStudyDates } from "@/lib/seo";
 import { CASE_STUDIES, CASE_STUDY_BY_SLUG } from "@/content/case-studies";
 
 export function generateStaticParams() {
@@ -73,15 +72,23 @@ export default async function CaseStudyPage({
       tags: [r.vertical, r.region, r.engagement],
     }));
 
+  // Publish / modify dates come from this case study's own engagement window.
+  const { datePublished, dateModified } = caseStudyDates(c);
+
   const schema = {
     "@context": "https://schema.org",
-    "@type": "CreativeWork",
+    "@type": "Article",
     "@id": `https://omnipathmarketing.com/case-studies/${slug}#case-study`,
     headline: c.h1,
     description: c.summary,
     url: `https://omnipathmarketing.com/case-studies/${slug}`,
-    datePublished: "2026-02-01",
-    dateModified: "2026-08-01",
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `https://omnipathmarketing.com/case-studies/${slug}`,
+    },
+    image: "https://omnipathmarketing.com/og/default.png",
+    datePublished,
+    dateModified,
     inLanguage: "en",
     keywords: [c.vertical, c.region, c.engagement, "AI marketing case study", "SEO results"],
     about: {
@@ -384,10 +391,10 @@ export default async function CaseStudyPage({
         secondaryCta={{ label: "Request a 15-min call", href: "/contact#enquiry" }}
       />
 
-      <Script
+      <script
         id={`ld-case-${slug}`}
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }}
       />
     </>
   );

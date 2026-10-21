@@ -16,7 +16,7 @@ export const fraseAlternatives: ReviewArticle = {
     "Affiliate disclosure: I run Frase on client campaigns at Omni Path Marketing. The alternatives below I also tested. If you sign up via any link on this page, I earn a commission at no extra cost to you.",
 
   tldr:
-    "The 5 best Frase alternatives in 2026: [Surfer SEO](https://surferseo.com/pricing/) ($99/mo Standard, real-time SERP-based scoring), Clearscope (editor-first content optimization), MarketMuse (enterprise topic modeling), Anyword (AI writing with SEO features), and ContentShake AI by Semrush (bundled in Semrush Pro+ at $248.17/mo annual for content-led SEO workflows). The right pick depends on what you're optimizing for. Frase remains the right default for SERP analysis + outline + AI Visibility tracking in one platform.",
+    "The 5 best Frase alternatives in 2026: [Surfer SEO](https://surferseo.com/pricing/) ($99/mo Standard, real-time SERP-based scoring), Clearscope (editor-first content optimization), MarketMuse (enterprise topic modeling), Anyword (AI writing with SEO features), and ContentShake AI by Semrush (bundled in Semrush Pro+ at $117.33/mo annual for content-led SEO workflows). The right pick depends on what you're optimizing for. Frase remains the right default for SERP analysis + outline + AI Visibility tracking in one platform.",
 
   status: "live",
 
@@ -36,7 +36,7 @@ export const fraseAlternatives: ReviewArticle = {
       "**Clearscope**. Editor-first content optimization. Cleaner UI for teams that prioritize the writing experience. Pricing on request but typically $170+/mo at the team tier. Best for content operations where the editor's workflow matters more than SERP scoring depth.",
       "**MarketMuse**. Enterprise topic modeling and content audit. Heavier and more expensive than Frase; right for large content operations running 50+ articles/month with multi-author workflows. Pricing starts at $399/mo for the Standard tier.",
       "**Anyword**. AI writing tool with SEO features. Better for AI writing quality than SEO workflow depth. Pricing starts at $39/mo for the Starter tier. Use case: blog posts at scale where AI writing quality is the bottleneck, not SEO optimization.",
-      "**ContentShake AI by Semrush**. Bundled in [Semrush Pro+ at $248.17/mo annual](https://www.semrush.com/pricing/seo-ai-search/) for content-led SEO workflows. Free if you already pay for Semrush. The 70% surface overlap with Frase makes it the right alternative for Semrush subscribers.",
+      "**ContentShake AI by Semrush**. Bundled in [Semrush Pro+ at $117.33/mo annual](https://www.semrush.com/pricing/seo-ai-search/) for content-led SEO workflows. Free if you already pay for Semrush. The 70% surface overlap with Frase makes it the right alternative for Semrush subscribers.",
     ] },
 
     { type: "h2", text: "Decision matrix" },
@@ -74,7 +74,7 @@ export const fraseAlternatives: ReviewArticle = {
 
     { type: "p", text: "On content-led SEO engagements where Frase is the primary tool, I run Frase Professional at $103.20/mo as the central content brief + outline + AI Visibility platform. [Surfer SEO Standard](https://surferseo.com/pricing/) at $99/mo is added when the writers need real-time in-line optimization scoring." },
 
-    { type: "p", text: "On engagements where the client is already on [Semrush Pro+](https://www.semrush.com/pricing/seo-ai-search/) at $248.17/mo annual, ContentShake AI replaces Frase for content briefs. The trade-off: ContentShake covers ~70% of Frase's surface but lacks the AI Agent's composable 80+ skills workflow. For most clients, the 70% surface is enough." },
+    { type: "p", text: "On engagements where the client is already on [Semrush Pro+](https://www.semrush.com/pricing/seo-ai-search/) at $117.33/mo annual, ContentShake AI replaces Frase for content briefs. The trade-off: ContentShake covers ~70% of Frase's surface but lacks the AI Agent's composable 80+ skills workflow. For most clients, the 70% surface is enough." },
 
     { type: "p", text: "On budget-conscious engagements, [Mangools Premium at $52.70/mo](https://mangools.com/plans-and-pricing) covers the SERP analysis surface at lower cost than Frase, but lacks the AI-driven outline generation and AI Visibility tracking. For solo operators and small teams, Mangools is the better value at the budget tier." },
 
@@ -150,7 +150,7 @@ export const fraseAlternatives: ReviewArticle = {
       },
       {
         q: "Should I just use Semrush's ContentShake AI?",
-        a: "Yes, if you're already on [Semrush Pro+ at $248.17/mo](https://www.semrush.com/pricing/seo-ai-search/). ContentShake AI is bundled in Pro+ and covers ~70% of Frase's surface. The 30% gap is the AI Agent's 80+ skills (Frase's workflow is more composable), bundled AI Visibility across multiple plans (Frase bundles this; Semrush separates it), and dedicated content audit depth.",
+        a: "Yes, if you're already on [Semrush Pro+ at $117.33/mo](https://www.semrush.com/pricing/seo-ai-search/). ContentShake AI is bundled in Pro+ and covers ~70% of Frase's surface. The 30% gap is the AI Agent's 80+ skills (Frase's workflow is more composable), bundled AI Visibility across multiple plans (Frase bundles this; Semrush separates it), and dedicated content audit depth.",
       },
       {
         q: "Is MarketMuse worth the price?",
@@ -184,13 +184,13 @@ export const fraseAlternatives: ReviewArticle = {
         {
           name: "Semrush: ContentShake AI",
           url: "https://www.semrush.com/features/contentshake-ai/",
-          description: "Bundled in Semrush Pro+ at $248.17/mo annual. Reference for the bundled alternative.",
+          description: "Bundled in Semrush Pro+ at $117.33/mo annual. Reference for the bundled alternative.",
           sourceType: "vendor",
         },
         {
           name: "Semrush: Pricing",
           url: "https://www.semrush.com/pricing/seo-ai-search/",
-          description: "Pro+ $248.17/mo annual. Reference for ContentShake AI bundling.",
+          description: "Pro+ $117.33/mo annual. Reference for ContentShake AI bundling.",
           sourceType: "vendor",
         },
         {

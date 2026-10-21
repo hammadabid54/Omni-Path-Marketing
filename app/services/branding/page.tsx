@@ -38,9 +38,9 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Branding Services · Bronze $150 to Gold $400/mo",
+  title: "Branding and Marketing Agency — Full-Service",
   description:
-    "Branding services for businesses and white-label for agencies. Direct Bronze $150 / Silver $250 / Gold $400 per month. White-label $150-250 per client per month. 3-14 day turnaround, full IP transfer.",
+    "Branding and marketing agency services: logo, identity, brand book and rollout. 3-14 day turnaround, full IP transfer. From $150/mo.",
   path: "/services/branding",
 });
 
@@ -289,7 +289,7 @@ const brandingFaq: FaqItem[] = [
   {
     question: "What's the difference between Logo and Brand Identity?",
     answer:
-      "Logo is a single mark in 3-4 file formats. Brand Identity is the full system around the mark: color palette with codes, typography pairings, 20-page usage guide, sub-marks, favicon, and do's and don'ts. Most new businesses start at Logo and upgrade to Identity within 6 months once they need business cards, social templates, or a website that matches. White-label prices are 60-80% lower than direct because we deliver in volume.",
+      "Logo is a single mark in 3-4 file formats. Brand Identity is the full system around the mark: color palette with codes, typography pairings, 20-page usage guide, sub-marks, favicon, and do's and don'ts. Most new businesses start at Logo and upgrade to Identity within 6 months once they need business cards, social templates, or a website that matches. Agencies and resellers buy the same production line at lower per-client rates because we deliver in volume — see the white-label programme for the margin math.",
   },
 ];
 
@@ -297,14 +297,14 @@ export default function BrandingServicePage() {
   return (
     <>
       <ServicePageTemplate
-        heroEyebrow="Branding · logo, identity, full system"
+        heroEyebrow="Branding and marketing agency"
         heroTitle={
           <>
-            Branding services that{" "}
-            <em className="font-serif not-italic text-blue-600">ship in days.</em>
+            Branding that{" "}
+            <em className="font-serif not-italic text-blue-600">ships in days.</em>
           </>
         }
-        heroSubhead="Branding services for businesses and white-label for agencies. Direct Bronze $150 / Silver $250 / Gold $400 per month. White-label $150-250 per client per month. 3-14 day turnaround, full IP transfer, senior designer on every project."
+        heroSubhead="Logo, identity system, colour and type, brand book, social kit and rollout — produced on an 80% automated, 20% senior model. 3-14 day turnaround, full IP transfer on payment, a senior designer on every project."
         heroPrimaryCta={{ label: "Get a free brand audit", href: "/contact" }}
         heroSecondaryCta={{ label: "See pricing", href: "/pricing" }}
         heroTrustMicrocopy="Full IP transfer on payment · 3 revisions included · 5-14 day turnaround"

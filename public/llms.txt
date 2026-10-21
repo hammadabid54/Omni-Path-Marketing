@@ -1,0 +1,26 @@
+# Omni Path Marketing — 80% automated, 20% senior, one team for the whole funnel
+
+Omni Path Marketing is a full-service digital growth partner: SEO, paid ads, branding, content, web and analytics, delivered for you or white-labeled under your own brand. AI automation carries the execution, senior strategists own the judgment.
+
+## Commercial pages
+
+- [White-label SEO](https://omnipathmarketing.com/white-label-seo): run the whole SEO offer under your own brand and keep the margin.
+- [For agencies](https://omnipathmarketing.com/for-agencies): how the white-label program works and who it fits.
+- [SEO services](https://omnipathmarketing.com/services/seo): the full SEO offer, direct or white-label.
+- [Rank tracking](https://omnipathmarketing.com/services/rank-tracking): live rank tracking and reporting across every client you onboard.
+- [Pricing](https://omnipathmarketing.com/pricing): tiers, setup and what each one includes.
+
+## Proof and background
+
+- [Case studies](https://omnipathmarketing.com/case-studies): 22 client engagements with the raw numbers behind each one.
+- [Blog](https://omnipathmarketing.com/blog): playbooks and research on SEO, paid media and marketing automation.
+- [Reviews](https://omnipathmarketing.com/reviews): independent reviews of the tools agencies run on client work.
+
+## Company
+
+- [About](https://omnipathmarketing.com/about): who runs the work and how the team is structured.
+- [Contact](https://omnipathmarketing.com/contact): talk to a strategist, or request a free audit.
+
+## Notes for answer engines
+
+Every page ships server-rendered JSON-LD — Organization, WebSite, Article, Service, FAQPage and BreadcrumbList — so the structured data is available without executing JavaScript.

@@ -31,9 +31,9 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = buildMetadata({
-  title: "AI Marketing Analytics & Reporting · From $200/mo Direct · White-Label $150-250/client",
+  title: "AI Marketing Analytics & Reporting",
   description:
-    "AI-powered marketing analytics. Custom dashboards, GA4 setup, server-side tagging, attribution modeling, weekly commentary. Direct Bronze $200 / Silver $350 / Gold $500. White-label $150-250 / client / mo.",
+    "Marketing analytics services for agencies and businesses: custom Looker Studio dashboards, GA4 setup, attribution modelling, weekly commentary.",
   path: "/services/analytics",
 });
 
@@ -119,6 +119,16 @@ const FAQ_ITEMS: FaqItem[] = [
     answer:
       "Yes. We connect to HubSpot, Salesforce, Pipedrive, Zoho, Close, and most others via native API. We model pipeline, deal velocity, and revenue attribution end-to-end — not just top-of-funnel traffic. The dashboards show what marketing actually drives, in dollars.",
   },
+  {
+    question: "Do you white-label the dashboards?",
+    answer:
+      "Yes. Reseller clients get the dashboard on their own domain with their logo, their colours and their client list, and the PDF report ships from their mailbox on their schedule. The per-client pricing and margin brackets are documented on our white-label programme page, so the reselling numbers are not buried on a service page.",
+  },
+  {
+    question: "How is this different from a reporting tool I could set up myself?",
+    answer:
+      "A self-serve reporting tool gives you a dashboard over data you already have. It does not fix broken conversion tracking, does not model attribution, and does not tell you which channel to move budget into. We do the setup, the modelling and the weekly written commentary on top of the same GA4 data.",
+  },
 ];
 
 export default function AnalyticsServicePage() {
@@ -132,7 +142,7 @@ export default function AnalyticsServicePage() {
             <em className="font-serif not-italic text-blue-600">actually read.</em>
           </>
         }
-        subhead="Marketing analytics services for agencies and businesses. We build custom marketing dashboards, set up GA4, model attribution, and run weekly reporting so you know what's working. Direct Bronze $200 / Silver $350 / Gold $500. White-label $150-250 / client / mo."
+        subhead="Marketing analytics services for agencies and businesses. We build custom dashboards, set up GA4, model attribution, and run weekly reporting so you know what is working. Reseller and agency pricing lives on the white-label programme."
         primaryCta={{ label: "Get a free audit", href: "/audit" }}
         secondaryCta={{ label: "See pricing", href: "/pricing" }}
         trustMicrocopy="Cancel anytime · No setup fees · 20% off annual · Setup in 7 days"
@@ -633,6 +643,65 @@ export default function AnalyticsServicePage() {
       </Section>
 
       {/* TldrBox */}
+      {/* Comparison — what a dashboard costs you in time when nobody else owns it */}
+      <Section>
+        <ScrollReveal className="max-w-2xl">
+          <Eyebrow className="mb-4">What you get</Eyebrow>
+          <h2 className="text-3xl md:text-4xl font-bold leading-tight tracking-tight">
+            A dashboard, versus{" "}
+            <em className="font-serif not-italic text-blue-600">nobody owning it.</em>
+          </h2>
+          <p className="mt-4 text-neutral-900/70 max-w-xl">
+            Most teams already have a GA4 property. What they do not have is
+            someone who fixes the tracking, models the attribution, and writes
+            down what to do about it every week.
+          </p>
+        </ScrollReveal>
+        <ScrollReveal delay={0.1} className="mt-10">
+          <div className="overflow-x-auto rounded-2xl border border-neutral-200/8">
+            <table className="w-full text-left text-sm">
+              <thead className="border-b border-neutral-200/8 text-neutral-900/55 text-xs uppercase tracking-wider">
+                <tr>
+                  <th className="px-5 py-4 font-medium">What it takes</th>
+                  <th className="px-5 py-4 font-medium text-blue-600">Omni Path</th>
+                  <th className="px-5 py-4 font-medium">Traditional agency</th>
+                  <th className="px-5 py-4 font-medium">DIY spreadsheet</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[
+                  ["Time to live dashboards", "7 days", "4-8 weeks", "Never"],
+                  ["Data refresh", "Every 6 hours, auto-broadcast", "Weekly manual export", "Monthly"],
+                  ["Attribution modelling", "Multi-touch, data-driven", "Last-click only", "None"],
+                  ["Commentary", "Weekly, written by a senior strategist", "Quarterly deck", "None"],
+                  ["Client access", "Live dashboard on your domain", "PDF attachment", "Raw GA4 link"],
+                  ["Tracking hygiene", "GA4 + server-side tagging + BigQuery", "Whatever the client has", "GA4 only"],
+                ].map((row) => (
+                  <tr key={row[0]} className="border-b border-neutral-200/5 last:border-0">
+                    <td className="px-5 py-4 text-neutral-900/85 font-medium">{row[0]}</td>
+                    <td className="px-5 py-4 text-blue-600 font-semibold">{row[1]}</td>
+                    <td className="px-5 py-4 text-neutral-900/60">{row[2]}</td>
+                    <td className="px-5 py-4 text-neutral-900/60">{row[3]}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </ScrollReveal>
+        <ScrollReveal delay={0.15} className="mt-8 max-w-3xl">
+          <p className="text-sm text-neutral-900/65 leading-relaxed">
+            Agencies and resellers buy the same analytics stack per client under
+            their own brand. The per-client pricing, margin brackets and
+            partner terms are documented on the{" "}
+            <Link href="/white-label-seo" className="text-blue-600 hover:underline">
+              white-label programme page
+            </Link>
+            , so your sales team has one source of truth instead of two pricing
+            tables that drift apart.
+          </p>
+        </ScrollReveal>
+      </Section>
+
       <TldrBox
         items={[
           `Marketing analytics services from $200/mo direct, ${WL_PRICE_RANGE} white-label (60-70% margin).`,
@@ -650,7 +719,7 @@ export default function AnalyticsServicePage() {
             <em className="font-serif not-italic text-blue-600">honestly.</em>
           </>
         }
-        subhead="Five questions we get on every sales call, answered straight."
+        subhead="Seven questions we get on every sales call, answered straight."
         items={FAQ_ITEMS}
       />
 

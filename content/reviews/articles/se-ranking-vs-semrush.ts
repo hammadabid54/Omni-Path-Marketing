@@ -21,7 +21,7 @@ export const seRankingVsSemrush: ReviewArticle = {
   status: "live",
 
   body: [
-    { type: "callout", tone: "insight", text: "**Quick answer**: For agencies running 10+ client accounts, [SE Ranking Growth + Agency Pack](/reviews/se-ranking/) at $292.20/mo is the right default: Half the per-project cost of Semrush Advanced with full white-label. For content-led SEO shops, [Semrush Pro+ at $248.17/mo](/reviews/semrush/) is the right default. Many agencies run both. SE Ranking for client-facing deliverables, Semrush for content + reporting + PPC." },
+    { type: "callout", tone: "insight", text: "**Quick answer**: For agencies running 10+ client accounts, [SE Ranking Growth + Agency Pack](/reviews/se-ranking/) at $292.20/mo is the right default: Half the per-project cost of Semrush Advanced with full white-label. For content-led SEO shops, [Semrush Pro+ at $117.33/mo](/reviews/semrush/) is the right default. Many agencies run both. SE Ranking for client-facing deliverables, Semrush for content + reporting + PPC." },
 
     { type: "h2", text: "Why trust this comparison" },
 
@@ -39,7 +39,7 @@ export const seRankingVsSemrush: ReviewArticle = {
       "**The split is operational, not duplicative**. We don't double-track keywords. Semrush's Position Tracking and SE Ranking's Rank Tracker both run on the same keyword set, and we use Semrush for internal strategy and SE Ranking for client-facing reporting. The cost is meaningful but the workflow gain is real.",
     ] },
 
-    { type: "p", text: "Combined cost on a 10-client agency engagement: $248.17/mo Semrush Pro+ + $292.20/mo SE Ranking Growth + Agency Pack = $540.37/mo: That's the agency default at Omni Path. Per-project cost: $54.04/client: Meaningfully lower than Semrush Advanced alone at $455.67/mo for 15 projects ($30.38/project)." },
+    { type: "p", text: "Combined cost on a 10-client agency engagement: $117.33/mo Semrush Pro+ + $292.20/mo SE Ranking Growth + Agency Pack = $540.37/mo: That's the agency default at Omni Path. Per-project cost: $54.04/client: Meaningfully lower than Semrush Advanced alone at $455.67/mo for 15 projects ($30.38/project)." },
 
     { type: "h2", text: "Where each wins" },
 
@@ -65,7 +65,7 @@ export const seRankingVsSemrush: ReviewArticle = {
 
     { type: "table", head: ["Plan", "Annual cost", "Projects", "Per-project cost"], rows: [
       ["SE Ranking Core + Agency Pack", "[$172.20/mo](https://seranking.com/subscription.html)", "10", "$17.22/project"],
-      ["Semrush Pro+", "[$248.17/mo](https://www.semrush.com/pricing/seo-ai-search/)", "5", "$49.63/project"],
+      ["Semrush Pro+", "[$117.33/mo](https://www.semrush.com/pricing/seo-ai-search/)", "5", "$49.63/project"],
       ["SE Ranking Pro + Agency Pack", "[$236.20/mo](https://seranking.com/subscription.html)", "20", "$11.81/project"],
       ["SE Ranking Growth + Agency Pack", "[$292.20/mo](https://seranking.com/subscription.html)", "30", "$9.74/project"],
       ["Semrush Advanced", "[$455.67/mo](https://www.semrush.com/pricing/seo-ai-search/)", "15", "$30.38/project"],
@@ -156,7 +156,7 @@ export const seRankingVsSemrush: ReviewArticle = {
     { type: "p", text: "Most agencies I know that run 10+ clients end up running both:" },
 
     { type: "ul", items: [
-      "**[Semrush Pro+ at $248.17/mo](/reviews/semrush/)** for content + PPC + backlink monitoring. the strategy-facing workflow",
+      "**[Semrush Pro+ at $117.33/mo](/reviews/semrush/)** for content + PPC + backlink monitoring. the strategy-facing workflow",
       "**[SE Ranking Growth + Agency Pack at $292.20/mo](/reviews/se-ranking/)** for white-label rank tracking + grid-point local + AI Visibility. the client-deliverable workflow",
       "Combined cost: $540.37/mo. Per-project on 10 clients: $54.04. Per-project on 30 clients: $18.01.",
       "Operator note: This is the stack we run at Omni Path on agency engagements. The split is operational, not duplicative. Semrush for strategy, SE Ranking for client-facing reports.",
@@ -172,9 +172,9 @@ export const seRankingVsSemrush: ReviewArticle = {
 
     { type: "h2", text: "What I'd do if I were starting fresh" },
 
-    { type: "p", text: "If I were launching a new agency with 5 clients from day one, I'd start with [Semrush Pro+ at $248.17/mo](https://www.semrush.com/pricing/seo-ai-search/) and add [SE Ranking Core + Agency Pack at $172.20/mo](https://seranking.com/subscription.html) the month the 6th client signed and white-label became a must-have: That's the staged default that scales without burning budget on features I don't use yet." },
+    { type: "p", text: "If I were launching a new agency with 5 clients from day one, I'd start with [Semrush Pro+ at $117.33/mo](https://www.semrush.com/pricing/seo-ai-search/) and add [SE Ranking Core + Agency Pack at $172.20/mo](https://seranking.com/subscription.html) the month the 6th client signed and white-label became a must-have: That's the staged default that scales without burning budget on features I don't use yet." },
 
-    { type: "p", text: "If I were launching a content-led SEO shop with no white-label deliverables, I'd skip SE Ranking entirely: Semrush Pro+ at $248.17/mo plus [Surfer SEO Standard at $99/mo](https://surferseo.com/pricing/) plus [Frase Professional at $103.20/mo](https://www.frase.io/pricing) is the content-led stack we run. Different starting points for different business models." },
+    { type: "p", text: "If I were launching a content-led SEO shop with no white-label deliverables, I'd skip SE Ranking entirely: Semrush Pro+ at $117.33/mo plus [Surfer SEO Standard at $99/mo](https://surferseo.com/pricing/) plus [Frase Professional at $103.20/mo](https://www.frase.io/pricing) is the content-led stack we run. Different starting points for different business models." },
 
     { type: "h2", text: "The decision matrix" },
 
@@ -182,7 +182,7 @@ export const seRankingVsSemrush: ReviewArticle = {
 
     { type: "table", head: ["If you need...", "Pick", "Why"], rows: [
       ["Cheapest per-project white-label at scale", "SE Ranking Growth + Agency Pack", "$9.74/project for 30 projects"],
-      ["Content + PPC + research in one suite", "Semrush Pro+", "Only Semrush ships content + PPC + research at $248.17/mo"],
+      ["Content + PPC + research in one suite", "Semrush Pro+", "Only Semrush ships content + PPC + research at $117.33/mo"],
       ["Multi-location local rank tracking", "SE Ranking Growth", "Grid-point tracking, only SE Ranking ships it"],
       ["Deepest keyword + backlink database", "Semrush Pro+", "28.8B keywords per Semrush's data page"],
       ["View-only client dashboards", "SE Ranking Growth + Agency Pack", "Guest links, client seats, no Semrush equivalent at this price"],
@@ -196,7 +196,7 @@ export const seRankingVsSemrush: ReviewArticle = {
     { type: "faq", items: [
       {
         q: "Is SE Ranking cheaper than Semrush?",
-        a: "Per-project, yes. [SE Ranking Growth + Agency Pack](https://seranking.com/subscription.html) at $292.20/mo for 30 white-labeled projects vs [Semrush Advanced](https://www.semrush.com/pricing/seo-ai-search/) at $455.67/mo for 15 projects. Per-project cost: $9.74 vs $30.38. roughly ⅓ the cost. On a feature-comparison basis at the entry tier, SE Ranking Core is cheaper ($103.20/mo for 10 projects vs Semrush Pro+ $248.17/mo for 5). The cost advantage compounds at agency scale.",
+        a: "Per-project, yes. [SE Ranking Growth + Agency Pack](https://seranking.com/subscription.html) at $292.20/mo for 30 white-labeled projects vs [Semrush Advanced](https://www.semrush.com/pricing/seo-ai-search/) at $455.67/mo for 15 projects. Per-project cost: $9.74 vs $30.38. roughly ⅓ the cost. On a feature-comparison basis at the entry tier, SE Ranking Core is cheaper ($103.20/mo for 10 projects vs Semrush Pro+ $117.33/mo for 5). The cost advantage compounds at agency scale.",
       },
       {
         q: "Does SE Ranking have white-label reporting?",
@@ -212,7 +212,7 @@ export const seRankingVsSemrush: ReviewArticle = {
       },
       {
         q: "Do I need both SE Ranking and Semrush?",
-        a: "If you're an agency running 10+ clients and need white-label client-facing deliverables plus content + PPC + reporting on the strategy side, yes. The layered stack is [$248.17/mo Semrush Pro+](https://www.semrush.com/pricing/seo-ai-search/) + [$292.20/mo SE Ranking Growth + Agency Pack](https://seranking.com/subscription.html) = $540.37/mo. That's the default at Omni Path on agency engagements. If you only need one of the two workflows, pick the tool that matches what you're actually doing.",
+        a: "If you're an agency running 10+ clients and need white-label client-facing deliverables plus content + PPC + reporting on the strategy side, yes. The layered stack is [$117.33/mo Semrush Pro+](https://www.semrush.com/pricing/seo-ai-search/) + [$292.20/mo SE Ranking Growth + Agency Pack](https://seranking.com/subscription.html) = $540.37/mo. That's the default at Omni Path on agency engagements. If you only need one of the two workflows, pick the tool that matches what you're actually doing.",
       },
     ] },
 
@@ -236,7 +236,7 @@ export const seRankingVsSemrush: ReviewArticle = {
         {
           name: "Semrush. Pricing",
           url: "https://www.semrush.com/pricing/seo-ai-search/",
-          description: "Pro+ $248.17/mo annual, Advanced $455.67/mo annual.",
+          description: "Pro+ $117.33/mo annual, Advanced $455.67/mo annual.",
           sourceType: "vendor",
         },
         {

@@ -42,15 +42,13 @@ import {
 } from "lucide-react";
 import {
   getDirectService,
-  WL_SEO_TIERS,
-  WL_SEO_OFFERING,
   type DirectTier as DirectTierConfig,
 } from "@/content/pricing";
 
 export const metadata: Metadata = buildMetadata({
-  title: "AI SEO Services · White-Label $150-250/client · Direct Bronze/Silver/Gold",
+  title: "SEO Agency Services — AI-Powered, Senior-Led",
   description:
-    "AI-powered SEO services. White-label for agencies $150-250/client (same engine at every tier). Direct for businesses Bronze $250 / Silver $350 / Gold $450. Technical SEO, content, links, AI visibility. 60-70% margin.",
+    "AI-powered SEO agency services for businesses: technical, on-page, content, links, local and AI visibility. 80% automated, 20% senior. No lock-in.",
   path: "/services/seo",
 });
 
@@ -80,47 +78,13 @@ const directTiers: DirectTier[] = directService.tiers.map((t: DirectTierConfig, 
 }));
 
 /* ============================================================
-   White-label pricing — read from central config
-   ============================================================ */
-
-interface WhiteLabelTier {
-  name: string;
-  ourPrice: string;
-  resell: string;
-  margin: string;
-  clientCount: string;
-}
-
-const whiteLabelTiers: WhiteLabelTier[] = WL_SEO_TIERS.map((t, i) => {
-  // Margin assumes agency resells at $700/client (common).
-  // Starter resells higher, Scale lower — bracket accordingly.
-  const resellBrackets = [
-    "$500-800/client",   // Starter (1 client, charge modestly above)
-    "$750-1,200/client", // Growth (sweet spot)
-    "$1,000-1,500/client", // Scale (volume, can charge premium)
-  ];
-  const marginBrackets = [
-    "50-69%",  // Starter
-    "73-83%",  // Growth
-    "85-90%",  // Scale
-  ];
-  return {
-    name: t.id,
-    ourPrice: `${t.price}${t.per}`,
-    resell: resellBrackets[i],
-    margin: marginBrackets[i],
-    clientCount: t.min,
-  };
-});
-
-/* ============================================================
    Why us vs traditional agency — comparison rows
    ============================================================ */
 
 const whyUsRows = [
   {
     label: "Monthly fee",
-    us: "$250-450/mo direct · $150-250/client white-label",
+    us: "$250-450/mo, one tier",
     them: "$1,500-3,000/mo",
   },
   {
@@ -140,7 +104,7 @@ const whyUsRows = [
   },
   {
     label: "Reports",
-    us: "White-labeled, monthly",
+    us: "Branded to you, monthly",
     them: "Quarterly, mostly screenshots",
   },
   {
@@ -193,7 +157,7 @@ const stackTools = [
   {
     icon: <BarChart3 className="h-5 w-5" />,
     name: "Looker Studio + BigQuery",
-    body: "Real-time white-label dashboards for every client. No manual reporting, no screenshot dumps, no \"I will have that to you next week\" emails. The data is live and branded for you.",
+    body: "Real-time dashboards for every client. No manual reporting, no screenshot dumps, no \"I will have that to you next week\" emails. The data is live and branded for you.",
     stat: "Refreshes every 6 hours, auto-broadcasts",
   },
 ];
@@ -205,8 +169,8 @@ const stackTools = [
 const includedInEveryPlan = [
   {
     icon: <BarChart3 className="h-5 w-5" />,
-    title: "White-labeled monthly report",
-    body: "Branded PDF with rankings, traffic, links shipped, content shipped, and the next 30-day plan. Ready to forward to your client.",
+    title: "Branded monthly report",
+    body: "PDF with rankings, traffic, links shipped, content shipped, and the next 30-day plan. Branded to you, ready to forward to whoever you need to.",
   },
   {
     icon: <Phone className="h-5 w-5" />,
@@ -278,9 +242,9 @@ const seoFaq: FaqItem[] = [
       "No. Month-to-month, cancel with 30 days notice, no penalty. SEO takes time, so we expect to keep you past the first three months, but we do not lock you in. The Growth and Enterprise tiers give a 20% discount if you pay annually, which is optional. Our retention is high because we deliver, not because we trap clients in paperwork.",
   },
   {
-    question: "What's the difference between white-label and direct?",
+    question: "What's the difference between reselling and buying direct?",
     answer:
-      "White-label is for agencies: you pay us $150-250 per client per month (Bronze / Silver / Gold all ship the same engine), resell at $500-1,500, and keep 60-70% margin. Your client never sees us, every deliverable ships under your logo, and you set the price. Direct is for businesses: you pay us $250-450 per month Bronze / Silver / Gold, the work ships under the Omni Path brand, and you talk to us directly. Same delivery team, same quality, different wrapper.",
+      "Buying direct means you are the client: you pay $250-450 per month Bronze / Silver / Gold, the work ships under the Omni Path brand, and you talk to the strategist running your account. Reselling means you are an agency: you buy the same engine per client, charge your own price, keep 60-70% margin, and your client never sees us. Same delivery team, same quality, different wrapper. The reseller pricing, margin brackets and partner terms are documented on our white-label SEO page.",
   },
   {
     question: "Do you write the content or do I?",
@@ -290,7 +254,7 @@ const seoFaq: FaqItem[] = [
   {
     question: "How do you report on results?",
     answer:
-      "Monthly PDF, white-labeled for agency partners. The report covers rankings (target keywords + movement), organic traffic, conversions, content shipped, links shipped, and the next 30-day plan. Plain English, no dashboard dump. White-label partners get a private portal where they can pull reports on demand for any client. Monthly call covers the same numbers live with the strategist running the account.",
+      "Monthly PDF, branded to you, covering rankings (target keywords and movement), organic traffic, conversions, content shipped, links shipped, and the next 30-day plan. Plain English, no dashboard dump, and a live dashboard on your own domain you can open any time. Reseller partners additionally get a private delivery portal to pull reports on demand for any client. Your monthly call covers the same numbers live with the strategist running the account.",
   },
 ];
 
@@ -298,14 +262,14 @@ export default function SeoServicePage() {
   return (
     <>
       <ServicePageTemplate
-        heroEyebrow="SEO · white-label + direct"
+        heroEyebrow="SEO services · for businesses"
         heroTitle={
           <>
             SEO that ranks.{" "}
             <em className="font-serif not-italic text-blue-600">Without the agency overhead.</em>
           </>
         }
-        heroSubhead="White-label SEO services for agencies at $150-250/client (same engine at every tier). Direct SEO services for businesses at $250-450/mo Bronze / Silver / Gold. Technical SEO, on-page, content, links, local, reporting. Same deliverables as a $1,500-3,000/mo traditional agency at 60-70% lower cost."
+        heroSubhead="Technical SEO, on-page, content, links, local and reporting — one senior team on an 80% automated, 20% senior model. Month to month, no lock-in, no subcontractors."
         heroPrimaryCta={{ label: "Get a free audit", href: "/audit" }}
         heroSecondaryCta={{ label: "See pricing", href: "/pricing" }}
         heroTrustMicrocopy="Cancel anytime · No setup fees · 20% off annual"
@@ -485,119 +449,50 @@ export default function SeoServicePage() {
       </Section>
 
       {/* ============================================================
-          White-label pricing — for agencies that resell
+          For agencies and resellers — the reseller offer lives on
+          /white-label-seo so there is one source of truth for pricing
           ============================================================ */}
       <Section>
         <ScrollReveal className="max-w-2xl">
-          <Eyebrow className="mb-4">White-label pricing</Eyebrow>
+          <Eyebrow className="mb-4">For agencies and resellers</Eyebrow>
           <h2 className="text-3xl md:text-5xl font-bold leading-tight tracking-tight">
-            For agencies.{" "}
-            <em className="font-serif not-italic text-blue-600">60-70% margin.</em>
+            Resell it.{" "}
+            <em className="font-serif not-italic text-blue-600">Keep the client.</em>
           </h2>
           <p className="mt-4 text-neutral-900/70 max-w-xl">
-            Resell under your own brand. Your client never sees us, never hears from us, and every deliverable ships with your logo and your colors. The numbers below show the math: what you pay us, what you charge, and the margin you keep.
+            Agencies and resellers buy this same delivery engine per client at
+            a 60-70% margin. Your client never sees us, never hears from us, and
+            every deliverable ships with your logo, your colours and your
+            domain. You set the price; we run the work.
           </p>
         </ScrollReveal>
 
-        <ScrollReveal delay={0.1} className="mt-10">
-          <div className="overflow-x-auto rounded-2xl border border-neutral-200/8">
-            <table className="w-full text-left text-sm">
-              <thead className="border-b border-neutral-200/8 text-neutral-900/55 text-xs uppercase tracking-wider">
-                <tr>
-                  <th className="px-5 py-4 font-medium">Tier</th>
-                  <th className="px-5 py-4 font-medium">You pay us</th>
-                  <th className="px-5 py-4 font-medium">Resell at</th>
-                  <th className="px-5 py-4 font-medium">Your margin</th>
-                  <th className="px-5 py-4 font-medium">Client count</th>
-                </tr>
-              </thead>
-              <tbody>
-                {whiteLabelTiers.map((row) => (
-                  <tr
-                    key={row.name}
-                    className={cn(
-                      "border-b border-neutral-200/5 last:border-0",
-                      row.name === "Growth" && "bg-blue-600/5"
-                    )}
-                  >
-                    <td className="px-5 py-4 text-neutral-900/85 font-medium">
-                      {row.name}
-                      {row.name === "Growth" && (
-                        <span className="pill pill-accent text-[10px] ml-2">
-                          Popular
-                        </span>
-                      )}
-                    </td>
-                    <td className="px-5 py-4 text-blue-600 font-semibold">
-                      {row.ourPrice}
-                    </td>
-                    <td className="px-5 py-4 text-neutral-900/85">{row.resell}</td>
-                    <td className="px-5 py-4 text-blue-600 font-semibold">
-                      {row.margin}
-                    </td>
-                    <td className="px-5 py-4 text-neutral-900/70">{row.clientCount}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+        <ScrollReveal delay={0.1} className="mt-8">
+          <div className="rounded-2xl border border-blue-600/20 bg-blue-600/[0.04] p-6 md:p-8">
+            <p className="text-sm text-neutral-900/75 leading-relaxed">
+              Per-client pricing, margin brackets by tier, the private
+              delivery portal, white-label partner terms and the 8-service
+              partner bundle are all documented on the white-label SEO page, so
+              your sales team has a single source of truth instead of two
+              pricing tables that drift apart.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <LinkButton href="/white-label-seo" variant="primary" size="md">
+                See the white-label SEO package
+                <ArrowRight className="h-4 w-4" />
+              </LinkButton>
+              <LinkButton
+                href="/for-agencies"
+                variant="ghost"
+                size="md"
+                className="btn-related"
+              >
+                Partner programme
+                <ArrowRight className="h-4 w-4" />
+              </LinkButton>
+            </div>
           </div>
-          <p className="mt-4 text-xs text-neutral-900/45">
-            Gross margins use both ends of the displayed resale range and exclude your operating costs. White-label
-            partner agencies get a private Slack, white-labeled delivery portal,
-            and a dedicated partner manager after 5 active clients.
-          </p>
         </ScrollReveal>
-
-        <StaggerGroup
-          className="mt-10 grid gap-4 md:grid-cols-3"
-          stagger={0.08}
-        >
-          <StaggerItem>
-            <div className="bento h-full">
-              <p className="text-xs uppercase tracking-widest text-blue-600 font-semibold">
-                5 clients at Growth
-              </p>
-              <p className="mt-3 text-3xl font-bold text-neutral-900">$2,750-5,000/mo</p>
-              <p className="mt-2 text-sm text-neutral-900/60">
-                Margin on a 5-client book at the Growth tier, charged at the lower to upper end of typical agency pricing.
-              </p>
-            </div>
-          </StaggerItem>
-          <StaggerItem>
-            <div className="bento h-full">
-              <p className="text-xs uppercase tracking-widest text-blue-600 font-semibold">
-                15 clients at Scale
-              </p>
-              <p className="mt-3 text-3xl font-bold text-neutral-900">$12,750-20,250/mo</p>
-              <p className="mt-2 text-sm text-neutral-900/60">
-                Scale-tier pricing on a 15-client book. We do not cap how many clients you can run through us.
-              </p>
-            </div>
-          </StaggerItem>
-          <StaggerItem>
-            <div className="bento h-full">
-              <p className="text-xs uppercase tracking-widest text-blue-600 font-semibold">
-                Partner bundle (8 services)
-              </p>
-              <p className="mt-3 text-3xl font-bold text-neutral-900">From $150/client</p>
-              <p className="mt-2 text-sm text-neutral-900/60">
-                Bundle SEO with{" "}
-                <Link href="/services/paid-ads" className="text-blue-600 hover:underline">
-                  paid ads
-                </Link>
-                ,{" "}
-                <Link href="/services/web-design" className="text-blue-600 hover:underline">
-                  web design
-                </Link>
-                , and{" "}
-                <Link href="/services/branding" className="text-blue-600 hover:underline">
-                  branding
-                </Link>{" "}
-                at lower per-client rates.
-              </p>
-            </div>
-          </StaggerItem>
-        </StaggerGroup>
       </Section>
 
       {/* ============================================================
@@ -667,7 +562,7 @@ export default function SeoServicePage() {
               </div>
             </div>
             <p className="mt-8 text-sm text-neutral-900/75 max-w-2xl leading-relaxed">
-              That is why we can charge $150-250/client for white-label SEO while the agency down the street charges $1,500. We do less manual work. We ship more, and ship it sooner.
+              That is why our direct fees land at $250-450/mo while the agency down the street charges $1,500. We do less manual work. We ship more, and ship it sooner.
             </p>
           </div>
         </ScrollReveal>
@@ -779,7 +674,7 @@ export default function SeoServicePage() {
             <em className="font-serif not-italic text-blue-600">Five steps.</em>
           </h2>
           <p className="mt-4 text-neutral-900/70 max-w-xl">
-            Same process whether you are a direct client booking a $350 Silver plan or an agency running a $200 white-label resell. Audit lands in week one. Strategy approved in week two. Technical fixes, content, and links ship from month one.
+            The same process whether you are a direct client booking a Silver plan or an agency running a reseller book. Audit lands in week one. Strategy approved in week two. Technical fixes, content, and links ship from month one.
           </p>
         </ScrollReveal>
 
@@ -837,7 +732,7 @@ export default function SeoServicePage() {
               Paid ads — get leads now while SEO compounds
             </LinkButton>
             <LinkButton
-              href="/services/content"
+              href="/blog/seo-writing"
               variant="ghost"
               size="sm"
               className="btn-related"
@@ -860,9 +755,9 @@ export default function SeoServicePage() {
 
       <TldrBox
         items={[
-          "SEO services from $250/mo direct (Bronze), $150/client white-label at Scale (15+). Same engine at every tier.",
-          "White-label for agencies: 60-70% margin. Resell at $500-1,500/client under your brand, your client never sees us.",
-          "Same deliverables as a $1,500-3,000/mo traditional SEO agency. 60-70% lower cost, no lock-in contract, senior strategist on every account.",
+          "SEO agency services from $250/mo. One engine, three tiers, no lock-in contract.",
+          "Resellers and agencies buy the same engine per client at a 60-70% margin. Your client never sees us.",
+          "Same deliverables as a $1,500-3,000/mo traditional SEO agency, with a senior strategist on every account.",
         ]}
       />
 
@@ -900,10 +795,10 @@ export default function SeoServicePage() {
             serviceSchema({
               name: "AI SEO Services",
               description:
-                "AI-powered SEO services. White-label for agencies $150-250/client (same engine at every tier). Direct for businesses Bronze $250 / Silver $350 / Gold $450 per month. Technical SEO, content, links, AI visibility. 60-70% margin.",
+                "AI-powered SEO agency services for businesses: technical SEO, on-page, content, links, local and AI visibility. Bronze $250 / Silver $350 / Gold $450 per month. Month-to-month, no lock-in.",
               path: "/services/seo",
               serviceType: "AI Search Engine Optimization",
-              priceRange: "$150-$450",
+              priceRange: "$250-$450",
             })
           ),
         }}

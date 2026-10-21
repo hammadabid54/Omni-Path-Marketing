@@ -228,7 +228,7 @@ export const frasePricing: ReviewArticle = {
         {
           name: "Semrush: Pricing",
           url: "https://www.semrush.com/pricing/seo-ai-search/",
-          description: "Reference for keyword research depth comparison (Pro+ $248.17/mo).",
+          description: "Reference for keyword research depth comparison (Pro+ $117.33/mo).",
           sourceType: "vendor",
         },
         {

@@ -224,7 +224,7 @@ export const mangoolsAffiliateProgram: ReviewArticle = {
         {
           name: "Semrush: Pricing",
           url: "https://www.semrush.com/pricing/seo-ai-search/",
-          description: "Reference for Semrush Pro+ at $248.17/mo annual as a comparable.",
+          description: "Reference for Semrush Pro+ at $117.33/mo annual as a comparable.",
           sourceType: "vendor",
         },
         {

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Script from "next/script";
 import { ArrowRight } from "lucide-react";
 import { Section } from "@/components/ui/section";
 import { Eyebrow } from "@/components/ui/badge";
@@ -131,7 +130,7 @@ export default function IndustriesIndexPage() {
         secondaryCta={{ label: "Talk to a strategist", href: "/contact" }}
       />
 
-      <Script
+      <script
         id="ld-bc-industries"
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -140,7 +139,7 @@ export default function IndustriesIndexPage() {
               { name: "Home", url: "/" },
               { name: "Industries", url: "/industries" },
             ])
-          ),
+          ).replace(/</g, "\\u003c"),
         }}
       />
     </>
