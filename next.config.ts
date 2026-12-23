@@ -14,8 +14,8 @@ const nextConfig: NextConfig = {
     return [
       // Renamed /about/hammad → /about/hammad-abid (2026-08-19).
       { source: "/about/hammad", destination: "/about/hammad-abid", permanent: true },
-      // Client reporting dashboard (static, served from public/dashboard).
-      { source: "/dashboard", destination: "/dashboard/index.html", permanent: false },
+      // Client reporting dashboards (static, served from public/clients/<client>).
+      { source: "/clients/upgraded-health-mgmt", destination: "/clients/upgraded-health-mgmt/index.html", permanent: false },
     ];
   },
   async headers() {
