@@ -1,0 +1,431 @@
+/* eslint-disable */
+import { NextResponse } from "next/server";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+const TRACKING_ID = process.env.UPGRADED_HEALTH_TRACKING_ID || "6b2b2232fda8c7648906b858";
+const GA4_PROPERTY = process.env.UPGRADED_HEALTH_GA4_PROPERTY_ID || "571353431";
+const GSC_PROPERTY = "https://upgradedhealthmgmt.com/";
+const MANGOOLS_BASE = "https://api.mangools.com/v3";
+const CACHE_TTL_MS = 10 * 60 * 1000;
+
+const CACHE = new Map();
+const INFLIGHT = new Map();
+
+const pad = (n) => String(n).padStart(2, "0");
+const toNum = (v, d = 0) => {
+  const n = Number(v);
+  return Number.isFinite(n) ? n : d;
+};
+const toInt = (v) => Math.trunc(toNum(v, 0));
+const roundTo = (v, dp = 2) => {
+  const f = 10 ** dp;
+  return Math.round(toNum(v, 0) * f) / f;
+};
+
+function dateInTz(tz, base = new Date()) {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: tz,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  })
+    .formatToParts(base)
+    .reduce((acc, p) => {
+      acc[p.type] = p.value;
+      return acc;
+    }, {});
+  return parts.year + "-" + parts.month + "-" + parts.day;
+}
+
+function addDays(iso, delta) {
+  const [y, m, d] = iso.split("-").map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d + delta));
+  return dt.getUTCFullYear() + "-" + pad(dt.getUTCMonth() + 1) + "-" + pad(dt.getUTCDate());
+}
+
+function gaDate(v) {
+  const s = String(v || "");
+  return s.length === 8 ? s.slice(0, 4) + "-" + s.slice(4, 6) + "-" + s.slice(6, 8) : s;
+}
+
+async function jsonOrThrow(res, label) {
+  const text = await res.text();
+  let body = null;
+  try {
+    body = text ? JSON.parse(text) : null;
+  } catch (e) {
+    body = null;
+  }
+  if (!res.ok) {
+    let msg = text.slice(0, 240);
+    if (body && body.error) {
+      msg = String(body.error.message || body.error.type || JSON.stringify(body.error)).slice(0, 240);
+    }
+    const err = new Error(label + " failed (" + res.status + "): " + msg);
+    err.status = res.status;
+    err.body = body;
+    throw err;
+  }
+  return body;
+}
+
+async function cachedSource(key, ttlMs, fn) {
+  const hit = CACHE.get(key);
+  if (hit && Date.now() - hit.at < ttlMs) return hit.value;
+  if (INFLIGHT.has(key)) return INFLIGHT.get(key);
+  const p = Promise.resolve()
+    .then(fn)
+    .then(
+      (value) => {
+        CACHE.set(key, { at: Date.now(), value });
+        INFLIGHT.delete(key);
+        return value;
+      },
+      (err) => {
+        INFLIGHT.delete(key);
+        throw err;
+      },
+    );
+  INFLIGHT.set(key, p);
+  return p;
+}
+
+function googleCreds() {
+  const raw = process.env.GOOGLE_OAUTH_TOKEN_JSON;
+  if (raw) {
+    try {
+      const t = JSON.parse(raw);
+      if (t && t.client_id && t.client_secret && t.refresh_token) {
+        return { clientId: String(t.client_id), clientSecret: String(t.client_secret), refreshToken: String(t.refresh_token) };
+      }
+    } catch (e) {
+      // fall through to individual variables
+    }
+  }
+  if (process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET && process.env.GOOGLE_REFRESH_TOKEN) {
+    return {
+      clientId: String(process.env.GOOGLE_CLIENT_ID),
+      clientSecret: String(process.env.GOOGLE_CLIENT_SECRET),
+      refreshToken: String(process.env.GOOGLE_REFRESH_TOKEN),
+    };
+  }
+  return null;
+}
+
+async function fetchGa4Live() {
+  const creds = googleCreds();
+  if (!creds) throw new Error("GA4 credentials not configured");
+  const tokenRes = await fetch("https://oauth2.googleapis.com/token", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({
+      client_id: creds.clientId,
+      client_secret: creds.clientSecret,
+      refresh_token: creds.refreshToken,
+      grant_type: "refresh_token",
+    }).toString(),
+    cache: "no-store",
+  });
+  const tokenData = await jsonOrThrow(tokenRes, "Google token refresh");
+  if (!tokenData || !tokenData.access_token) throw new Error("Google token refresh returned no access token");
+  const bearer = "Bearer " + tokenData.access_token;
+  const authHeaders = { Authorization: bearer, "Content-Type": "application/json" };
+  const to = dateInTz("Asia/Karachi");
+  const from = addDays(to, -29);
+  const dateRanges = [{ startDate: from, endDate: to }];
+
+  const report = (payload) =>
+    fetch("https://analyticsdata.googleapis.com/v1beta/properties/" + GA4_PROPERTY + ":runReport", {
+      method: "POST",
+      headers: authHeaders,
+      body: JSON.stringify(payload),
+      cache: "no-store",
+    }).then((r) => jsonOrThrow(r, "GA4 report"));
+
+  const [dailyJ, pagesJ, eventsJ, channelsJ, devicesJ, metaJ] = await Promise.all([
+    report({ dateRanges, dimensions: [{ name: "date" }], metrics: [{ name: "activeUsers" }, { name: "newUsers" }, { name: "sessions" }, { name: "screenPageViews" }, { name: "engagedSessions" }, { name: "keyEvents" }], limit: 1000 }),
+    report({ dateRanges, dimensions: [{ name: "date" }, { name: "pagePath" }], metrics: [{ name: "screenPageViews" }, { name: "activeUsers" }], limit: 5000 }),
+    report({ dateRanges, dimensions: [{ name: "date" }, { name: "eventName" }], metrics: [{ name: "eventCount" }, { name: "totalUsers" }], limit: 5000 }),
+    report({ dateRanges, dimensions: [{ name: "date" }, { name: "sessionDefaultChannelGroup" }], metrics: [{ name: "sessions" }, { name: "activeUsers" }], limit: 5000 }),
+    report({ dateRanges, dimensions: [{ name: "date" }, { name: "deviceCategory" }], metrics: [{ name: "sessions" }, { name: "activeUsers" }, { name: "screenPageViews" }], limit: 5000 }),
+    fetch("https://analyticsadmin.googleapis.com/v1beta/properties/" + GA4_PROPERTY, {
+      headers: { Authorization: bearer },
+      cache: "no-store",
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .catch(() => null),
+  ]);
+
+  const rowsFrom = (j) => {
+    const dims = (j && j.dimensionHeaders ? j.dimensionHeaders : []).map((h) => h.name);
+    const mets = (j && j.metricHeaders ? j.metricHeaders : []).map((h) => h.name);
+    return (j && j.rows ? j.rows : []).map((row) => {
+      const o = {};
+      dims.forEach((name, i) => {
+        o[name] = row.dimensionValues && row.dimensionValues[i] ? row.dimensionValues[i].value : "";
+      });
+      mets.forEach((name, i) => {
+        o[name] = toNum(row.metricValues && row.metricValues[i] ? row.metricValues[i].value : 0, 0);
+      });
+      return o;
+    });
+  };
+
+  const daily = rowsFrom(dailyJ)
+    .map((r) => ({
+      date: gaDate(r.date),
+      activeUsers: toInt(r.activeUsers),
+      newUsers: toInt(r.newUsers),
+      sessions: toInt(r.sessions),
+      views: toInt(r.screenPageViews),
+      engagedSessions: toInt(r.engagedSessions),
+      keyEvents: toInt(r.keyEvents),
+    }))
+    .sort((a, b) => a.date.localeCompare(b.date));
+
+  const pages = rowsFrom(pagesJ).map((r) => ({
+    date: gaDate(r.date),
+    pagePath: String(r.pagePath || ""),
+    views: toInt(r.screenPageViews),
+    users: toInt(r.activeUsers),
+  }));
+
+  const events = rowsFrom(eventsJ).map((r) => ({
+    date: gaDate(r.date),
+    eventName: String(r.eventName || ""),
+    count: toInt(r.eventCount),
+    users: toInt(r.totalUsers),
+  }));
+
+  const channels = rowsFrom(channelsJ).map((r) => ({
+    date: gaDate(r.date),
+    channel: String(r.sessionDefaultChannelGroup || ""),
+    sessions: toInt(r.sessions),
+    users: toInt(r.activeUsers),
+  }));
+
+  const devices = rowsFrom(devicesJ).map((r) => ({
+    date: gaDate(r.date),
+    device: String(r.deviceCategory || ""),
+    sessions: toInt(r.sessions),
+    users: toInt(r.activeUsers),
+    views: toInt(r.screenPageViews),
+  }));
+
+  const meta = metaJ || {};
+  return {
+    property: String(meta.displayName || "upgradedhealthmgmt.com"),
+    propertyId: GA4_PROPERTY,
+    timeZone: String(meta.timeZone || "Asia/Karachi"),
+    currency: String(meta.currencyCode || "USD"),
+    propertyCreatedUtc: String(meta.createTime || ""),
+    pulledUtc: new Date().toISOString().replace(/\.\d{3}Z$/, "Z"),
+    firstDate: daily.length ? daily[0].date : null,
+    lastDate: daily.length ? daily[daily.length - 1].date : null,
+    daily,
+    pages,
+    events,
+    channels,
+    devices,
+  };
+}
+
+async function fetchGscLive() {
+  const key = process.env.MANGOOLS_API_KEY;
+  if (!key) throw new Error("MANGOOLS_API_KEY not configured");
+  const today = dateInTz("America/Los_Angeles");
+  const to = addDays(today, -1);
+  const from = addDays(to, -181);
+  const base = MANGOOLS_BASE + "/mangools/google/search-console/search-analytics";
+
+  const getRows = async (dimensions, rowLimit) => {
+    const qs = new URLSearchParams({
+      property: GSC_PROPERTY,
+      from,
+      to,
+      dimensions,
+      row_limit: String(rowLimit),
+    });
+    const res = await fetch(base + "?" + qs.toString(), {
+      headers: { "x-access-token": key },
+      cache: "no-store",
+    });
+    const body = await jsonOrThrow(res, "Search Console " + dimensions);
+    return body && Array.isArray(body.rows) ? body.rows : [];
+  };
+
+  // The Mangools GSC burst limit is 3 requests / 30s; send these one at a time.
+  const dailyRaw = await getRows("date", 25000);
+  const queryRaw = await getRows("query", 1000);
+  const pageRaw = await getRows("page", 1000);
+
+  const metric = (r) => ({
+    clicks: toNum(r.clicks),
+    impressions: toNum(r.impressions),
+    ctr: toNum(r.ctr),
+    position: toNum(r.position),
+  });
+
+  const daily = dailyRaw
+    .map((r) => ({ date: String(r.date || ""), ...metric(r) }))
+    .sort((a, b) => a.date.localeCompare(b.date));
+  const queries = queryRaw.map((r) => ({ query: String(r.query || ""), ...metric(r) }));
+  const pages = pageRaw.map((r) => ({ page: String(r.page || ""), ...metric(r) }));
+
+  return {
+    property: GSC_PROPERTY,
+    checkedFrom: from,
+    checkedTo: to,
+    checkedAt: today,
+    returnedRows: daily.length + queries.length + pages.length,
+    daily,
+    queries,
+    pages,
+  };
+}
+
+async function fetchMangoolsLive() {
+  const key = process.env.MANGOOLS_API_KEY;
+  if (!key) throw new Error("MANGOOLS_API_KEY not configured");
+  const headers = { "x-access-token": key };
+
+  const detailRes = await fetch(
+    MANGOOLS_BASE + "/serpwatcher/trackings/" + encodeURIComponent(TRACKING_ID) + "/detail",
+    { headers, cache: "no-store" },
+  );
+  const detail = await jsonOrThrow(detailRes, "SERPWatcher detail");
+
+  const statsRes = await fetch(
+    MANGOOLS_BASE + "/serpwatcher/trackings/" + encodeURIComponent(TRACKING_ID) + "/stats",
+    {
+      method: "POST",
+      headers: { ...headers, "Content-Type": "application/json" },
+      body: JSON.stringify({}),
+      cache: "no-store",
+    },
+  );
+  const stats = await jsonOrThrow(statsRes, "SERPWatcher stats");
+
+  const tracking = (detail && detail.tracking) || {};
+  const kwDetail = {};
+  ((detail && detail.keywords) || []).forEach((k) => {
+    kwDetail[String(k._id)] = k;
+  });
+
+  const tf = (stats && stats.stats && stats.stats.timeframes) || {};
+  const daily = Object.keys(tf)
+    .sort()
+    .map((date) => {
+      const t = tf[date] || {};
+      const rd = t.rank_distribution || {};
+      return {
+        date,
+        visibility: roundTo(t.visibility_index, 2),
+        performance: roundTo(t.performance_index, 2),
+        visits: toInt(t.estimated_visits),
+        b1: toInt(rd["1"]),
+        b3: toInt(rd["3"]),
+        b10: toInt(rd["10"]),
+        b20: toInt(rd["20"]),
+        b100: toInt(rd["100"]),
+        rest: toInt(rd["rest"]),
+      };
+    });
+
+  const keywords = ((stats && stats.keywords) || []).map((k) => {
+    const m = kwDetail[String(k._id)];
+    const vol = k.search_volume != null ? toInt(k.search_volume) : 0;
+    const hist = (Array.isArray(k.rank_history) ? k.rank_history : []).map((h) => {
+      if (h == null) return 101;
+      const v = toInt(h);
+      return v <= 0 ? 101 : v;
+    });
+    const last = k.rank && k.rank.last != null && toNum(k.rank.last) > 0 ? toInt(k.rank.last) : 101;
+    const best = k.rank && k.rank.best != null && toNum(k.rank.best) > 0 ? toInt(k.rank.best) : 101;
+    const avg = k.rank && k.rank.avg != null ? roundTo(k.rank.avg, 1) : null;
+    const change = k.rank_change != null ? toInt(k.rank_change) : 0;
+    return {
+      id: String(k._id),
+      kw: m && m.kw ? String(m.kw) : "(untitled)",
+      volume: vol,
+      rank: last,
+      best,
+      avg,
+      change,
+      pending: Boolean(k.rank_check_pending),
+      history: hist,
+    };
+  });
+
+  const sampleDates =
+    daily.length && Array.isArray(stats.history_dates) ? stats.history_dates.slice().reverse() : [];
+  const created = tracking.created_at
+    ? new Date(Number(tracking.created_at) * 1000).toISOString().slice(0, 10)
+    : null;
+  const loc = tracking.location && tracking.location.label ? String(tracking.location.label) : "";
+
+  const project = {
+    id: String(tracking.domain || ""),
+    domain: String(tracking.domain || ""),
+    location: loc,
+    platform: toInt(tracking.platform_id) === 2 ? "Mobile" : "Desktop",
+    trackingId: TRACKING_ID,
+    createdAt: created,
+    firstDate: daily.length ? daily[0].date : null,
+    lastDate: daily.length ? daily[daily.length - 1].date : null,
+    pending: daily.length === 0,
+    sampleDates,
+    keywordCount: keywords.length,
+    keywords,
+    daily,
+  };
+
+  return { test: false, projects: [project] };
+}
+
+export async function GET() {
+  const started = Date.now();
+  const sources = [
+    ["ga4", () => cachedSource("ga4", CACHE_TTL_MS, fetchGa4Live)],
+    ["gsc", () => cachedSource("gsc", CACHE_TTL_MS, fetchGscLive)],
+    ["mangools", () => cachedSource("mangools", CACHE_TTL_MS, fetchMangoolsLive)],
+  ];
+  const results = await Promise.all(
+    sources.map(async ([name, fn]) => {
+      try {
+        const value = await fn();
+        return [name, { ok: true, value }];
+      } catch (e) {
+        const message = String(e && e.message ? e.message : e).slice(0, 240);
+        console.error("[client-dashboard] " + name + " fetch failed:", message);
+        return [name, { ok: false, error: message }];
+      }
+    }),
+  );
+
+  const payload = {
+    generatedAt: new Date().toISOString().replace(/\.\d{3}Z$/, "Z"),
+    client: { name: "Upgraded Health MGMT", domain: "upgradedhealthmgmt.com" },
+    live: true,
+    elapsedMs: Date.now() - started,
+    sources: {},
+    errors: {},
+  };
+
+  for (const [name, r] of results) {
+    if (r.ok) {
+      payload[name] = r.value;
+      payload.sources[name] = "live";
+    } else {
+      payload.sources[name] = "error";
+      payload.errors[name] = r.error;
+    }
+  }
+
+  return NextResponse.json(payload, {
+    status: 200,
+    headers: { "Cache-Control": "no-store" },
+  });
+}
