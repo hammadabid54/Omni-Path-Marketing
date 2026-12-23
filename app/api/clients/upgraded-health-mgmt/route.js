@@ -12,6 +12,36 @@ const CACHE_TTL_MS = 10 * 60 * 1000;
 
 const CACHE = new Map();
 const INFLIGHT = new Map();
+const SHARED_CACHE_ORIGIN = "https://client-dashboard-cache.internal/";
+
+async function readSharedCache(key) {
+  try {
+    if (typeof caches !== "undefined" && caches && caches.default) {
+      const res = await caches.default.match(new Request(SHARED_CACHE_ORIGIN + key));
+      if (res) return await res.json();
+    }
+  } catch (e) {
+    // shared cache unavailable; fall back to in-memory cache
+  }
+  return null;
+}
+
+async function writeSharedCache(key, value, ttlMs) {
+  try {
+    if (typeof caches !== "undefined" && caches && caches.default) {
+      const ttlSec = Math.max(60, Math.round(ttlMs / 1000));
+      const res = new Response(JSON.stringify(value), {
+        headers: {
+          "Content-Type": "application/json",
+          "Cache-Control": "max-age=" + ttlSec,
+        },
+      });
+      await caches.default.put(new Request(SHARED_CACHE_ORIGIN + key), res);
+    }
+  } catch (e) {
+    // shared cache unavailable; in-memory cache still works
+  }
+}
 
 const pad = (n) => String(n).padStart(2, "0");
 const toNum = (v, d = 0) => {
@@ -75,19 +105,19 @@ async function cachedSource(key, ttlMs, fn) {
   const hit = CACHE.get(key);
   if (hit && Date.now() - hit.at < ttlMs) return hit.value;
   if (INFLIGHT.has(key)) return INFLIGHT.get(key);
-  const p = Promise.resolve()
-    .then(fn)
-    .then(
-      (value) => {
-        CACHE.set(key, { at: Date.now(), value });
-        INFLIGHT.delete(key);
-        return value;
-      },
-      (err) => {
-        INFLIGHT.delete(key);
-        throw err;
-      },
-    );
+  const p = (async () => {
+    const shared = await readSharedCache(key);
+    if (shared != null) {
+      CACHE.set(key, { at: Date.now(), value: shared });
+      return shared;
+    }
+    const value = await fn();
+    CACHE.set(key, { at: Date.now(), value });
+    await writeSharedCache(key, value, ttlMs);
+    return value;
+  })().finally(() => {
+    INFLIGHT.delete(key);
+  });
   INFLIGHT.set(key, p);
   return p;
 }
@@ -100,8 +130,9 @@ function googleCreds() {
       if (t && t.client_id && t.client_secret && t.refresh_token) {
         return { clientId: String(t.client_id), clientSecret: String(t.client_secret), refreshToken: String(t.refresh_token) };
       }
+      return { invalid: "JSON is missing client_id, client_secret or refresh_token" };
     } catch (e) {
-      // fall through to individual variables
+      return { invalid: "value is not valid JSON" };
     }
   }
   if (process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET && process.env.GOOGLE_REFRESH_TOKEN) {
@@ -116,7 +147,8 @@ function googleCreds() {
 
 async function fetchGa4Live() {
   const creds = googleCreds();
-  if (!creds) throw new Error("GA4 credentials not configured");
+  if (!creds) throw new Error("GA4 credentials not configured (set GOOGLE_OAUTH_TOKEN_JSON or GOOGLE_CLIENT_ID/CLIENT_SECRET/REFRESH_TOKEN)");
+  if (creds.invalid) throw new Error("GOOGLE_OAUTH_TOKEN_JSON is invalid: " + creds.invalid);
   const tokenRes = await fetch("https://oauth2.googleapis.com/token", {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
