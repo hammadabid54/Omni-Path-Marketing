@@ -558,7 +558,8 @@ button{font-family:inherit}
     var chips = [];
     if (GA4.firstDate) chips.push('<span class="cov-chip"><i class="cd ok"></i>GA4: ' + (GA4.firstDate === GA4.lastDate ? fmtDate(GA4.firstDate) + ' only' : fmtRange(GA4.firstDate, GA4.lastDate)) + '</span>');
     var gscHas = (GSC.daily && GSC.daily.length > 0);
-    chips.push('<span class="cov-chip"><i class="cd ' + (gscHas ? 'ok' : 'warn') + '"></i>Search Console: ' + (gscHas ? fmtRange(GSC.checkedFrom, GSC.checkedTo) : 'no data yet (checked ' + fmtRange(GSC.checkedFrom, GSC.checkedTo) + ')') + '</span>');
+    var gscCov = gscHas ? fmtRange(GSC.daily[0].date, GSC.daily[GSC.daily.length - 1].date) : 'no data yet (checked ' + fmtRange(GSC.checkedFrom, GSC.checkedTo) + ')';
+    chips.push('<span class="cov-chip"><i class="cd ' + (gscHas ? 'ok' : 'warn') + '"></i>Search Console: ' + gscCov + '</span>');
     var kc = allProjectCoverage();
     var kChip;
     if (!PROJECTS.length) kChip = '<span class="cov-chip"><i class="cd warn"></i>Keywords: not set up</span>';
@@ -575,8 +576,8 @@ button{font-family:inherit}
         l1: GA4.firstDate ? 'Reporting from ' + fmtDate(GA4.firstDate) : '—',
         l2: GA4.firstDate ? (GA4.firstDate === GA4.lastDate ? 'First day of tracking — more data builds daily' : 'Up to ' + fmtDate(GA4.lastDate)) : '—' },
       { title: 'Search Console', status: gscHas ? 'Available' : 'No data yet', cls: gscHas ? 'ok' : 'warn',
-        l1: 'Checked ' + fmtRange(GSC.checkedFrom, GSC.checkedTo),
-        l2: gscHas ? 'Organic search queries & pages' : 'Property connected · 0 rows returned' },
+        l1: gscHas ? 'Data ' + fmtRange(GSC.daily[0].date, GSC.daily[GSC.daily.length - 1].date) : 'Checked ' + fmtRange(GSC.checkedFrom, GSC.checkedTo),
+        l2: gscHas ? 'Organic search queries & pages · checked ' + fmtDate(GSC.checkedAt) : 'Property connected · 0 rows returned' },
       (function(){
         if (!PROJECTS.length) return { title: 'Mangools keywords', status: 'Not set up', cls: 'warn', l1: '—', l2: 'No keyword tracking in this build' };
         var p0 = PROJECTS[0];
@@ -820,8 +821,8 @@ button{font-family:inherit}
     }
     return '<div class="kpi-grid">' + kpis + '</div>' +
       '<div class="card"><div class="sec-head"><div><h2>Search performance</h2><p>' + esc(rangeLabel()) + ' · Google Search Console</p></div>' + seg('set-gsc-metric', [{ k: 'clicks', l: 'Clicks' }, { k: 'impressions', l: 'Impressions' }], state.gscMetric) + '</div><div class="chart-box">' + chart + '</div></div>' +
-      '<div class="grid-2 mt16"><div class="card"><div class="sec-head"><div><h2>Top queries</h2><p>Whole reporting window (' + esc(fmtRange(GSC.checkedFrom, GSC.checkedTo)) + ')</p></div></div>' + tbl(q, 'query', 'Query') + '</div>' +
-      '<div class="card"><div class="sec-head"><div><h2>Top pages</h2><p>Whole reporting window (' + esc(fmtRange(GSC.checkedFrom, GSC.checkedTo)) + ')</p></div></div>' + tbl(pg, 'page', 'Page') + '</div></div>';
+      '<div class="grid-2 mt16"><div class="card"><div class="sec-head"><div><h2>Top queries</h2><p>Whole reporting window (' + esc(fmtRange(GSC.daily[0].date, GSC.daily[GSC.daily.length - 1].date)) + ')</p></div></div>' + tbl(q, 'query', 'Query') + '</div>' +
+      '<div class="card"><div class="sec-head"><div><h2>Top pages</h2><p>Whole reporting window (' + esc(fmtRange(GSC.daily[0].date, GSC.daily[GSC.daily.length - 1].date)) + ')</p></div></div>' + tbl(pg, 'page', 'Page') + '</div></div>';
   }
 
   /* ================= Keywords ================= */
@@ -1016,7 +1017,7 @@ button{font-family:inherit}
     }).join('');
     var srcRows = [
       ['Google Analytics 4', 'hugo-hospitality.co.uk (property 559749904)', GA4.firstDate ? 'From ' + fmtDate(GA4.firstDate) : 'No data', 'Google Analytics Data API'],
-      ['Google Search Console', 'https://hugo-hospitality.co.uk/', gscHas ? fmtRange(GSC.checkedFrom, GSC.checkedTo) : 'No rows yet (checked ' + fmtRange(GSC.checkedFrom, GSC.checkedTo) + ')', 'Search Console'],
+      ['Google Search Console', 'https://hugo-hospitality.co.uk/', gscHas ? fmtRange(GSC.daily[0].date, GSC.daily[GSC.daily.length - 1].date) : 'No rows yet (checked ' + fmtRange(GSC.checkedFrom, GSC.checkedTo) + ')', 'Search Console'],
       ['Mangools SERPWatcher', 'hugo-hospitality.co.uk', kLive ? (kc ? fmtRange(kc[0], kc[1]) : '—') : fmtInt(uniqueKeywordCount()) + ' keywords tracked · first crawl pending', 'Mangools SERPWatcher']
     ].map(function(r){
       return '<tr><td class="kcol">' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td><td style="color:var(--muted);white-space:nowrap">' + esc(r[3]) + '</td></tr>';
@@ -1035,8 +1036,8 @@ button{font-family:inherit}
         '<p style="font-size:12px;color:var(--muted);margin-top:10px">GA4 dates follow the property time zone (' + esc(GA4.timeZone || 'Europe/London') + '). Search Console dates follow Google\'s Pacific-time reporting. Keyword dates follow Mangools tracking dates.</p>' +
       '</div>' +
       '<div class="card notes-card"><h3>Things to know</h3><ul>' +
-        '<li><strong>GA4 coverage.</strong> ' + (GA4.firstDate ? 'The live feed pulls the last six months of GA4 data; the earliest day in this view is ' + esc(fmtDate(GA4.firstDate)) + ' and the latest is ' + esc(fmtDate(GA4.lastDate)) + '.' : 'No GA4 data has been returned yet.') + '</li>' +
-        '<li><strong>Search Console coverage.</strong> ' + (gscHas ? 'Search Console returned data from ' + esc(fmtDate(GSC.checkedFrom)) + ' to ' + esc(fmtDate(GSC.checkedTo)) + ' when checked on ' + esc(fmtDate(GSC.checkedAt)) + '.' : 'The property is connected, but Google returned 0 rows for ' + esc(fmtRange(GSC.checkedFrom, GSC.checkedTo)) + ' when checked on ' + esc(fmtDate(GSC.checkedAt)) + '.') + '</li>' +
+        '<li><strong>GA4 coverage.</strong> ' + (GA4.firstDate ? 'GA4 data in this view runs from ' + esc(fmtDate(GA4.firstDate)) + ' to ' + esc(fmtDate(GA4.lastDate)) + (GA4.propertyCreatedUtc ? ' (property created ' + esc(fmtDate(String(GA4.propertyCreatedUtc).slice(0, 10))) + ')' : '') + '. The live feed requests the last six months.' : 'No GA4 data has been returned yet.') + '</li>' +
+        '<li><strong>Search Console coverage.</strong> ' + (gscHas ? 'Search Console returned data from ' + esc(fmtDate(GSC.daily[0].date)) + ' to ' + esc(fmtDate(GSC.daily[GSC.daily.length - 1].date)) + ' when checked on ' + esc(fmtDate(GSC.checkedAt)) + ' (query window ' + esc(fmtRange(GSC.checkedFrom, GSC.checkedTo)) + ').' : 'The property is connected, but Google returned 0 rows for ' + esc(fmtRange(GSC.checkedFrom, GSC.checkedTo)) + ' when checked on ' + esc(fmtDate(GSC.checkedAt)) + '.') + '</li>' +
         '<li><strong>Forms are not confirmed conversions.</strong> Contact, vacancy and job-application forms post back to the same page without a confirmation URL or dedicated GA4 event, and GA4\'s automatic <span class="mono">form_start</span> / <span class="mono">form_submit</span> events also fire for the role search/filter form on <span class="mono">/jobs/</span> and the homepage. Phone and WhatsApp clicks are not tracked as separate events.</li>' +
         '<li><strong>Keyword tracking is live.</strong> The Keywords page shows ' + fmtInt(uniqueKeywordCount()) + ' unique keywords tracked in Mangools SERPWatcher for hugo-hospitality.co.uk across ' + PROJECTS.length + ' project' + (PROJECTS.length === 1 ? '' : 's') + ' (' + keywordPlatformSummary() + ', ' + esc(shortLocation((PROJECTS[0] || {}).location)) + ')' + (kLive ? '.' : '. The first rank crawl is pending, so Google positions and the visibility index are not shown yet; search volumes are live.') + '</li>' +
         dataNote +

@@ -464,7 +464,7 @@ async function fetchMangoolsLive() {
       const bestRaw = rankObj ? rankObj.best : k.best_rank;
       const avgRaw = rankObj ? rankObj.avg : k.average_rank;
       const last = lastRaw != null && toNum(lastRaw) > 0 ? toInt(lastRaw) : 101;
-      const best = bestRaw != null && toNum(bestRaw) > 0 ? toInt(bestRaw) : 101;
+      const best = bestRaw != null && toNum(bestRaw) > 0 ? toInt(bestRaw) : (last <= 100 ? last : 101);
       const avg = avgRaw != null ? roundTo(avgRaw, 1) : null;
       const change = k.rank_change != null ? toInt(k.rank_change) : 0;
       const detailName = m && (m.kw || m.keyword) ? String(m.kw || m.keyword) : "";
