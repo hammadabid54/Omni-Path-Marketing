@@ -277,7 +277,7 @@ button{font-family:inherit}
     <button class="tab" type="button" data-action="set-tab" data-val="traffic">Traffic &amp; pages</button>
     <button class="tab" type="button" data-action="set-tab" data-val="events">Events &amp; conversions</button>
     <button class="tab" type="button" data-action="set-tab" data-val="search">Search Console</button>
-    <button class="tab" type="button" data-action="set-tab" data-val="keywords">Keywords <span class="tag-test">Test</span></button>
+    <button class="tab" type="button" data-action="set-tab" data-val="keywords">Keywords</button>
     <button class="tab" type="button" data-action="set-tab" data-val="notes">Notes &amp; definitions</button>
   </nav>
 
@@ -519,13 +519,19 @@ button{font-family:inherit}
     PROJECTS.forEach(function(p){ if (p.firstDate && (!mn || p.firstDate < mn)) mn = p.firstDate; if (p.lastDate && (!mx || p.lastDate > mx)) mx = p.lastDate; });
     return mn ? [mn, mx] : null;
   }
+  function keywordsLive(){ return PROJECTS.some(function(p){ return p.daily && p.daily.length > 0; }); }
+  function totalKeywords(){ var n = 0; PROJECTS.forEach(function(p){ n += (p.keywordCount || 0); }); return n; }
   function coverageLineHTML(){
     var chips = [];
     if (GA4.firstDate) chips.push('<span class="cov-chip"><i class="cd ok"></i>GA4: ' + (GA4.firstDate === GA4.lastDate ? fmtDate(GA4.firstDate) + ' only' : fmtRange(GA4.firstDate, GA4.lastDate)) + '</span>');
     var gscHas = (GSC.daily && GSC.daily.length > 0);
     chips.push('<span class="cov-chip"><i class="cd ' + (gscHas ? 'ok' : 'warn') + '"></i>Search Console: ' + (gscHas ? fmtRange(GSC.checkedFrom, GSC.checkedAt) : 'no data yet (checked ' + fmtRange(GSC.checkedFrom, GSC.checkedTo) + ')') + '</span>');
     var kc = allProjectCoverage();
-    chips.push('<span class="cov-chip"><i class="cd test"></i>Keywords (test data): ' + (kc ? fmtRange(kc[0], kc[1]) : 'no data') + '</span>');
+    var kChip;
+    if (!PROJECTS.length) kChip = '<span class="cov-chip"><i class="cd warn"></i>Keywords: not set up</span>';
+    else if (keywordsLive()) kChip = '<span class="cov-chip"><i class="cd ok"></i>Keywords: ' + (kc ? fmtRange(kc[0], kc[1]) : 'live') + '</span>';
+    else kChip = '<span class="cov-chip"><i class="cd warn"></i>Keywords: ' + fmtInt(totalKeywords()) + ' tracked · first crawl pending</span>';
+    chips.push(kChip);
     return chips.join('');
   }
   function coverageCardsHTML(){
@@ -538,9 +544,16 @@ button{font-family:inherit}
       { title: 'Search Console', status: gscHas ? 'Available' : 'No data yet', cls: gscHas ? 'ok' : 'warn',
         l1: 'Checked ' + fmtRange(GSC.checkedFrom, GSC.checkedTo),
         l2: gscHas ? 'Organic search queries & pages' : 'Property connected · 0 rows returned' },
-      { title: 'Mangools keywords', status: 'Test data', cls: 'test',
-        l1: kc ? fmtRange(kc[0], kc[1]) : '—',
-        l2: PROJECTS.length + ' sample project' + (PROJECTS.length === 1 ? '' : 's') + ' — not Upgraded Health keywords' }
+      (function(){
+        if (!PROJECTS.length) return { title: 'Mangools keywords', status: 'Not set up', cls: 'warn', l1: '—', l2: 'No keyword tracking in this build' };
+        var p0 = PROJECTS[0];
+        if (!keywordsLive()) return { title: 'Mangools keywords', status: 'First crawl pending', cls: 'warn',
+          l1: fmtInt(totalKeywords()) + ' keywords tracked',
+          l2: shortLocation(p0.location) + ' · ' + p0.platform + (p0.createdAt ? ' · added ' + fmtDate(p0.createdAt) : '') };
+        return { title: 'Mangools keywords', status: 'Available', cls: 'ok',
+          l1: kc ? fmtRange(kc[0], kc[1]) : '—',
+          l2: fmtInt(totalKeywords()) + ' tracked keywords · ' + shortLocation(p0.location) + ' · ' + p0.platform };
+      })()
     ];
     return '<div class="cov-cards">' + cards.map(function(c){
       return '<div class="cov-card"><div class="cov-title">' + c.title + ' <span class="cov-status ' + c.cls + '">' + c.status + '</span></div><div class="cov-l1">' + c.l1 + '</div><div class="cov-l2">' + c.l2 + '</div></div>';
@@ -767,7 +780,7 @@ button{font-family:inherit}
       '<div class="card"><div class="sec-head"><div><h2>Top pages</h2><p>Whole reporting window (' + esc(fmtRange(GSC.checkedFrom, GSC.checkedTo)) + ')</p></div></div>' + tbl(pg, 'page', 'Page') + '</div></div>';
   }
 
-  /* ================= Keywords (test) ================= */
+  /* ================= Keywords ================= */
   function shortLocation(loc){
     if (!loc) return '';
     var partsL = loc.split(',');
@@ -830,12 +843,13 @@ button{font-family:inherit}
     var list = filteredKeywords(p);
     if (!list.length) return '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:22px">No keywords match your filter.</td></tr>';
     return list.map(function(k){
+      var pend = !!k.pending || !!(p.daily && !p.daily.length);
       return '<tr><td class="kw-cell">' + esc(k.kw) + '</td>' +
         '<td class="num">' + (k.volume ? fmtInt(k.volume) : '—') + '</td>' +
-        '<td class="num">' + rankHTML(k.rank) + '</td>' +
-        '<td class="num">' + changeHTML(k.change) + '</td>' +
-        '<td class="num">' + rankHTML(k.best) + '</td>' +
-        '<td class="spark-cell">' + (k.history.some(function(v){ return v <= 100; }) ? sparklineSVG(k.history, p.sampleDates) : '<span class="rank-na">—</span>') + '</td></tr>';
+        '<td class="num">' + (pend ? '<span class="rank-na" title="Awaiting the first Mangools rank crawl">Pending</span>' : rankHTML(k.rank)) + '</td>' +
+        '<td class="num">' + (pend ? '<span class="chg flat">—</span>' : changeHTML(k.change)) + '</td>' +
+        '<td class="num">' + (pend ? '<span class="rank-na">—</span>' : rankHTML(k.best)) + '</td>' +
+        '<td class="spark-cell">' + (!pend && k.history.some(function(v){ return v <= 100; }) ? sparklineSVG(k.history, p.sampleDates) : '<span class="rank-na">—</span>') + '</td></tr>';
     }).join('');
   }
   function keywordCountText(p, shown){
@@ -850,31 +864,40 @@ button{font-family:inherit}
     if (cnt) cnt.textContent = keywordCountText(p, filteredKeywords(p).length);
   }
   function renderKeywords(){
-    if (!PROJECTS.length) return '<div class="card"><div class="empty"><h3>No keyword test data</h3><p>No Mangools SERPWatcher projects are available in this build.</p></div></div>';
+    if (!PROJECTS.length) return '<div class="card"><div class="empty"><h3>No keyword tracking yet</h3><p>No Mangools SERPWatcher tracking is available in this build.</p></div></div>';
     var p = PROJECTS[state.project] || PROJECTS[0];
-    var banner = callout('<strong>Test data — not Upgraded Health keywords.</strong> Rankings in this section come from a Mangools SERPWatcher tracking for <strong>' + esc(p.domain) + '</strong> (' + esc(shortLocation(p.location)) + ', ' + esc(p.platform) + '), included to demonstrate how keyword reporting works. Upgraded Health does not have a keyword tracking set up yet.', 'test');
-    var selector = '<div class="sel-row"><div><div class="kw-meta"><strong>Tracking:</strong> ' + esc(p.domain) + ' · ' + esc(shortLocation(p.location)) + ' · ' + esc(p.platform) + ' · ' + esc(fmtRange(p.firstDate, p.lastDate)) + '</div></div><div class="seg projects" role="group" aria-label="Sample Mangools projects">' +
-      PROJECTS.map(function(pr, i){ return '<button type="button" data-action="set-project" data-val="' + i + '" class="' + (i === state.project ? 'active' : '') + '">' + esc(pr.domain) + '</button>'; }).join('') + '</div></div>';
+    var live = !!(p.daily && p.daily.length > 0);
+    var banner = '';
+    if (!live) {
+      banner = callout('<strong>Tracking is live — first rank crawl pending.</strong> ' + fmtInt(p.keywordCount) + ' keywords are now tracked in Mangools SERPWatcher for <strong>' + esc(p.domain) + '</strong> (' + esc(shortLocation(p.location)) + ', ' + esc(p.platform) + ')' + (p.createdAt ? ', added ' + esc(fmtDate(p.createdAt)) : '') + '. Search volumes are shown now; Google positions and visibility will appear automatically after Mangools completes the first crawl.', 'warn');
+    }
+    var metaLine = '<div><div class="kw-meta"><strong>Tracking:</strong> ' + esc(p.domain) + ' · ' + esc(shortLocation(p.location)) + ' · ' + esc(p.platform) + ' · ' + (live ? esc(fmtRange(p.firstDate, p.lastDate)) : 'first crawl pending' + (p.createdAt ? ' (added ' + esc(fmtDate(p.createdAt)) + ')' : '')) + '</div></div>';
+    var selector = '<div class="sel-row">' + metaLine + (PROJECTS.length > 1
+      ? '<div class="seg projects" role="group" aria-label="Mangools projects">' + PROJECTS.map(function(pr, i){ return '<button type="button" data-action="set-project" data-val="' + i + '" class="' + (i === state.project ? 'active' : '') + '">' + esc(pr.domain) + '</button>'; }).join('') + '</div>'
+      : '') + '</div>';
 
-    var kStart = state.start > p.firstDate ? state.start : p.firstDate;
-    var kEnd = state.end < p.lastDate ? state.end : p.lastDate;
-    var rows = (kStart <= kEnd) ? p.daily.filter(function(d){ return d.date >= kStart && d.date <= kEnd; }) : [];
+    var kStart = (live && state.start > p.firstDate) ? state.start : p.firstDate;
+    var kEnd = (live && state.end < p.lastDate) ? state.end : p.lastDate;
+    var rows = (live && kStart <= kEnd) ? p.daily.filter(function(d){ return d.date >= kStart && d.date <= kEnd; }) : [];
     var endDay = rows.length ? rows[rows.length - 1] : null;
 
     var note = '';
-    if (!rows.length) {
+    if (live && !rows.length) {
       note = callout('<strong>No keyword data in these dates.</strong> Rank tracking for ' + esc(p.domain) + ' covers ' + esc(fmtRange(p.firstDate, p.lastDate)) + '. Adjust the date range above to include that period.', 'warn');
-    } else if (state.start < p.firstDate || state.end > p.lastDate) {
+    } else if (live && (state.start < p.firstDate || state.end > p.lastDate)) {
       note = '<div class="inline-note"><span class="cd test"></span>Keyword metrics below cover ' + esc(fmtRange(kStart, kEnd)) + ' (tracking data ends ' + esc(fmtDate(p.lastDate)) + ').</div>';
     }
 
     var visits = rows.reduce(function(a, r){ return a + (r.visits || 0); }, 0);
+    var trackedVol = 0;
+    p.keywords.forEach(function(k){ trackedVol += (k.volume || 0); });
     var kpis = [
       kpiHTML('Keywords tracked', fmtInt(p.keywordCount), esc(shortLocation(p.location)) + ' · ' + esc(p.platform)),
-      kpiHTML('Top 3', endDay ? fmtInt(top3(endDay)) : '—', endDay ? 'On ' + esc(fmtDate(endDay.date)) : 'No data in range'),
-      kpiHTML('Top 10', endDay ? fmtInt(top10(endDay)) : '—', endDay ? 'On ' + esc(fmtDate(endDay.date)) : 'No data in range'),
-      kpiHTML('Top 20', endDay ? fmtInt(top20(endDay)) : '—', endDay ? 'On ' + esc(fmtDate(endDay.date)) : 'No data in range'),
-      kpiHTML('Est. SEO visits', endDay ? fmtInt(visits) : '—', 'Mangools estimate for selected dates')
+      kpiHTML('Search volume / mo', trackedVol ? fmtInt(trackedVol) : '—', 'Combined Mangools volume'),
+      kpiHTML('Top 3', endDay ? fmtInt(top3(endDay)) : '—', endDay ? 'On ' + esc(fmtDate(endDay.date)) : (live ? 'No data in range' : 'Pending first crawl')),
+      kpiHTML('Top 10', endDay ? fmtInt(top10(endDay)) : '—', endDay ? 'On ' + esc(fmtDate(endDay.date)) : (live ? 'No data in range' : 'Pending first crawl')),
+      kpiHTML('Top 20', endDay ? fmtInt(top20(endDay)) : '—', endDay ? 'On ' + esc(fmtDate(endDay.date)) : (live ? 'No data in range' : 'Pending first crawl')),
+      kpiHTML('Est. SEO visits', endDay ? fmtInt(visits) : '—', endDay ? 'Mangools estimate for selected dates' : 'Pending first crawl')
     ].join('');
 
     var chartHtml;
@@ -884,7 +907,7 @@ button{font-family:inherit}
         fmt: function(v){ return (Math.round(v * 100) / 100).toString(); }
       });
     } else {
-      chartHtml = '<div class="mini-empty">No visibility data in the selected dates.</div>';
+      chartHtml = '<div class="mini-empty">' + (live ? 'No visibility data in the selected dates.' : 'Visibility index will appear after the first Mangools crawl.') + '</div>';
     }
 
     var distItems = [];
@@ -900,15 +923,19 @@ button{font-family:inherit}
     var distTotal = distItems.reduce(function(a, d){ return a + d.value; }, 0);
 
     var tbody = keywordRowsHTML(p);
-    var tableCard = '<div class="card"><div class="sec-head"><div><h2>Tracked keywords</h2><p>Latest rank as of ' + esc(fmtDate(p.lastDate)) + ' · sparkline shows sampled positions on ' + p.sampleDates.map(function(d){ return esc(fmtDate(d)); }).join(', ') + '</p></div>' +
+    var tableSub = live
+      ? 'Latest rank as of ' + esc(fmtDate(p.lastDate)) + ' · sparkline shows sampled positions on ' + p.sampleDates.map(function(d){ return esc(fmtDate(d)); }).join(', ')
+      : 'Awaiting first Mangools crawl · search volumes are live';
+    var tableCard = '<div class="card"><div class="sec-head"><div><h2>Tracked keywords</h2><p>' + tableSub + '</p></div>' +
       '<div class="kw-tools"><input id="kwSearch" type="search" placeholder="Search keywords…" value="' + esc(state.kwQuery) + '" aria-label="Search keywords"><label class="chk"><input id="kwRankingOnly" type="checkbox"' + (state.kwRankingOnly ? ' checked' : '') + '> Ranking only</label></div></div>' +
       '<div class="tbl-wrap"><table class="tbl kw-tbl"><thead><tr><th>Keyword</th><th class="num">Search volume</th><th class="num">Latest rank</th><th class="num">Change</th><th class="num">Best</th><th class="num">Trend</th></tr></thead><tbody id="kwTbody">' + tbody + '</tbody></table></div>' +
-      '<div class="table-foot"><span id="kwCount">' + esc(keywordCountText(p, filteredKeywords(p).length)) + '</span><span>‘&gt;100’ = not in the top 100 · ▲ moved up · ▼ moved down · Source: Mangools SERPWatcher</span></div></div>';
+      '<div class="table-foot"><span id="kwCount">' + esc(keywordCountText(p, filteredKeywords(p).length)) + '</span><span>‘Pending’ = awaiting first crawl · ‘&gt;100’ = not in the top 100 · ▲ moved up · ▼ moved down · Source: Mangools SERPWatcher</span></div></div>';
 
+    var distHtml = endDay ? barList(distItems, distTotal, 'keywords') : '<div class="mini-empty">' + (live ? 'No data in the selected dates.' : 'Rank distribution will appear after the first Mangools crawl.') + '</div>';
     return banner + selector + note + '<div class="kpi-grid">' + kpis + '</div>' +
       '<div class="grid-2">' +
         '<div class="card"><div class="sec-head"><div><h2>Visibility index</h2><p>Daily · higher is better' + (rows.length ? ' · ' + esc(fmtRange(kStart, kEnd)) : '') + '</p></div></div><div class="chart-box">' + chartHtml + '</div></div>' +
-        '<div class="card"><div class="sec-head"><div><h2>Rank distribution</h2><p>' + (endDay ? esc(fmtDate(endDay.date)) : 'No data') + ' · ' + fmtInt(p.keywordCount) + ' keywords</p></div></div>' + barList(distItems, distTotal, 'keywords') + '</div>' +
+        '<div class="card"><div class="sec-head"><div><h2>Rank distribution</h2><p>' + (endDay ? esc(fmtDate(endDay.date)) : (live ? 'No data' : 'Pending first crawl')) + ' · ' + fmtInt(p.keywordCount) + ' keywords</p></div></div>' + distHtml + '</div>' +
       '</div>' +
       '<div class="mt16">' + tableCard + '</div>';
   }
@@ -927,19 +954,21 @@ button{font-family:inherit}
     ['TeleDocs intake completed', 'The $99 consultation intake completed inside the embedded TeleDocs form. This is the primary conversion goal but is NOT tracked yet; it is shown as “not tracked” throughout this dashboard.', 'Not tracked yet'],
     ['Clicks / Impressions', 'Clicks on the site\'s Google Search listing / times its pages appeared in Search results.', 'Google Search Console'],
     ['CTR / Avg. position', 'Clicks ÷ impressions / average ranking position in Search results (lower is better).', 'Google Search Console'],
-    ['Visibility index', 'Mangools SERPWatcher measure of how visible the tracked keywords are in Google. Higher is better.', 'Mangools SERPWatcher (test data)'],
-    ['Est. SEO visits', 'Mangools’ estimate of organic visits from the tracked keywords.', 'Mangools SERPWatcher (test data)']
+    ['Search volume / mo', 'Combined monthly Google search volume for the tracked keywords in the tracking location and device (United States, Desktop).', 'Mangools SERPWatcher'],
+    ['Visibility index', 'Mangools SERPWatcher measure of how visible the tracked keywords are in Google. Higher is better.', 'Mangools SERPWatcher'],
+    ['Est. SEO visits', 'Mangools’ estimate of organic visits from the tracked keywords.', 'Mangools SERPWatcher']
   ];
   function renderNotes(){
     var gscHas = (GSC.daily && GSC.daily.length > 0);
     var kc = allProjectCoverage();
+    var kLive = keywordsLive();
     var rows = METRIC_DEFS.map(function(r){
       return '<tr><td class="kcol">' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td style="color:var(--muted);white-space:nowrap">' + esc(r[2]) + '</td></tr>';
     }).join('');
     var srcRows = [
       ['Google Analytics 4', 'upgradedhealthmgmt.com (property 571353431)', GA4.firstDate ? 'From ' + fmtDate(GA4.firstDate) : 'No data', 'Google Analytics Data API'],
       ['Google Search Console', 'https://upgradedhealthmgmt.com/', gscHas ? fmtRange(GSC.checkedFrom, GSC.checkedAt) : 'No rows yet (checked ' + fmtRange(GSC.checkedFrom, GSC.checkedTo) + ')', 'Search Console'],
-      ['Mangools SERPWatcher (test)', 'aquaaccounting.com · mygudpet.com', kc ? fmtRange(kc[0], kc[1]) + ' — test data only' : '—', 'Mangools SERPWatcher']
+      ['Mangools SERPWatcher', 'upgradedhealthmgmt.com', kLive ? (kc ? fmtRange(kc[0], kc[1]) : '—') : fmtInt(totalKeywords()) + ' keywords tracked · first crawl pending', 'Mangools SERPWatcher']
     ].map(function(r){
       return '<tr><td class="kcol">' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td><td style="color:var(--muted);white-space:nowrap">' + esc(r[3]) + '</td></tr>';
     }).join('');
@@ -960,7 +989,7 @@ button{font-family:inherit}
         '<li><strong>GA4 history starts 23 Dec 2026.</strong> The GA4 property was created on 22 Dec 2026, so reporting begins on 23 Dec 2026. Earlier dates have no website analytics data.</li>' +
         '<li><strong>Search Console has no rows yet.</strong> The property is connected as an owner, but Google returned 0 rows for ' + esc(fmtRange(GSC.checkedFrom, GSC.checkedTo)) + ' when checked on ' + esc(fmtDate(GSC.checkedAt)) + '. Once Google starts reporting, this section will fill in automatically on the next refresh.</li>' +
         '<li><strong>Get-started and phone events are new.</strong> <span class="mono">phone_click</span> and <span class="mono">get_started_view</span> went live on 23 Dec 2026, so there is no history for them before that date.</li>' +
-        '<li><strong>Keyword data is test data.</strong> The Keywords page uses Mangools SERPWatcher trackings for aquaaccounting.com and mygudpet.com to demonstrate the layout. They are not Upgraded Health keywords or rankings.</li>' +
+        '<li><strong>Keyword tracking is live.</strong> The Keywords page shows the ' + fmtInt(totalKeywords()) + ' keywords tracked in Mangools SERPWatcher for upgradedhealthmgmt.com (United States, Desktop)' + (kLive ? '.' : '. The first rank crawl is pending, so Google positions and the visibility index are not shown yet; search volumes are live.') + '</li>' +
         '<li><strong>Data is a snapshot.</strong> This page was last built on ' + esc(fmtDate(genDate())) + '. Refresh the build to pull the latest numbers from each platform.</li>' +
       '</ul></div>' +
     '</div>';
