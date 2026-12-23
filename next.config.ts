@@ -17,6 +17,7 @@ const nextConfig: NextConfig = {
       // Client reporting dashboards (static, served from public/clients/<client>).
       { source: "/clients/upgraded-health-mgmt", destination: "/clients/upgraded-health-mgmt/index.html", permanent: false },
       { source: "/clients/hugo-hospitality", destination: "/clients/hugo-hospitality/index.html", permanent: false },
+      { source: "/clients/find-candidates", destination: "/clients/find-candidates/index.html", permanent: false },
     ];
   },
   async headers() {

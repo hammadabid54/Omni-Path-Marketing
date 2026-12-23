@@ -1,0 +1,1 @@
+window.DASHBOARD_DATA = {"generatedAt":"2026-12-23T00:00:00Z","client":{"name":"Find Candidates","domain":"findcandidates.co.uk"},"live":false,"partialLive":false,"ga4":null,"gsc":null,"mangools":null};
