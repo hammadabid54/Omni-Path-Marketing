@@ -1208,7 +1208,8 @@ button{font-family:inherit}
           generatedAt: live.generatedAt || snapshot.generatedAt,
           client: live.client || snapshot.client,
           live: allLive,
-          partialLive: !allLive && (live.ga4 != null || live.gsc != null || live.mangools != null)
+          partialLive: !allLive && (live.ga4 != null || live.gsc != null || live.mangools != null),
+          errors: live.errors || {}
         };
         ['ga4', 'gsc', 'mangools'].forEach(function(k){ out[k] = live[k] != null ? live[k] : snapshot[k]; });
         boot(out);
