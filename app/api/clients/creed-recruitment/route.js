@@ -10,25 +10,42 @@ const MANGOOLS_BASE = "https://api.mangools.com/v3";
 const CACHE_TTL_MS = 10 * 60 * 1000;
 const CACHE_PREFIX = "creed-recruitment/";
 
+// One tracking per city Creed actually operates in, taken from the live vacancy
+// feed: London (construction), Manchester (healthcare), Birmingham (cleaning).
 const TRACKINGS = [
   {
-    trackingId: process.env.CREED_TRACKING_ID || "6b2dcfdbf9190b6afbb0dfbd",
+    trackingId: process.env.CREED_LONDON_TRACKING_ID || "6b2dd48ef9190b6afbb0e03b",
     platform: "Desktop",
-    createdAtFallback: 1798164443,
+    location: "London,England,United Kingdom",
+    createdAtFallback: 1798165646,
+  },
+  {
+    trackingId: process.env.CREED_MANCHESTER_TRACKING_ID || "6b2dd4a0f9190b6afbb0e047",
+    platform: "Desktop",
+    location: "Manchester,England,United Kingdom",
+    createdAtFallback: 1798165664,
+  },
+  {
+    trackingId: process.env.CREED_BIRMINGHAM_TRACKING_ID || "6b2dd4aff9190b6afbb0e04f",
+    platform: "Desktop",
+    location: "Birmingham,West Midlands,England,United Kingdom",
+    createdAtFallback: 1798165679,
   },
 ];
 
 // One primary keyword per page. Volumes and KD are Mangools KWFinder, United
 // Kingdom (location 2826), pulled 2026-12-25.
+// One location-modified primary keyword per page. Volumes and KD are Mangools
+// KWFinder estimates taken in each keyword's own city, pulled 2026-12-25.
 const BOOTSTRAP_KEYWORDS = {
-  "6b2dcfdcf9190b6afbb0dfbe": "recruitment agency",
-  "6b2dcfdcf9190b6afbb0dfbf": "creed recruitment",
-  "6b2dcfdcf9190b6afbb0dfc0": "healthcare recruitment agency",
-  "6b2dcfdcf9190b6afbb0dfc1": "hospitality recruitment agency",
-  "6b2dcfdcf9190b6afbb0dfc2": "cleaning recruitment agency",
-  "6b2dcfdcf9190b6afbb0dfc3": "construction recruitment agency",
-  "6b2dcfdcf9190b6afbb0dfc4": "job vacancies",
-  "6b2dcfdcf9190b6afbb0dfc5": "creed recruitment privacy policy",
+  "6b2dd492f9190b6afbb0e03c": "recruitment agency london",
+  "6b2dd492f9190b6afbb0e03d": "construction recruitment agency london",
+  "6b2dd492f9190b6afbb0e03e": "hospitality recruitment agency london",
+  "6b2dd492f9190b6afbb0e03f": "job vacancies london",
+  "6b2dd492f9190b6afbb0e040": "creed recruitment london",
+  "6b2dd492f9190b6afbb0e041": "creed recruitment privacy policy london",
+  "6b2dd4a1f9190b6afbb0e048": "healthcare recruitment agency manchester",
+  "6b2dd4b1f9190b6afbb0e050": "cleaning recruitment agency birmingham",
 };
 
 const CACHE = new Map();
@@ -486,7 +503,7 @@ async function fetchMangoolsLive() {
     const loc =
       tracking.location && tracking.location.label
         ? String(tracking.location.label)
-        : "United Kingdom";
+        : t.location || "United Kingdom";
     const platform =
       toInt(tracking.platform_id) === 2
         ? "Mobile"

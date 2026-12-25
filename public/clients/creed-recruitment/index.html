@@ -579,8 +579,12 @@ button{font-family:inherit}
     var n = Object.keys(seen).length;
     return n || totalKeywords();
   }
+  function cityLabel(loc){
+    if (!loc) return '';
+    return String(loc).split(',')[0].trim();
+  }
   function keywordPlatformSummary(){
-    return PROJECTS.map(function(p){ return fmtInt(p.keywordCount || 0) + ' ' + esc(p.platform || 'Desktop'); }).join(' · ');
+    return PROJECTS.map(function(p){ return fmtInt(p.keywordCount || 0) + ' ' + esc(cityLabel(p.location) || p.platform || 'Desktop'); }).join(' · ');
   }
   function coverageLineHTML(){
     var chips = [];
@@ -963,7 +967,7 @@ button{font-family:inherit}
     }
     var metaLine = '<div><div class="kw-meta"><strong>Tracking:</strong> ' + esc(p.domain) + ' · ' + esc(shortLocation(p.location)) + ' · ' + esc(p.platform) + ' · ' + (live ? esc(fmtRange(p.firstDate, p.lastDate)) : 'first crawl pending' + (p.createdAt ? ' (added ' + esc(fmtDate(p.createdAt)) + ')' : '')) + '</div></div>';
     var selector = '<div class="sel-row">' + metaLine + (PROJECTS.length > 1
-      ? '<div class="seg projects" role="group" aria-label="Mangools projects">' + PROJECTS.map(function(pr, i){ return '<button type="button" data-action="set-project" data-val="' + i + '" class="' + (i === state.project ? 'active' : '') + '">' + esc(pr.platform || pr.domain) + ' · ' + fmtInt(pr.keywordCount || 0) + '</button>'; }).join('') + '</div>'
+      ? '<div class="seg projects" role="group" aria-label="Mangools projects">' + PROJECTS.map(function(pr, i){ return '<button type="button" data-action="set-project" data-val="' + i + '" class="' + (i === state.project ? 'active' : '') + '">' + esc(cityLabel(pr.location) || pr.platform || pr.domain) + ' · ' + fmtInt(pr.keywordCount || 0) + '</button>'; }).join('') + '</div>'
       : '') + '</div>';
 
     var kStart = (live && state.start > p.firstDate) ? state.start : p.firstDate;
@@ -1043,7 +1047,7 @@ button{font-family:inherit}
     ['Answered enquiry / placement', 'An enquiry actually answered and turned into work. This is the real conversion goal, but it happens in an inbox and on a phone with no CRM behind it, so it is NOT tracked; it is shown as “not tracked” throughout this dashboard.', 'Not tracked yet'],
     ['Clicks / Impressions', 'Clicks on the site\'s Google Search listing / times its pages appeared in Search results.', 'Google Search Console'],
     ['CTR / Avg. position', 'Clicks ÷ impressions / average ranking position in Search results (lower is better).', 'Google Search Console'],
-    ['Search volume / mo', 'Combined monthly Google search volume for the tracked keywords in the tracking location and device shown on the Keywords page.', 'Mangools SERPWatcher'],
+    ['Search volume / mo', 'Combined monthly Google search volume for the tracked keywords in the city shown on the Keywords page.', 'Mangools SERPWatcher'],
     ['Visibility index', 'Mangools SERPWatcher measure of how visible the tracked keywords are in Google. Higher is better.', 'Mangools SERPWatcher'],
     ['Est. SEO visits', 'Mangools’ estimate of organic visits from the tracked keywords.', 'Mangools SERPWatcher']
   ];
@@ -1062,7 +1066,7 @@ button{font-family:inherit}
     var srcRows = [
       ['Google Analytics 4', 'creed-recruitment.co.uk (property 571501430)', GA4.firstDate ? 'From ' + fmtDate(GA4.firstDate) : 'No data', 'Google Analytics Data API'],
       ['Google Search Console', 'https://creed-recruitment.co.uk/', gscHas ? fmtRange(GSC.daily[0].date, GSC.daily[GSC.daily.length - 1].date) : 'No rows yet (checked ' + fmtRange(GSC.checkedFrom, GSC.checkedTo) + ')', 'Search Console'],
-      ['Mangools SERPWatcher', 'creed-recruitment.co.uk', kLive ? (kc ? fmtRange(kc[0], kc[1]) : '—') : fmtInt(uniqueKeywordCount()) + ' keywords tracked · first crawl pending', 'Mangools SERPWatcher']
+      ['Mangools SERPWatcher', 'creed-recruitment.co.uk (London, Manchester, Birmingham)', kLive ? (kc ? fmtRange(kc[0], kc[1]) : '—') : fmtInt(uniqueKeywordCount()) + ' keywords tracked · first crawl pending', 'Mangools SERPWatcher']
     ].map(function(r){
       return '<tr><td class="kcol">' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td><td style="color:var(--muted);white-space:nowrap">' + esc(r[3]) + '</td></tr>';
     }).join('');
@@ -1085,8 +1089,8 @@ button{font-family:inherit}
         '<li><strong>Contact clicks are not confirmed leads.</strong> A contact_click is the visitor clicking an email, phone or WhatsApp link. The message is sent from the visitor’s own device, and nothing downstream records whether it was answered, so this dashboard reports intent rather than enquiries won.</li>' +
         '<li><strong>There is no CRM behind the site.</strong> Creed runs on an inbox and a WhatsApp number, both currently placeholders — a hello@example.com address and a reserved 07700 900xxx number. Until a CRM or a confirmed-success event exists, the last step of the conversion path cannot be measured.</li>' +
         '<li><strong>Search Console is brand new.</strong> The property was verified on 25 Dec 2026, so Google had not reported impressions or clicks when this dashboard was built. The Search Console tab fills in as data arrives.</li>' +
-        '<li><strong>Keywords are one per page.</strong> The Keywords tab tracks the single primary search term for each of the site\'s eight indexable pages, in the United Kingdom on desktop. Volumes and difficulty are Mangools KWFinder estimates pulled on 25 Dec 2026.</li>' +
-        '<li><strong>Keyword tracking is live.</strong> The Keywords page shows ' + fmtInt(uniqueKeywordCount()) + ' unique keywords tracked in Mangools SERPWatcher for creed-recruitment.co.uk across ' + PROJECTS.length + ' project' + (PROJECTS.length === 1 ? '' : 's') + ' (' + keywordPlatformSummary() + ', ' + esc(shortLocation((PROJECTS[0] || {}).location)) + ')' + (kLive ? '.' : '. The first rank crawl is pending, so Google positions and the visibility index are not shown yet; search volumes are live.') + '</li>' +
+        '<li><strong>Keywords are location-modified, one per page.</strong> The Keywords tab tracks the single primary search term for each of the site\'s eight indexable pages, and every one of them carries a city: the term each page is actually competing for locally, not a national head term. There is a separate tracking per city Creed operates in — London, Manchester and Birmingham — so each keyword is ranked in its own city results. Volumes and difficulty are Mangools KWFinder estimates for that city, pulled on 25 Dec 2026.</li>' +
+        '<li><strong>Keyword tracking is live.</strong> The Keywords page shows ' + fmtInt(uniqueKeywordCount()) + ' unique keywords tracked in Mangools SERPWatcher for creed-recruitment.co.uk across ' + PROJECTS.length + ' project' + (PROJECTS.length === 1 ? '' : 's') + ' (' + keywordPlatformSummary() + ')' + (kLive ? '.' : '. The first rank crawl is pending, so Google positions and the visibility index are not shown yet; search volumes are live.') + '</li>' +
         dataNote +
       '</ul></div>' +
     '</div>';
