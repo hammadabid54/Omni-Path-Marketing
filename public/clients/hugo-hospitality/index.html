@@ -368,6 +368,15 @@ button{font-family:inherit}
   function callout(html, cls){
     return '<div class="callout' + (cls ? ' ' + cls : '') + '"><span class="co-dot">i</span><div>' + html + '</div></div>';
   }
+  function sourceErrorsHTML(){
+    var errs = D.errors || {};
+    var names = { ga4: 'Google Analytics 4', gsc: 'Google Search Console', mangools: 'Mangools SERPWatcher' };
+    var keys = Object.keys(errs);
+    if (!keys.length) return '';
+    return callout('<strong>A data source is not connected.</strong><ul style="margin:8px 0 0 18px;padding:0">' +
+      keys.map(function(k){ return '<li>' + esc(names[k] || k) + ': ' + esc(errs[k]) + '</li>'; }).join('') +
+      '</ul>', 'warn');
+  }
 
   /* ================= Charts ================= */
   function niceMax(v){
@@ -609,6 +618,7 @@ button{font-family:inherit}
     ];
     var html = '';
     html += ga4Notice();
+    html += sourceErrorsHTML();
     html += '<div class="kpi-grid">' + kpis.map(function(k){ return kpiHTML(k[0], k[1], k[2]); }).join('') + '</div>';
     html += callout('<strong>A dedicated enquiry or application conversion is not tracked yet.</strong> The contact, vacancy and job-application forms post back to the same page without a confirmation URL or custom GA4 event. The automatic <span class="mono">form_start</span> and <span class="mono">form_submit</span> events shown here also include the role search/filter form on <span class="mono">/jobs/</span> and the homepage — they are signals of interest, not confirmed enquiries or applications.');
 
@@ -720,6 +730,7 @@ button{font-family:inherit}
     var kpv = keyPageViews(), fstarts = eventCount('form_start'), fsubs = eventCount('form_submit');
     var html = '';
     html += ga4Notice();
+    html += sourceErrorsHTML();
     html += '<div class="card" style="margin-bottom:16px"><div class="sec-head"><div><h2>Conversion path</h2><p>The tracked steps a visitor takes toward an enquiry or application — and the one step that is not measured yet</p></div></div>' +
       '<div class="path-grid">' +
         stepHTML(1, 'Job &amp; contact page views', has ? fmtInt(kpv) : '—', 'Views of job, contact & vacancy pages') +
@@ -1160,7 +1171,8 @@ button{font-family:inherit}
           generatedAt: live.generatedAt || snapshot.generatedAt,
           client: live.client || snapshot.client,
           live: allLive,
-          partialLive: !allLive && (live.ga4 != null || live.gsc != null || live.mangools != null)
+          partialLive: !allLive && (live.ga4 != null || live.gsc != null || live.mangools != null),
+          errors: live.errors || {}
         };
         ['ga4', 'gsc', 'mangools'].forEach(function(k){ out[k] = live[k] != null ? live[k] : snapshot[k]; });
         boot(out);
