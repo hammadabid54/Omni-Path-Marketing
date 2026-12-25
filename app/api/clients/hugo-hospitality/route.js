@@ -333,14 +333,19 @@ async function fetchGscLive() {
   const from = addDays(to, -181);
   const base = MANGOOLS_BASE + "/mangools/google/search-console/search-analytics";
 
-  const getRows = async (dimensions, rowLimit) => {
-    const qs = new URLSearchParams({
-      property: GSC_PROPERTY,
-      from,
-      to,
-      dimensions,
-      row_limit: String(rowLimit),
-    });
+  // One combined call (date,query,page) instead of three: the Mangools GSC
+  // pool allows 3 requests / 30 s and every client dashboard shares it, so one
+  // refresh per dashboard keeps the burst inside the limit.
+  const dimensions = "date,query,page";
+  const rowLimit = 25000;
+  const qs = new URLSearchParams({
+    property: GSC_PROPERTY,
+    from,
+    to,
+    dimensions,
+    row_limit: String(rowLimit),
+  });
+  const raw = await (async () => {
     for (let attempt = 0; ; attempt++) {
       const res = await fetch(base + "?" + qs.toString(), {
         headers: { "x-access-token": key },
@@ -350,9 +355,9 @@ async function fetchGscLive() {
         const body = await jsonOrThrow(res, "Search Console " + dimensions);
         return body && Array.isArray(body.rows) ? body.rows : [];
       }
-      // The Mangools GSC pool (3 requests / 30 s) is shared by every client
-      // dashboard, so a refresh can collide with another dashboard. Wait for as
-      // long as the API asks and repeat the same call instead of failing.
+      // The Mangools GSC pool is shared by every client dashboard, so a refresh
+      // can collide with another one. Wait for as long as the API asks and
+      // repeat the same call instead of failing the source.
       const retryAfter = Number(res.headers.get("Retry-After"));
       const waitMs = Math.min(
         Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter * 1000 : GSC_RETRY_FALLBACK_MS,
@@ -360,25 +365,61 @@ async function fetchGscLive() {
       );
       await sleepMs(waitMs);
     }
+  })();
+
+  // Aggregate the combined rows into the per-dimension series the dashboard
+  // uses. Clicks and impressions are summed, CTR = clicks / impressions and
+  // position is impression-weighted - the same definitions Search Console uses.
+  const dim = (r, name, idx) => {
+    if (r[name] !== undefined && r[name] !== null && r[name] !== "") return String(r[name]);
+    const dv = Array.isArray(r.dimensionValues) ? r.dimensionValues : null;
+    if (dv && dv[idx] && dv[idx].value !== undefined && dv[idx].value !== null) return String(dv[idx].value);
+    return "";
   };
-
-  // The Mangools GSC burst limit is 3 requests / 30s; send these one at a time.
-  const dailyRaw = await getRows("date", 25000);
-  const queryRaw = await getRows("query", 1000);
-  const pageRaw = await getRows("page", 1000);
-
-  const metric = (r) => ({
-    clicks: toNum(r.clicks),
-    impressions: toNum(r.impressions),
-    ctr: toNum(r.ctr),
-    position: toNum(r.position),
+  const metricValue = (r, name, idx) => {
+    if (r[name] !== undefined && r[name] !== null) return toNum(r[name]);
+    const mv = Array.isArray(r.metricValues) ? r.metricValues : null;
+    if (mv && mv[idx] && mv[idx].value !== undefined) return toNum(mv[idx].value);
+    return 0;
+  };
+  const bucket = () => ({ clicks: 0, impressions: 0, positionSum: 0, positionWeight: 0 });
+  const dailyMap = {};
+  const queryMap = {};
+  const pageMap = {};
+  const add = (map, key, r) => {
+    const clicks = metricValue(r, "clicks", 0);
+    const impressions = metricValue(r, "impressions", 1);
+    const position = metricValue(r, "position", 3);
+    const g = map[key] || (map[key] = bucket());
+    g.clicks += clicks;
+    g.impressions += impressions;
+    g.positionSum += position * impressions;
+    g.positionWeight += impressions;
+  };
+  for (const r of raw) {
+    const date = dim(r, "date", 0);
+    const query = dim(r, "query", 1);
+    const page = dim(r, "page", 2);
+    if (date) add(dailyMap, date, r);
+    if (query) add(queryMap, query, r);
+    if (page) add(pageMap, page, r);
+  }
+  const finish = (g) => ({
+    clicks: g.clicks,
+    impressions: g.impressions,
+    ctr: g.impressions > 0 ? g.clicks / g.impressions : 0,
+    position: g.positionWeight > 0 ? g.positionSum / g.positionWeight : 0,
   });
 
-  const daily = dailyRaw
-    .map((r) => ({ date: String(r.date || ""), ...metric(r) }))
-    .sort((a, b) => a.date.localeCompare(b.date));
-  const queries = queryRaw.map((r) => ({ query: String(r.query || ""), ...metric(r) }));
-  const pages = pageRaw.map((r) => ({ page: String(r.page || ""), ...metric(r) }));
+  const daily = Object.keys(dailyMap)
+    .sort()
+    .map((d) => ({ date: d, ...finish(dailyMap[d]) }));
+  const queries = Object.keys(queryMap)
+    .map((q) => ({ query: q, ...finish(queryMap[q]) }))
+    .sort((a, b) => b.clicks - a.clicks || b.impressions - a.impressions);
+  const pages = Object.keys(pageMap)
+    .map((p) => ({ page: p, ...finish(pageMap[p]) }))
+    .sort((a, b) => b.clicks - a.clicks || b.impressions - a.impressions);
 
   return {
     property: GSC_PROPERTY,
@@ -386,6 +427,8 @@ async function fetchGscLive() {
     checkedTo: to,
     checkedAt: today,
     returnedRows: daily.length + queries.length + pages.length,
+    sourceRows: raw.length,
+    truncated: raw.length >= rowLimit,
     daily,
     queries,
     pages,
