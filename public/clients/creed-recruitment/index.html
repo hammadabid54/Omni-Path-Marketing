@@ -303,6 +303,7 @@ button{font-family:inherit}
 (function(){
   'use strict';
   function start(D){
+  var myGen = ++gen;
   D = D || {};
   var GA4 = D.ga4 || {};
   var GSC = D.gsc || {};
@@ -373,7 +374,7 @@ button{font-family:inherit}
   }
   function sourceErrorsHTML(){
     var errs = D.errors || {};
-    var names = { ga4: 'Google Analytics 4', gsc: 'Google Search Console', mangools: 'Mangools SERPWatcher' };
+    var names = { ga4: 'Google Analytics 4', gsc: 'Google Search Console', mangools: 'Mangools SERPWatcher', api: 'Live dashboard feed' };
     var keys = Object.keys(errs);
     if (!keys.length) return '';
     return callout('<strong>A data source is not connected.</strong><ul style="margin:8px 0 0 18px;padding:0">' +
@@ -1161,6 +1162,7 @@ button{font-family:inherit}
   }
 
   document.addEventListener('click', function(ev){
+    if (myGen !== gen) return;
     var btn = ev.target && ev.target.closest ? ev.target.closest('[data-action]') : null;
     if (!btn) return;
     var action = btn.getAttribute('data-action');
@@ -1173,19 +1175,21 @@ button{font-family:inherit}
     else if (action === 'set-preset') { applyPreset(val); }
   });
   document.addEventListener('input', function(ev){
+    if (myGen !== gen) return;
     if (ev.target && ev.target.id === 'kwSearch') { state.kwQuery = ev.target.value; refreshKeywordTable(); }
   });
   document.addEventListener('change', function(ev){
+    if (myGen !== gen) return;
     if (!ev.target) return;
     if (ev.target.id === 'kwRankingOnly') { state.kwRankingOnly = ev.target.checked; refreshKeywordTable(); }
   });
   var dsEl = document.getElementById('dateStart'), deEl = document.getElementById('dateEnd');
-  if (dsEl) dsEl.addEventListener('change', function(){ onDateChange('start'); });
-  if (deEl) deEl.addEventListener('change', function(){ onDateChange('end'); });
+  if (dsEl) dsEl.addEventListener('change', function(){ if (myGen !== gen) return; onDateChange('start'); });
+  if (deEl) deEl.addEventListener('change', function(){ if (myGen !== gen) return; onDateChange('end'); });
   var pr = document.getElementById('printBtn');
-  if (pr) pr.addEventListener('click', function(){ window.print(); });
+  if (pr) pr.addEventListener('click', function(){ if (myGen !== gen) return; window.print(); });
 
-  window.addEventListener('hashchange', function(){ var h = (location.hash || '').replace('#', ''); if (RENDERERS[h] && h !== state.tab) { state.tab = h; render(); } });
+  window.addEventListener('hashchange', function(){ if (myGen !== gen) return; var h = (location.hash || '').replace('#', ''); if (RENDERERS[h] && h !== state.tab) { state.tab = h; render(); } });
   var initialHash = (location.hash || '').replace('#', '');
   if (RENDERERS[initialHash]) state.tab = initialHash;
   initPresets();
@@ -1193,17 +1197,26 @@ button{font-family:inherit}
   }
 
   var snapshot = window.DASHBOARD_DATA || {};
+  function snapshotFallback(){
+    var snap = Object.assign({}, snapshot);
+    snap.live = false;
+    snap.partialLive = false;
+    snap.errors = Object.assign({}, snapshot.errors || {}, {
+      api: 'The live dashboard feed did not respond in time, so this page is showing the last saved snapshot while it catches up.'
+    });
+    return snap;
+  }
   var booted = false;
-  function boot(data){ if (booted) return; booted = true; start(data); }
+  var gen = 0;
+  function boot(data, force){ if (booted && !force) return; booted = true; start(data); }
   if (window.location.protocol === 'file:') {
     boot(snapshot);
   } else {
     var settled = false;
-    var timer = setTimeout(function(){ if (!settled) { settled = true; boot(snapshot); } }, 15000);
+    var timer = setTimeout(function(){ if (!settled) { settled = true; boot(snapshotFallback()); } }, 15000);
     fetch('/api/clients/creed-recruitment', { cache: 'no-store' })
       .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(function(live){
-        if (settled) return;
         settled = true; clearTimeout(timer);
         var srcs = live.sources || {};
         var allLive = live.live !== false && live.ga4 != null && live.gsc != null && live.mangools != null && srcs.ga4 === 'live' && srcs.gsc === 'live' && srcs.mangools === 'live';
@@ -1215,12 +1228,12 @@ button{font-family:inherit}
           errors: live.errors || {}
         };
         ['ga4', 'gsc', 'mangools'].forEach(function(k){ out[k] = live[k] != null ? live[k] : snapshot[k]; });
-        boot(out);
+        boot(out, true);
       })
       .catch(function(){
         if (settled) return;
         settled = true; clearTimeout(timer);
-        boot(snapshot);
+        boot(snapshotFallback());
       });
   }
 })();

@@ -391,6 +391,14 @@ async function fetchGa4Live() {
   };
 }
 
+// Mangools allows 3 GSC requests per 30 s per pool and every client dashboard
+// shares that pool, so a refresh can be rate-limited by another dashboard.
+// Retry the same call instead of failing the source.
+const GSC_MAX_RETRIES = 3;
+const GSC_RETRY_FALLBACK_MS = 10000;
+const GSC_RETRY_MAX_MS = 20000;
+const sleepMs = (ms) => new Promise((r) => setTimeout(r, ms));
+
 async function fetchGscLive() {
   const key = process.env.MANGOOLS_API_KEY;
   if (!key) throw new Error("MANGOOLS_API_KEY not configured");
@@ -407,12 +415,25 @@ async function fetchGscLive() {
       dimensions,
       row_limit: String(rowLimit),
     });
-    const res = await fetch(base + "?" + qs.toString(), {
-      headers: { "x-access-token": key },
-      cache: "no-store",
-    });
-    const body = await jsonOrThrow(res, "Search Console " + dimensions);
-    return body && Array.isArray(body.rows) ? body.rows : [];
+    for (let attempt = 0; ; attempt++) {
+      const res = await fetch(base + "?" + qs.toString(), {
+        headers: { "x-access-token": key },
+        cache: "no-store",
+      });
+      if (res.status !== 429 || attempt >= GSC_MAX_RETRIES) {
+        const body = await jsonOrThrow(res, "Search Console " + dimensions);
+        return body && Array.isArray(body.rows) ? body.rows : [];
+      }
+      // The Mangools GSC pool (3 requests / 30 s) is shared by every client
+      // dashboard, so a refresh can collide with another dashboard. Wait for as
+      // long as the API asks and repeat the same call instead of failing.
+      const retryAfter = Number(res.headers.get("Retry-After"));
+      const waitMs = Math.min(
+        Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter * 1000 : GSC_RETRY_FALLBACK_MS,
+        GSC_RETRY_MAX_MS
+      );
+      await sleepMs(waitMs);
+    }
   };
 
   // The Mangools GSC burst limit is 3 requests / 30s; send these one at a time.
