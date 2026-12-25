@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 
 // mygudpet's GA4 property lives in a Google account owned by the client, so the
 // property id and an authorised token are supplied per-client once access lands.
-const GA4_PROPERTY = process.env.MYGUDPET_GA4_PROPERTY_ID || "";
+const GA4_PROPERTY = process.env.MYGUDPET_GA4_PROPERTY_ID || "524234311";
 const GSC_PROPERTY = "https://www.mygudpet.com/";
 const MANGOOLS_BASE = "https://api.mangools.com/v3";
 const CACHE_TTL_MS = 10 * 60 * 1000;
@@ -186,16 +186,30 @@ async function cachedSource(key, ttlMs, fn) {
 }
 
 function googleCreds() {
-  const raw = process.env.MYGUDPET_GOOGLE_OAUTH_TOKEN_JSON || process.env.GOOGLE_OAUTH_TOKEN_JSON;
+  // The güdpet GA4 property lives in a Google account the shared agency token
+  // cannot see, so this client needs its own OAuth token (authorised by the
+  // account that owns the property). The shared token is still tried as a
+  // fallback, in case that account has since been granted the property.
+  const raw = process.env.MYGUDPET_GOOGLE_OAUTH_TOKEN_JSON;
   if (raw) {
     try {
       const t = JSON.parse(raw);
       if (t && t.client_id && t.client_secret && t.refresh_token) {
-        return { clientId: String(t.client_id), clientSecret: String(t.client_secret), refreshToken: String(t.refresh_token) };
+        return { clientId: String(t.client_id), clientSecret: String(t.client_secret), refreshToken: String(t.refresh_token), own: true };
       }
       return { invalid: "JSON is missing client_id, client_secret or refresh_token" };
     } catch (e) {
       return { invalid: "value is not valid JSON" };
+    }
+  }
+  if (process.env.GOOGLE_OAUTH_TOKEN_JSON) {
+    try {
+      const t = JSON.parse(process.env.GOOGLE_OAUTH_TOKEN_JSON);
+      if (t && t.client_id && t.client_secret && t.refresh_token) {
+        return { clientId: String(t.client_id), clientSecret: String(t.client_secret), refreshToken: String(t.refresh_token), own: false };
+      }
+    } catch (e) {
+      // fall through to the explicit field form
     }
   }
   if (process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET && process.env.GOOGLE_REFRESH_TOKEN) {
@@ -203,6 +217,7 @@ function googleCreds() {
       clientId: String(process.env.GOOGLE_CLIENT_ID),
       clientSecret: String(process.env.GOOGLE_CLIENT_SECRET),
       refreshToken: String(process.env.GOOGLE_REFRESH_TOKEN),
+      own: false,
     };
   }
   return null;
@@ -210,13 +225,15 @@ function googleCreds() {
 
 async function fetchGa4Live() {
   if (!GA4_PROPERTY) {
-    throw new Error(
-      "GA4 is not connected for mygudpet.com yet. The property sits in a Google account owned by the client, so no reporting token can read it until that account grants access. Set MYGUDPET_GA4_PROPERTY_ID and MYGUDPET_GOOGLE_OAUTH_TOKEN_JSON once access is granted.",
-    );
+    throw new Error("GA4 property id is not configured for mygudpet.com (set MYGUDPET_GA4_PROPERTY_ID)");
   }
   const creds = googleCreds();
-  if (!creds) throw new Error("GA4 credentials not configured (set MYGUDPET_GOOGLE_OAUTH_TOKEN_JSON or GOOGLE_OAUTH_TOKEN_JSON)");
-  if (creds.invalid) throw new Error("GOOGLE_OAUTH_TOKEN_JSON is invalid: " + creds.invalid);
+  if (!creds) {
+    throw new Error(
+      "GA4 is not connected for mygudpet.com yet. The property (524234311) sits in a Google account the shared agency token cannot see, so this client needs its own OAuth token: set MYGUDPET_GOOGLE_OAUTH_TOKEN_JSON in the Worker environment to the token authorised by the account that owns the property. The dashboard is showing the last saved snapshot in the meantime.",
+    );
+  }
+  if (creds.invalid) throw new Error("MYGUDPET_GOOGLE_OAUTH_TOKEN_JSON is invalid: " + creds.invalid);
   const tokenRes = await fetch("https://oauth2.googleapis.com/token", {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
@@ -232,7 +249,9 @@ async function fetchGa4Live() {
   if (!tokenData || !tokenData.access_token) throw new Error("Google token refresh returned no access token");
   const bearer = "Bearer " + tokenData.access_token;
   const authHeaders = { Authorization: bearer, "Content-Type": "application/json" };
-  const to = dateInTz("Etc/GMT");
+  // The güdpet property's own time zone is America/Los_Angeles, so the
+  // reporting window is cut in the property's days, not UTC days.
+  const to = dateInTz("America/Los_Angeles");
   const from = addDays(to, -181);
   const dateRanges = [{ startDate: from, endDate: to }];
 
