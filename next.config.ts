@@ -19,6 +19,7 @@ const nextConfig: NextConfig = {
       { source: "/clients/hugo-hospitality", destination: "/clients/hugo-hospitality/index.html", permanent: false },
       { source: "/clients/find-candidates", destination: "/clients/find-candidates/index.html", permanent: false },
       { source: "/clients/mygudpet", destination: "/clients/mygudpet/index.html", permanent: false },
+      { source: "/clients/creed-recruitment", destination: "/clients/creed-recruitment/index.html", permanent: false },
     ];
   },
   async headers() {

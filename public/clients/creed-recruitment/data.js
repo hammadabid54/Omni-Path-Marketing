@@ -1,0 +1,1 @@
+window.DASHBOARD_DATA = {"generatedAt":"2026-12-25T00:00:00Z","client":{"name":"Creed Recruitment","domain":"creed-recruitment.co.uk"},"live":false,"partialLive":false,"ga4":null,"gsc":null,"mangools":null};

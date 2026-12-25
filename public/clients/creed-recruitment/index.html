@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>Creed Recruitment — Performance Dashboard</title>
+<style>
+:root{
+  --forest:#392344; --forest-2:#4A3157; --green:#806397; --green-2:#A98CB8; --green-3:#5C4370;
+  --mint:#F8F5FC; --mint-2:#EFE9F6; --bg:#FAF9FC; --card:#FFFFFF;
+  --ink:#252129; --body:#3D3743; --muted:#655B6C; --line:#E6DEED; --line-2:#F1ECF5;
+  --amber:#8A6116; --amber-bg:#FBF4E6; --amber-line:#EFDCBB; --red:#A94438; --red-bg:#FBEDEB;
+  --blue:#2C5F8A; --blue-bg:#EDF4FA;
+  --radius:16px; --shadow:0 1px 2px rgba(57,35,68,.05), 0 10px 28px rgba(57,35,68,.07);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0; max-width:100%; overflow-x:hidden}
+body{
+  font-family:"Plus Jakarta Sans","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  color:var(--body); background:var(--bg); line-height:1.45;
+  -webkit-font-smoothing:antialiased; font-size:14px;
+}
+h1,h2,h3{margin:0; color:var(--ink); font-weight:650}
+p{margin:0}
+button{font-family:inherit}
+.mono{font-family:Consolas,ui-monospace,"Cascadia Mono",Menlo,monospace; font-size:12.5px}
+
+/* ---------- Header ---------- */
+.topbar{
+  background: radial-gradient(900px 380px at 88% -20%, rgba(217,201,239,.40) 0%, rgba(217,201,239,0) 62%), linear-gradient(135deg,#392344 0%,#4A3157 55%,#6A4A82 100%);
+  color:#fff; padding:22px 24px 30px;
+}
+.topbar-inner{max-width:1180px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap}
+.brand{display:flex; align-items:center; gap:18px; min-width:0; flex-wrap:wrap}
+.brand-logo{background:#fff; border-radius:13px; padding:8px 11px; display:flex; align-items:center; justify-content:center; height:60px; flex:0 0 auto}
+.brand img{height:42px; width:auto; display:block}
+.brand-eyebrow{font-size:10.5px; letter-spacing:.18em; text-transform:uppercase; color:#D9C9EF; font-weight:600}
+.brand h1{font-family:"Cormorant Garamond",Georgia,serif; font-size:27px; font-weight:600; color:#fff; margin-top:0; letter-spacing:.01em}
+.brand-sub{font-size:12.5px; color:#DCCEE8; margin-top:2px; overflow-wrap:anywhere}
+.topbar-right{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.updated-pill{display:inline-flex; align-items:center; gap:8px; background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.20); padding:8px 14px; border-radius:999px; font-size:12.5px; color:#F3EEF7}
+.pulse-dot{width:8px; height:8px; border-radius:50%; background:#D9C9EF; box-shadow:0 0 0 3px rgba(217,201,239,.28)}
+.print-btn{appearance:none; background:rgba(255,255,255,.10); border:1px solid rgba(255,255,255,.22); color:#fff; font-size:12.5px; padding:8px 14px; border-radius:999px; cursor:pointer}
+.print-btn:hover{background:rgba(255,255,255,.18)}
+
+/* ---------- Shell ---------- */
+.shell{max-width:1180px; margin:0 auto; padding:0 24px 54px}
+.controls{
+  margin-top:-14px; position:relative; z-index:2;
+  background:#fff; border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow);
+  padding:14px 18px; display:flex; align-items:center; gap:16px 22px; flex-wrap:wrap;
+}
+.date-fields{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.date-field{display:flex; align-items:center; gap:8px}
+.date-field label{font-size:11.5px; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); font-weight:650}
+.date-field input{
+  border:1px solid var(--line); border-radius:10px; padding:7px 10px; font-size:13.5px; color:var(--ink);
+  background:#FDFBFD; font-family:inherit; outline:none;
+}
+.date-field input:focus{border-color:var(--green-2); box-shadow:0 0 0 3px rgba(128,99,151,.18)}
+.date-sep{color:var(--muted)}
+.seg{display:inline-flex; background:#F2EEF6; border:1px solid var(--line); border-radius:10px; padding:3px; gap:2px}
+.seg button{appearance:none; border:0; background:transparent; font-size:12.5px; font-weight:600; color:#4E4557; padding:6px 12px; border-radius:8px; cursor:pointer; white-space:nowrap}
+.seg button:hover{color:var(--forest)}
+.seg button.active{background:var(--forest); color:#fff; box-shadow:0 1px 2px rgba(57,35,68,.30)}
+.coverage-line{flex-basis:100%; display:flex; gap:8px 18px; flex-wrap:wrap; font-size:12px; color:var(--muted); padding-top:4px; border-top:1px dashed var(--line); margin-top:2px}
+.cov-chip{display:inline-flex; align-items:center; gap:7px}
+.cd{width:7px; height:7px; border-radius:50%; display:inline-block}
+.cd.ok{background:#2E9A78}.cd.warn{background:#D9A23B}.cd.test{background:#5C8FBE}
+
+/* ---------- Tabs ---------- */
+.tabs{display:flex; gap:2px; margin:16px 0 0; border-bottom:1px solid var(--line); overflow-x:auto; -webkit-overflow-scrolling:touch}
+.tab{appearance:none; background:none; border:0; border-bottom:2.5px solid transparent; padding:12px 14px; font-size:13.5px; font-weight:600; color:#5A5064; cursor:pointer; white-space:nowrap; display:inline-flex; align-items:center; gap:7px}
+.tab:hover{color:var(--green)}
+.tab.active{color:var(--forest); border-bottom-color:var(--green)}
+.tag-test{font-size:9.5px; letter-spacing:.08em; text-transform:uppercase; background:var(--amber-bg); color:var(--amber); border:1px solid var(--amber-line); padding:2px 6px; border-radius:999px; font-weight:700}
+
+/* ---------- Panels & cards ---------- */
+.panel{display:none; padding-top:20px}
+.panel.active{display:block}
+.card{background:#fff; border:1px solid var(--line); border-radius:16px; padding:20px; box-shadow:var(--shadow); min-width:0}
+.grid-2 > *,.grid-main > *,.col-stack > *{min-width:0}
+.sec-head{display:flex; justify-content:space-between; align-items:flex-end; gap:12px; flex-wrap:wrap; margin-bottom:12px}
+.sec-head h2{font-size:16.5px; letter-spacing:.005em}
+.sec-head p{font-size:12.5px; color:var(--muted); margin-top:3px}
+.grid-2{display:grid; grid-template-columns:1.3fr .9fr; gap:16px; align-items:start}
+.grid-main{display:grid; grid-template-columns:1.45fr .8fr; gap:16px; align-items:start}
+.col-stack{display:flex; flex-direction:column; gap:16px}
+.mt16{margin-top:16px}
+
+/* ---------- KPI ---------- */
+.kpi-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:14px; margin-bottom:16px}
+.kpi{background:#fff; border:1px solid var(--line); border-radius:14px; padding:15px 16px 13px; box-shadow:var(--shadow); position:relative; overflow:hidden}
+.kpi::after{content:""; position:absolute; right:-28px; top:-28px; width:76px; height:76px; border-radius:50%; background:var(--mint); opacity:.65; pointer-events:none}
+.k-label{font-size:11px; text-transform:uppercase; letter-spacing:.075em; color:var(--muted); font-weight:650; position:relative; z-index:1}
+.k-value{font-size:30px; font-weight:700; color:var(--ink); margin-top:6px; line-height:1.05; font-variant-numeric:tabular-nums; position:relative; z-index:1}
+.k-sub{font-size:12px; color:var(--muted); margin-top:5px; position:relative; z-index:1}
+.kpi.untracked{border-style:dashed; background:#FAFCFB}
+.kpi.untracked .k-value{color:var(--muted); font-size:24px; padding-top:4px}
+
+/* ---------- Callouts ---------- */
+.callout{display:flex; gap:11px; align-items:flex-start; background:#F7F3FB; border:1px solid var(--line); border-left:3px solid var(--green-2); border-radius:12px; padding:12px 15px; font-size:13px; margin:0 0 16px; color:#4A3B57}
+.callout strong{color:var(--ink)}
+.callout.warn{background:var(--amber-bg); border-color:var(--amber-line); border-left-color:#C58A2A; color:#5C4416}
+.callout.warn strong{color:#4A360F}
+.callout.test{background:var(--amber-bg); border-color:var(--amber-line); border-left-color:#C58A2A; color:#5C4416}
+.callout.test strong{color:#4A360F}
+.co-dot{flex:0 0 auto; width:18px; height:18px; border-radius:50%; background:var(--green); color:#fff; font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; margin-top:1px}
+.callout.warn .co-dot,.callout.test .co-dot{background:#C58A2A}
+.inline-note{font-size:12px; color:var(--muted); margin:-8px 0 12px; display:flex; gap:6px; align-items:center}
+.mini-empty{padding:26px 12px; text-align:center; color:var(--muted); font-size:12.5px; border:1px dashed var(--line); border-radius:12px; background:#FDFBFD}
+.callout + .kpi-grid{margin-top:0}
+
+/* ---------- Charts ---------- */
+.chart-box{padding-top:4px}
+.chart-svg{width:100%; height:auto; display:block}
+.chart-svg text{font-family:"Segoe UI",system-ui,sans-serif}
+.chart-svg circle{cursor:default}
+
+/* ---------- Bars ---------- */
+.bars{display:flex; flex-direction:column; gap:13px}
+.bar-top{display:flex; justify-content:space-between; gap:10px; font-size:13px; margin-bottom:5px}
+.bar-label{color:var(--ink); font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.bar-val{color:var(--ink); font-weight:650; font-variant-numeric:tabular-nums; white-space:nowrap}
+.bar-val em{font-style:normal; font-weight:400; color:var(--muted); font-size:11.5px}
+.bar-track{height:7px; background:#EFE9F5; border-radius:99px; overflow:hidden}
+.bar-fill{height:100%; background:linear-gradient(90deg,var(--green-2),var(--green)); border-radius:99px}
+.bar-sub{font-size:11.5px; color:var(--muted); margin-top:3px}
+
+/* ---------- Tables ---------- */
+.tbl-wrap{overflow-x:auto; max-width:100%}
+.kw-tbl{min-width:560px}
+.tbl{width:100%; border-collapse:collapse; font-size:13px}
+.tbl th{font-size:10.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); font-weight:650; text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); white-space:nowrap}
+.tbl td{padding:10px 10px; border-top:1px solid var(--line-2); vertical-align:middle}
+.tbl tbody tr:first-child td{border-top:0}
+.tbl .num{text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap}
+.tbl th.num{text-align:right}
+.page-cell{max-width:340px}
+.page-cell .mono{color:var(--ink); font-size:12.5px; word-break:break-all}
+.share-cell{display:flex; align-items:center; gap:8px; min-width:110px}
+.mini-track{flex:1; height:5px; background:#EFE9F5; border-radius:99px; overflow:hidden}
+.mini-fill{height:100%; background:var(--green-2); border-radius:99px}
+.share-cell span{font-size:11.5px; color:var(--muted); width:38px; text-align:right; font-variant-numeric:tabular-nums}
+.table-foot{display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; font-size:11.5px; color:var(--muted); margin-top:10px}
+.ev-name{font-weight:600; color:var(--ink)}
+.ev-name small{display:block; font-weight:400; color:var(--muted); font-size:11px; margin-top:1px}
+
+/* ---------- Conversion path ---------- */
+.path-grid{display:flex; align-items:stretch; gap:8px; flex-wrap:wrap}
+.path-step{flex:1 1 180px; background:#fff; border:1px solid var(--line); border-radius:14px; padding:15px 16px; box-shadow:var(--shadow); position:relative; min-width:170px}
+.path-step.untracked{border-style:dashed; background:#FBFCFB; box-shadow:none}
+.step-n{font-size:10px; text-transform:uppercase; letter-spacing:.1em; color:var(--green-2); font-weight:700}
+.path-step.untracked .step-n{color:var(--muted)}
+.step-title{font-size:13.5px; font-weight:650; color:var(--ink); margin-top:5px}
+.step-val{font-size:27px; font-weight:700; color:var(--ink); margin-top:8px; line-height:1; font-variant-numeric:tabular-nums}
+.path-step.untracked .step-val{color:var(--muted)}
+.step-sub{font-size:12px; color:var(--muted); margin-top:5px}
+.untracked-badge{display:inline-block; margin-top:9px; font-size:10px; letter-spacing:.06em; text-transform:uppercase; font-weight:700; color:var(--amber); background:var(--amber-bg); border:1px solid var(--amber-line); padding:3px 8px; border-radius:999px}
+.path-arrow{display:flex; align-items:center; color:#D2C4DE; font-size:18px; flex:0 0 auto}
+
+/* ---------- Coverage cards ---------- */
+.cov-cards{display:flex; flex-direction:column; gap:10px}
+.cov-card{border:1px solid var(--line); border-radius:12px; padding:11px 13px; background:#FDFBFD}
+.cov-title{font-size:13px; font-weight:650; color:var(--ink); display:flex; justify-content:space-between; align-items:center; gap:8px}
+.cov-status{font-size:9.5px; text-transform:uppercase; letter-spacing:.07em; font-weight:700; padding:2px 7px; border-radius:999px; white-space:nowrap}
+.cov-status.ok{background:#E3F2EB; color:#1E6B52}
+.cov-status.warn{background:var(--amber-bg); color:var(--amber)}
+.cov-status.test{background:var(--blue-bg); color:var(--blue)}
+.cov-l1{font-size:12.5px; color:var(--body); margin-top:4px}
+.cov-l2{font-size:11.5px; color:var(--muted); margin-top:1px}
+
+/* ---------- Empty state ---------- */
+.empty{text-align:center; padding:36px 20px 30px}
+.empty .icon{width:54px; height:54px; border-radius:15px; background:var(--mint); color:var(--green); display:flex; align-items:center; justify-content:center; margin:0 auto 14px}
+.empty h3{font-size:17px; margin-bottom:8px}
+.empty p{max-width:640px; margin:0 auto 8px; font-size:13.5px; color:var(--body)}
+.empty p.muted{color:var(--muted); font-size:12.5px}
+.pill-row{display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-top:14px}
+.pill{font-size:11.5px; color:#4E4557; background:#F2EEF6; border:1px solid var(--line); border-radius:999px; padding:5px 11px}
+.def-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; margin-top:16px; text-align:left}
+.def-box{border:1px solid var(--line); border-radius:12px; padding:12px 14px; background:#FDFBFD}
+.def-box b{display:block; font-size:12.5px; color:var(--ink); margin-bottom:2px}
+.def-box span{font-size:12px; color:var(--muted)}
+
+/* ---------- Keywords ---------- */
+.kw-tools{display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+.kw-tools input[type=search]{border:1px solid var(--line); border-radius:10px; padding:7px 11px; font-size:13px; font-family:inherit; min-width:200px; background:#FDFBFD; outline:none; color:var(--ink)}
+.kw-tools input[type=search]:focus{border-color:var(--green-2); box-shadow:0 0 0 3px rgba(128,99,151,.18)}
+.chk{display:inline-flex; align-items:center; gap:6px; font-size:12.5px; color:#4E4557; cursor:pointer; user-select:none}
+.chk input{accent-color:var(--green)}
+.kw-tbl th,.kw-tbl td{padding:9px 10px}
+.kw-cell{color:var(--ink); font-weight:550}
+.rank-pill{display:inline-block; min-width:38px; text-align:center; padding:2px 7px; border-radius:7px; font-weight:650; font-size:12.5px; background:#EFE7F4; color:#5C4370; font-variant-numeric:tabular-nums}
+.rank-pill.top3{background:#806397; color:#FFFFFF}
+.rank-pill.top10{background:#E7DDEF; color:#5C4370}
+.rank-na{color:#9A8FA6; font-size:12px}
+.chg{font-size:12px; font-weight:650; white-space:nowrap}
+.chg.up{color:#1E7C5F}.chg.down{color:var(--red)}.chg.flat{color:#9BAEA5}
+.spark{display:block; margin-left:auto}
+.seg.projects button{font-size:12.5px}
+.sel-row{display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:12px}
+.kw-meta{font-size:12.5px; color:var(--muted)}
+.kw-meta strong{color:var(--ink)}
+
+/* ---------- Notes ---------- */
+.notes-grid{display:grid; grid-template-columns:1fr; gap:16px}
+.notes-card h3{font-size:14.5px; margin-bottom:10px}
+.notes-card p{font-size:13px; margin-bottom:8px}
+.notes-card ul{margin:6px 0 0; padding-left:18px; font-size:13px}
+.notes-card li{margin-bottom:6px}
+.tbl.plain td{vertical-align:top}
+.tbl.plain .kcol{font-weight:600; color:var(--ink); white-space:nowrap}
+
+/* ---------- Footer ---------- */
+.foot{margin-top:26px; padding-top:16px; border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; font-size:12px; color:var(--muted)}
+
+/* ---------- Responsive ---------- */
+@media (max-width:960px){
+  .grid-2,.grid-main{grid-template-columns:1fr}
+  .brand-logo{height:50px; padding:6px 9px}
+  .brand img{height:34px}
+  .shell{padding:0 16px 44px}
+  .topbar{padding:18px 16px 28px}
+  .path-arrow{display:none}
+  .controls{padding:14px}
+}
+@media (max-width:560px){
+  .date-fields{width:100%}
+  .date-field{flex:1 1 140px}
+  .date-field input{width:100%}
+  .k-value{font-size:26px}
+}
+
+/* ---------- Print ---------- */
+@media print{
+  body{background:#fff}
+  .topbar{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+  .controls .preset-group,.print-btn,.tabs{display:none !important}
+  .panel{display:block !important; page-break-before:always; padding-top:12px}
+  #panel-overview{page-break-before:auto}
+  .card,.kpi,.path-step{box-shadow:none; break-inside:avoid}
+  .shell{max-width:100%; padding:0 8px}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-logo"><img src="assets/logo.svg" alt="Creed Recruitment logo"></span>
+      <div>
+        <div class="brand-eyebrow">Client reporting dashboard</div>
+        <h1>Creed Recruitment</h1>
+        <div class="brand-sub">creed-recruitment.co.uk · Website &amp; search performance</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span class="updated-pill"><span class="pulse-dot"></span><span id="updatedPill">Last updated</span></span>
+      <button class="print-btn" id="printBtn" type="button">Print / PDF</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <section class="controls" aria-label="Date range controls">
+    <div class="date-fields">
+      <div class="date-field"><label for="dateStart">From</label><input type="date" id="dateStart"></div>
+      <span class="date-sep">→</span>
+      <div class="date-field"><label for="dateEnd">To</label><input type="date" id="dateEnd"></div>
+    </div>
+    <div class="seg preset-group" id="presetGroup" role="group" aria-label="Quick date presets"></div>
+    <div class="coverage-line" id="coverageLine"></div>
+  </section>
+
+  <nav class="tabs" id="tabs" aria-label="Dashboard sections">
+    <button class="tab" type="button" data-action="set-tab" data-val="overview">Overview</button>
+    <button class="tab" type="button" data-action="set-tab" data-val="traffic">Traffic &amp; pages</button>
+    <button class="tab" type="button" data-action="set-tab" data-val="events">Events &amp; conversions</button>
+    <button class="tab" type="button" data-action="set-tab" data-val="search">Search Console</button>
+    <button class="tab" type="button" data-action="set-tab" data-val="keywords">Keywords</button>
+    <button class="tab" type="button" data-action="set-tab" data-val="notes">Notes &amp; definitions</button>
+  </nav>
+
+  <main>
+    <section class="panel" id="panel-overview"></section>
+    <section class="panel" id="panel-traffic"></section>
+    <section class="panel" id="panel-events"></section>
+    <section class="panel" id="panel-search"></section>
+    <section class="panel" id="panel-keywords"></section>
+    <section class="panel" id="panel-notes"></section>
+  </main>
+
+  <footer class="foot" id="footNote"></footer>
+</div>
+
+<script src="data.js"></script>
+<script>
+(function(){
+  'use strict';
+  function start(D){
+  D = D || {};
+  var GA4 = D.ga4 || {};
+  var GSC = D.gsc || {};
+  var PROJECTS = (D.mangools && D.mangools.projects) || [];
+
+  /* ================= Date helpers ================= */
+  var DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+  var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function parts(s){ var p = String(s).split('-'); return { y:+p[0], m:+p[1], d:+p[2] }; }
+  function toUTC(s){ var p = parts(s); return Date.UTC(p.y, p.m - 1, p.d); }
+  function fromUTC(ms){ var d = new Date(ms); return d.getUTCFullYear() + '-' + String(d.getUTCMonth()+1).padStart(2,'0') + '-' + String(d.getUTCDate()).padStart(2,'0'); }
+  function addDays(s, n){ return fromUTC(toUTC(s) + n * 86400000); }
+  function dayCount(a, b){ return Math.round((toUTC(b) - toUTC(a)) / 86400000) + 1; }
+  function eachDate(a, b){ var out = []; if (a > b) return out; var cur = a; var guard = 0; while (cur <= b && guard < 2000) { out.push(cur); cur = addDays(cur, 1); guard++; } return out; }
+  function fmtDate(s, short){ if (!s) return '—'; var p = parts(s); return short ? (p.d + ' ' + MONTHS[p.m-1]) : (p.d + ' ' + MONTHS[p.m-1] + ' ' + p.y); }
+  function shortDate(s){ var p = parts(s); return p.d + ' ' + MONTHS[p.m-1] + ' ' + String(p.y).slice(2); }
+  function fmtRange(a, b){
+    if (!a) return '—';
+    if (!b || a === b) return fmtDate(a);
+    var pa = parts(a), pb = parts(b);
+    if (pa.y === pb.y) return pa.d + ' ' + MONTHS[pa.m-1] + ' – ' + pb.d + ' ' + MONTHS[pb.m-1] + ' ' + pb.y;
+    return fmtDate(a) + ' – ' + fmtDate(b);
+  }
+  function esc(v){ return String(v == null ? '' : v).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function fmtInt(n){ if (n == null || isNaN(n)) return '—'; return Math.round(n).toLocaleString('en-US'); }
+  function fmtAvg(n){ if (n == null || isNaN(n)) return '—'; return Number.isInteger(n) ? n.toLocaleString('en-US') : n.toFixed(1); }
+  function fmtPct(n){ if (!isFinite(n)) return '—'; return (n * 100).toFixed(1) + '%'; }
+
+  /* ================= Bounds & state ================= */
+  function computeBounds(){
+    var ds = [];
+    (GA4.daily || []).forEach(function(r){ ds.push(r.date); });
+    (GSC.daily || []).forEach(function(r){ ds.push(r.date); });
+    PROJECTS.forEach(function(p){ if (p.firstDate) ds.push(p.firstDate); if (p.lastDate) ds.push(p.lastDate); });
+    if (!ds.length) { var t = '2026-12-23'; return { min: t, max: t }; }
+    ds.sort();
+    return { min: ds[0], max: ds[ds.length - 1] };
+  }
+  var bounds = computeBounds();
+  var state = {
+    start: bounds.min, end: bounds.max, preset: 'all', tab: 'overview', project: 0,
+    metricOverview: 'activeUsers', metricTraffic: 'activeUsers', gscMetric: 'clicks',
+    kwQuery: '', kwRankingOnly: false
+  };
+  function inRange(d){ return d >= state.start && d <= state.end; }
+  function rangeLabel(){ return fmtRange(state.start, state.end); }
+  function genDate(){ return (D.generatedAt || '').slice(0, 10); }
+
+  /* ================= Small HTML helpers ================= */
+  function kpiHTML(label, value, sub, cls){
+    return '<div class="kpi' + (cls ? ' ' + cls : '') + '"><div class="k-label">' + label + '</div><div class="k-value">' + value + '</div><div class="k-sub">' + sub + '</div></div>';
+  }
+  function seg(action, options, current){
+    return '<div class="seg" role="group">' + options.map(function(o){
+      return '<button type="button" data-action="' + action + '" data-val="' + o.k + '" class="' + (o.k === current ? 'active' : '') + '">' + o.l + '</button>';
+    }).join('') + '</div>';
+  }
+  function barList(items, total, unit){
+    if (!items || !items.length) return '<div class="mini-empty">No data in the selected dates.</div>';
+    return '<div class="bars">' + items.map(function(it){
+      var pct = total > 0 ? (it.value / total * 100) : 0;
+      var unitSing = unit ? (it.value === 1 && /s$/.test(unit) ? unit.slice(0, -1) : unit) : '';
+      return '<div class="bar-row"><div class="bar-top"><span class="bar-label" title="' + esc(it.title || '') + '">' + it.label + '</span><span class="bar-val">' + fmtInt(it.value) + (unit ? ' <em>' + unitSing + '</em>' : '') + '</span></div><div class="bar-track"><div class="bar-fill" style="width:' + (pct > 0 ? Math.max(pct, 2) : 0) + '%"></div></div>' + (it.sub ? '<div class="bar-sub">' + it.sub + '</div>' : '') + '</div>';
+    }).join('') + '</div>';
+  }
+  function callout(html, cls){
+    return '<div class="callout' + (cls ? ' ' + cls : '') + '"><span class="co-dot">i</span><div>' + html + '</div></div>';
+  }
+  function sourceErrorsHTML(){
+    var errs = D.errors || {};
+    var names = { ga4: 'Google Analytics 4', gsc: 'Google Search Console', mangools: 'Mangools SERPWatcher' };
+    var keys = Object.keys(errs);
+    if (!keys.length) return '';
+    return callout('<strong>A data source is not connected.</strong><ul style="margin:8px 0 0 18px;padding:0">' +
+      keys.map(function(k){ return '<li>' + esc(names[k] || k) + ': ' + esc(errs[k]) + '</li>'; }).join('') +
+      '</ul>', 'warn');
+  }
+
+  /* ================= Charts ================= */
+  function niceMax(v){
+    if (!(v > 0)) return 4;
+    var exp = Math.floor(Math.log10(v));
+    var base = Math.pow(10, exp);
+    var f = v / base;
+    var nf;
+    if (f <= 1) nf = 1; else if (f <= 2) nf = 2; else if (f <= 5) nf = 5; else nf = 10;
+    return nf * base;
+  }
+  function chartSVG(dates, values, opts){
+    opts = opts || {};
+    var W = 760, H = opts.height || 236, L = 44, R = 16, T = 24, B = 32;
+    var pw = W - L - R, ph = H - T - B;
+    var n = dates.length;
+    if (!n) return '';
+    var maxRaw = 0;
+    values.forEach(function(v){ if (v > maxRaw) maxRaw = v; });
+    var yMax = maxRaw > 0 ? niceMax(maxRaw) : 4;
+    var color = opts.color || '#806397';
+    var grad = opts.gradId || 'gradA';
+    function xAt(i){ return n === 1 ? (L + pw / 2) : (L + pw * i / (n - 1)); }
+    function yAt(v){ return T + ph * (1 - (v / yMax)); }
+    var s = '<svg class="chart-svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="xMidYMid meet" role="img" aria-label="' + esc(opts.label || 'Trend chart') + '">';
+    s += '<defs><linearGradient id="' + grad + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="' + color + '" stop-opacity="0.22"/><stop offset="100%" stop-color="' + color + '" stop-opacity="0"/></linearGradient></defs>';
+    var ticks = 4;
+    for (var t = 0; t <= ticks; t++) {
+      var tv = yMax * t / ticks;
+      var ty = yAt(tv);
+      s += '<line x1="' + L + '" y1="' + ty + '" x2="' + (W - R) + '" y2="' + ty + '" stroke="' + (t === 0 ? '#E6DEED' : '#F4F0F7') + '" stroke-width="1"/>';
+      var lab = (yMax <= 5) ? (Math.round(tv * 10) / 10).toFixed((tv % 1 === 0) ? 0 : 1) : fmtInt(tv);
+      s += '<text x="' + (L - 8) + '" y="' + (ty + 3.5) + '" text-anchor="end" font-size="10.5" fill="#6B6075">' + lab + '</text>';
+    }
+    var idxs = [];
+    if (n <= 6) { for (var i0 = 0; i0 < n; i0++) idxs.push(i0); }
+    else { for (var k = 0; k <= 5; k++) idxs.push(Math.round(k * (n - 1) / 5)); }
+    idxs = idxs.filter(function(v, i, a){ return a.indexOf(v) === i; });
+    idxs.forEach(function(i){
+      var anchor = (n > 1 && i === 0) ? 'start' : ((n > 1 && i === n - 1) ? 'end' : (n === 1 ? 'middle' : 'middle'));
+      s += '<text x="' + xAt(i) + '" y="' + (H - 8) + '" text-anchor="' + anchor + '" font-size="10.5" fill="#6B6075">' + fmtDate(dates[i], true) + '</text>';
+    });
+    var pts = values.map(function(v, i){ return [xAt(i), yAt(v)]; });
+    function valLabel(v){ return opts.fmt ? opts.fmt(v) : fmtInt(v); }
+    if (n > 1) {
+      var dArea = 'M ' + pts[0][0] + ' ' + yAt(0);
+      pts.forEach(function(p){ dArea += ' L ' + p[0] + ' ' + p[1]; });
+      dArea += ' L ' + pts[n - 1][0] + ' ' + yAt(0) + ' Z';
+      s += '<path d="' + dArea + '" fill="url(#' + grad + ')"/>';
+      var dLine = '';
+      pts.forEach(function(p, i){ dLine += (i === 0 ? 'M ' : ' L ') + p[0] + ' ' + p[1]; });
+      s += '<path d="' + dLine + '" fill="none" stroke="' + color + '" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>';
+    }
+    if (n === 1) {
+      var p0 = pts[0];
+      s += '<line x1="' + L + '" y1="' + p0[1] + '" x2="' + (W - R) + '" y2="' + p0[1] + '" stroke="' + color + '" stroke-opacity="0.28" stroke-width="1.5" stroke-dasharray="4 5"/>';
+      s += '<circle cx="' + p0[0] + '" cy="' + p0[1] + '" r="5.5" fill="#fff" stroke="' + color + '" stroke-width="3"><title>' + esc(fmtDate(dates[0]) + ': ' + valLabel(values[0])) + '</title></circle>';
+      s += '<text x="' + p0[0] + '" y="' + Math.max(T + 12, p0[1] - 12) + '" text-anchor="middle" font-size="12.5" font-weight="700" fill="' + color + '">' + esc(valLabel(values[0])) + '</text>';
+    } else {
+      var r = n > 31 ? 2.4 : 3.2;
+      pts.forEach(function(p, i){
+        s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + r + '" fill="#fff" stroke="' + color + '" stroke-width="1.8"><title>' + esc(fmtDate(dates[i]) + ': ' + valLabel(values[i])) + '</title></circle>';
+      });
+    }
+    s += '</svg>';
+    return s;
+  }
+
+  /* ================= GA4 aggregations ================= */
+  function ga4Agg(){
+    var rows = (GA4.daily || []).filter(function(r){ return inRange(r.date); });
+    var cov = null;
+    if (GA4.firstDate && GA4.lastDate) {
+      var s = state.start > GA4.firstDate ? state.start : GA4.firstDate;
+      var e = state.end < GA4.lastDate ? state.end : GA4.lastDate;
+      if (s <= e) cov = { start: s, end: e, days: dayCount(s, e) };
+    }
+    var sums = { activeUsers: 0, newUsers: 0, sessions: 0, views: 0, engagedSessions: 0, keyEvents: 0 };
+    rows.forEach(function(r){ for (var k in sums) sums[k] += (r[k] || 0); });
+    var days = cov ? cov.days : 0;
+    return {
+      rows: rows, cov: cov, days: days, sums: sums, hasData: rows.length > 0,
+      avgVisitors: days ? sums.activeUsers / days : 0,
+      avgNew: days ? sums.newUsers / days : 0
+    };
+  }
+  function ga4Notice(){
+    if (!GA4.firstDate) return callout('No Google Analytics data is available yet.', 'warn');
+    if (state.end < GA4.firstDate) {
+      return callout('<strong>No GA4 data for these dates.</strong> GA4 tracking for creed-recruitment.co.uk began on ' + fmtDate(GA4.firstDate) + '. Choose dates from ' + fmtDate(GA4.firstDate) + ' onward to see website activity.', 'warn');
+    }
+    if (state.start < GA4.firstDate) {
+      return '<div class="inline-note"><span class="cd ok"></span>GA4 tracking began ' + fmtDate(GA4.firstDate) + ' — website metrics cover ' + fmtRange(state.start < GA4.firstDate ? GA4.firstDate : state.start, state.end) + ' only.</div>';
+    }
+    return '';
+  }
+  function ga4Series(key){
+    var agg = ga4Agg();
+    if (!agg.cov) return null;
+    var dates = eachDate(agg.cov.start, agg.cov.end);
+    var map = {};
+    agg.rows.forEach(function(r){ map[r.date] = (map[r.date] || 0) + (r[key] || 0); });
+    return { dates: dates, values: dates.map(function(d){ return map[d] || 0; }) };
+  }
+  function contactClicks(){
+    var c = 0;
+    (GA4.contactEvents || []).forEach(function(r){ if (inRange(r.date)) c += (r.count || 0); });
+    return c;
+  }
+  function eventCount(name){
+    var c = 0;
+    (GA4.events || []).forEach(function(r){ if (inRange(r.date) && r.eventName === name) c += r.count; });
+    return c;
+  }
+  function servicePageViews(){
+    var v = 0;
+    (GA4.pages || []).forEach(function(r){
+      if (!inRange(r.date)) return;
+      var path = String(r.pagePath).toLowerCase();
+      if (path.indexOf('/sectors') === 0 ||
+          path.indexOf('/vacancies') === 0 ||
+          path.indexOf('/about') === 0) v += r.views;
+    });
+    return v;
+  }
+  function contactByPage(){
+    var map = {};
+    (GA4.contactEvents || []).forEach(function(r){
+      if (!inRange(r.date)) return;
+      var p = r.pagePath || '(unknown)';
+      if (!map[p]) map[p] = { pagePath: p, count: 0 };
+      map[p].count += (r.count || 0);
+    });
+    return Object.keys(map).map(function(k){ return map[k]; }).filter(function(x){ return x.count > 0; }).sort(function(a, b){
+      if (b.count !== a.count) return b.count - a.count;
+      return a.pagePath.localeCompare(b.pagePath);
+    });
+  }
+  function contactByIntent(){
+    var map = {};
+    (GA4.contactIntents || []).forEach(function(r){
+      if (!inRange(r.date)) return;
+      var i = r.intent || '(not set)';
+      if (!map[i]) map[i] = { intent: i, channel: r.channel || '', count: 0 };
+      map[i].count += (r.count || 0);
+    });
+    return Object.keys(map).map(function(k){ return map[k]; }).filter(function(x){ return x.count > 0; }).sort(function(a, b){
+      if (b.count !== a.count) return b.count - a.count;
+      return a.intent.localeCompare(b.intent);
+    });
+  }
+  function topPagesAgg(){
+    var map = {};
+    (GA4.pages || []).forEach(function(r){
+      if (!inRange(r.date)) return;
+      map[r.pagePath] = (map[r.pagePath] || 0) + r.views;
+    });
+    return Object.keys(map).map(function(k){ return { pagePath: k, views: map[k] }; }).sort(function(a, b){ return b.views - a.views; });
+  }
+  function channelsAgg(){
+    var map = {};
+    (GA4.channels || []).forEach(function(r){
+      if (!inRange(r.date)) return;
+      map[r.channel] = (map[r.channel] || 0) + r.sessions;
+    });
+    return Object.keys(map).map(function(k){ return { channel: k, sessions: map[k] }; }).sort(function(a, b){ return b.sessions - a.sessions; });
+  }
+  function devicesAgg(){
+    var map = {};
+    (GA4.devices || []).forEach(function(r){
+      if (!inRange(r.date)) return;
+      var k = String(r.device || '').toLowerCase();
+      map[k] = (map[k] || 0) + r.sessions;
+    });
+    return Object.keys(map).map(function(k){ return { device: k, sessions: map[k] }; }).sort(function(a, b){ return b.sessions - a.sessions; });
+  }
+  function cap(s){ s = String(s); return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+
+  var METRICS = {
+    activeUsers: { label: 'Visitors', color: '#806397' },
+    sessions: { label: 'Sessions', color: '#5C4370' },
+    views: { label: 'Page views', color: '#A98CB8' }
+  };
+
+  /* ================= Coverage helpers ================= */
+  function allProjectCoverage(){
+    if (!PROJECTS.length) return null;
+    var mn = null, mx = null;
+    PROJECTS.forEach(function(p){ if (p.firstDate && (!mn || p.firstDate < mn)) mn = p.firstDate; if (p.lastDate && (!mx || p.lastDate > mx)) mx = p.lastDate; });
+    return mn ? [mn, mx] : null;
+  }
+  function keywordsLive(){ return PROJECTS.some(function(p){ return p.daily && p.daily.length > 0; }); }
+  function totalKeywords(){ var n = 0; PROJECTS.forEach(function(p){ n += (p.keywordCount || 0); }); return n; }
+  function uniqueKeywordCount(){
+    var seen = {};
+    PROJECTS.forEach(function(p){ (p.keywords || []).forEach(function(k){ if (k && k.kw) seen[String(k.kw).toLowerCase()] = 1; }); });
+    var n = Object.keys(seen).length;
+    return n || totalKeywords();
+  }
+  function keywordPlatformSummary(){
+    return PROJECTS.map(function(p){ return fmtInt(p.keywordCount || 0) + ' ' + esc(p.platform || 'Desktop'); }).join(' · ');
+  }
+  function coverageLineHTML(){
+    var chips = [];
+    if (GA4.firstDate) chips.push('<span class="cov-chip"><i class="cd ok"></i>GA4: ' + (GA4.firstDate === GA4.lastDate ? fmtDate(GA4.firstDate) + ' only' : fmtRange(GA4.firstDate, GA4.lastDate)) + '</span>');
+    var gscHas = (GSC.daily && GSC.daily.length > 0);
+    var gscCov = gscHas ? fmtRange(GSC.daily[0].date, GSC.daily[GSC.daily.length - 1].date) : 'no data yet (checked ' + fmtRange(GSC.checkedFrom, GSC.checkedTo) + ')';
+    chips.push('<span class="cov-chip"><i class="cd ' + (gscHas ? 'ok' : 'warn') + '"></i>Search Console: ' + gscCov + '</span>');
+    var kc = allProjectCoverage();
+    var kChip;
+    if (!PROJECTS.length) kChip = '<span class="cov-chip"><i class="cd warn"></i>Keywords: not set up</span>';
+    else if (keywordsLive()) kChip = '<span class="cov-chip"><i class="cd ok"></i>Keywords: ' + (kc ? fmtRange(kc[0], kc[1]) : 'live') + '</span>';
+    else kChip = '<span class="cov-chip"><i class="cd warn"></i>Keywords: ' + fmtInt(uniqueKeywordCount()) + ' tracked · first crawl pending</span>';
+    chips.push(kChip);
+    return chips.join('');
+  }
+  function coverageCardsHTML(){
+    var kc = allProjectCoverage();
+    var gscHas = (GSC.daily && GSC.daily.length > 0);
+    var cards = [
+      { title: 'Google Analytics 4', status: GA4.firstDate ? 'Available' : 'No data', cls: GA4.firstDate ? 'ok' : 'warn',
+        l1: GA4.firstDate ? 'Reporting from ' + fmtDate(GA4.firstDate) : '—',
+        l2: GA4.firstDate ? (GA4.firstDate === GA4.lastDate ? 'First day of tracking — more data builds daily' : 'Up to ' + fmtDate(GA4.lastDate)) : '—' },
+      { title: 'Search Console', status: gscHas ? 'Available' : 'No data yet', cls: gscHas ? 'ok' : 'warn',
+        l1: gscHas ? 'Data ' + fmtRange(GSC.daily[0].date, GSC.daily[GSC.daily.length - 1].date) : 'Checked ' + fmtRange(GSC.checkedFrom, GSC.checkedTo),
+        l2: gscHas ? 'Organic search queries & pages · checked ' + fmtDate(GSC.checkedAt) : 'Property connected · 0 rows returned' },
+      (function(){
+        if (!PROJECTS.length) return { title: 'Mangools keywords', status: 'Not set up', cls: 'warn', l1: '—', l2: 'No keyword tracking in this build' };
+        var p0 = PROJECTS[0];
+        if (!keywordsLive()) return { title: 'Mangools keywords', status: 'First crawl pending', cls: 'warn',
+          l1: fmtInt(uniqueKeywordCount()) + ' keywords tracked',
+          l2: shortLocation(p0.location) + ' · ' + keywordPlatformSummary() + (p0.createdAt ? ' · added ' + fmtDate(p0.createdAt) : '') };
+        return { title: 'Mangools keywords', status: 'Available', cls: 'ok',
+          l1: kc ? fmtRange(kc[0], kc[1]) : '—',
+          l2: fmtInt(uniqueKeywordCount()) + ' keywords · ' + keywordPlatformSummary() + ' · ' + shortLocation(p0.location) };
+      })()
+    ];
+    return '<div class="cov-cards">' + cards.map(function(c){
+      return '<div class="cov-card"><div class="cov-title">' + c.title + ' <span class="cov-status ' + c.cls + '">' + c.status + '</span></div><div class="cov-l1">' + c.l1 + '</div><div class="cov-l2">' + c.l2 + '</div></div>';
+    }).join('') + '</div>';
+  }
+
+  /* ================= Overview ================= */
+  function renderOverview(){
+    var agg = ga4Agg();
+    var has = agg.hasData;
+    var kpv = servicePageViews();
+    var engagementRate = agg.sums.sessions > 0 ? agg.sums.engagedSessions / agg.sums.sessions : 0;
+    var kpis = [
+      ['Visitors / day', has ? fmtAvg(agg.avgVisitors) : '—', 'GA4 active users · daily average'],
+      ['Sessions', has ? fmtInt(agg.sums.sessions) : '—', 'GA4 sessions'],
+      ['Page views', has ? fmtInt(agg.sums.views) : '—', 'GA4 page views'],
+      ['Sector &amp; vacancies views', has ? fmtInt(kpv) : '—', 'Sector pages, vacancies &amp; about'],
+      ['Contact clicks', has ? fmtInt(contactClicks()) : '—', 'contact_click event · the conversion signal'],
+      ['Engagement rate', has ? fmtPct(engagementRate) : '—', 'Engaged sessions ÷ sessions']
+    ];
+    var html = '';
+    html += ga4Notice();
+    html += sourceErrorsHTML();
+    html += '<div class="kpi-grid">' + kpis.map(function(k){ return kpiHTML(k[0], k[1], k[2]); }).join('') + '</div>';
+    html += callout('<strong>Every enquiry on this site is a contact_click.</strong> Creed has no form endpoint and no CRM, so every route to the inbox, the phone or WhatsApp is tracked by one GA4 event fired through GTM, with the channel and the intent attached — employer staffing request, candidate CV submission, general email, phone call or WhatsApp. <strong>A contact_click is an intent to talk, not a confirmed lead</strong>: the message is sent by hand, from the visitor’s own email or phone, and nothing downstream records whether it was answered or turned into a placement. There is no system behind the site to measure that with, so this dashboard stops at the hand-off.');
+
+    var m = state.metricOverview;
+    var ser = ga4Series(m);
+    var chartHtml = ser ? chartSVG(ser.dates, ser.values, { color: METRICS[m].color, gradId: 'gOv', height: 240, label: METRICS[m].label + ' per day' }) : '<div class="mini-empty">No GA4 data in the selected dates.</div>';
+    var legend = has ? '<p style="font-size:12px;color:var(--muted);margin-top:6px">' + (agg.cov && (agg.cov.start !== agg.cov.end) ? fmtRange(agg.cov.start, agg.cov.end) : fmtDate(agg.cov ? agg.cov.start : state.start)) + ' · hover points for values</p>' : '';
+
+    var ch = channelsAgg();
+    var chTotal = ch.reduce(function(a, c){ return a + c.sessions; }, 0);
+    var chItems = ch.map(function(c){ return { label: esc(c.channel), value: c.sessions }; });
+
+    var pages = topPagesAgg().slice(0, 5);
+    var pgTotal = topPagesAgg().reduce(function(a, p){ return a + p.views; }, 0);
+    var pgItems = pages.map(function(p){ return { label: '<span class="mono">' + esc(p.pagePath === '/' ? '/ (homepage)' : p.pagePath) + '</span>', value: p.views, title: p.pagePath }; });
+
+    html += '<div class="grid-2">' +
+      '<div class="card"><div class="sec-head"><div><h2>Daily trend</h2><p>' + esc(rangeLabel()) + ' · ' + (has ? 'Google Analytics 4' : 'no GA4 data') + '</p></div>' + seg('set-metric-overview', [
+        { k: 'activeUsers', l: 'Visitors' }, { k: 'sessions', l: 'Sessions' }, { k: 'views', l: 'Page views' }
+      ], state.metricOverview) + '</div><div class="chart-box">' + chartHtml + '</div>' + legend + '</div>' +
+      '<div class="card"><div class="sec-head"><div><h2>Traffic mix</h2><p>Sessions by default channel group</p></div></div>' + barList(chItems, chTotal, 'sessions') + '</div>' +
+    '</div>';
+
+    html += '<div class="grid-2 mt16">' +
+      '<div class="card"><div class="sec-head"><div><h2>Top pages</h2><p>Page views by page</p></div></div>' + barList(pgItems, pgTotal, 'views') + '</div>' +
+      '<div class="card"><div class="sec-head"><div><h2>Data coverage</h2><p>What each source currently covers</p></div></div>' + coverageCardsHTML() + '</div>' +
+    '</div>';
+    return html;
+  }
+
+  /* ================= Traffic & pages ================= */
+  function renderTraffic(){
+    var agg = ga4Agg();
+    if (!agg.hasData) {
+      return ga4Notice() + '<div class="card"><div class="empty"><div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 15l4-5 3 3 4-6"/></svg></div><h3>No website traffic data for these dates</h3><p>GA4 tracking for creed-recruitment.co.uk began on ' + fmtDate(GA4.firstDate) + '. Pick a date range that includes ' + fmtDate(GA4.firstDate) + ' or later.</p><div class="pill-row"><span class="pill">GA4 property: creed-recruitment.co.uk</span><span class="pill">Coverage: ' + (GA4.firstDate ? fmtDate(GA4.firstDate) + ' onward' : '—') + '</span></div></div></div>';
+    }
+    var engagementRate = agg.sums.sessions > 0 ? agg.sums.engagedSessions / agg.sums.sessions : 0;
+    var kpis = [
+      ['Visitors / day', fmtAvg(agg.avgVisitors), 'GA4 active users · daily average'],
+      ['New visitors / day', fmtAvg(agg.avgNew), 'GA4 new users · daily average'],
+      ['Sessions', fmtInt(agg.sums.sessions), 'GA4 sessions'],
+      ['Page views', fmtInt(agg.sums.views), 'GA4 page views'],
+      ['Engaged sessions', fmtInt(agg.sums.engagedSessions), 'Sessions with meaningful engagement'],
+      ['Engagement rate', fmtPct(engagementRate), 'Engaged sessions ÷ sessions']
+    ];
+    var html = '';
+    html += ga4Notice();
+    html += '<div class="kpi-grid">' + kpis.map(function(k){ return kpiHTML(k[0], k[1], k[2]); }).join('') + '</div>';
+
+    var m = state.metricTraffic;
+    var ser = ga4Series(m);
+    var chartHtml = ser ? chartSVG(ser.dates, ser.values, { color: METRICS[m].color, gradId: 'gTr', height: 250, label: METRICS[m].label + ' per day' }) : '<div class="mini-empty">No data.</div>';
+    html += '<div class="card"><div class="sec-head"><div><h2>Daily trend</h2><p>' + esc(rangeLabel()) + ' · hover points for values</p></div>' + seg('set-metric-traffic', [
+      { k: 'activeUsers', l: 'Visitors' }, { k: 'sessions', l: 'Sessions' }, { k: 'views', l: 'Page views' }
+    ], state.metricTraffic) + '</div><div class="chart-box">' + chartHtml + '</div></div>';
+
+    var pages = topPagesAgg();
+    var totalViews = pages.reduce(function(a, p){ return a + p.views; }, 0);
+    var tableHtml;
+    if (!pages.length) { tableHtml = '<div class="mini-empty">No page views in the selected dates.</div>'; }
+    else {
+      tableHtml = '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Page</th><th class="num">Page views</th><th>Share of views</th></tr></thead><tbody>' +
+        pages.map(function(p){
+          var share = totalViews > 0 ? p.views / totalViews * 100 : 0;
+          return '<tr><td class="page-cell"><span class="mono">' + esc(p.pagePath === '/' ? '/ (homepage)' : p.pagePath) + '</span></td><td class="num">' + fmtInt(p.views) + '</td><td><div class="share-cell"><div class="mini-track"><div class="mini-fill" style="width:' + Math.max(share, 0) + '%"></div></div><span>' + share.toFixed(0) + '%</span></div></td></tr>';
+        }).join('') + '</tbody></table></div>';
+    }
+
+    var ch = channelsAgg();
+    var chTotal = ch.reduce(function(a, c){ return a + c.sessions; }, 0);
+    var dv = devicesAgg();
+    var dvTotal = dv.reduce(function(a, c){ return a + c.sessions; }, 0);
+
+    html += '<div class="grid-main mt16">' +
+      '<div class="card"><div class="sec-head"><div><h2>Top pages</h2><p>Page views by page path</p></div></div>' + tableHtml + '</div>' +
+      '<div class="col-stack">' +
+        '<div class="card"><div class="sec-head"><div><h2>Channels</h2><p>Sessions by default channel group</p></div></div>' + barList(ch.map(function(c){ return { label: esc(c.channel), value: c.sessions }; }), chTotal, 'sessions') + '</div>' +
+        '<div class="card"><div class="sec-head"><div><h2>Devices</h2><p>Sessions by device category</p></div></div>' + barList(dv.map(function(c){ return { label: esc(cap(c.device)), value: c.sessions }; }), dvTotal, 'sessions') + '</div>' +
+      '</div>' +
+    '</div>';
+    return html;
+  }
+
+  /* ================= Events & conversions ================= */
+  var EVENTS = {
+    page_view: ['Page view', 'A page on the site was loaded.'],
+    user_engagement: ['User engagement', 'Visitor stayed on the page long enough to count as engaged.'],
+    first_visit: ['First visit', 'First ever visit from a new visitor.'],
+    session_start: ['Session start', 'A visit (session) began.'],
+    scroll: ['Scroll', 'Visitor scrolled 90% down a page.'],
+    click: ['Outbound click', 'Visitor clicked a link to an external site.'],
+    contact_click: ['Contact click', 'The site\'s lead event: the visitor clicked an email, phone or WhatsApp link. Fired with contact_channel, contact_subject and contact_intent. The tracked conversion signal — an intent to enquire, not a confirmed lead.'],
+    file_download: ['File download', 'Visitor downloaded a file.'],
+    video_start: ['Video start', 'Visitor started a video.'],
+    video_complete: ['Video complete', 'Visitor finished a video.']
+  };
+  function eventMeta(name){
+    if (EVENTS[name]) return EVENTS[name];
+    return [String(name).replace(/_/g, ' ').replace(/\b\w/g, function(c){ return c.toUpperCase(); }), 'GA4 event'];
+  }
+  function stepHTML(n, title, value, sub, untracked){
+    return '<div class="path-step' + (untracked ? ' untracked' : '') + '"><div class="step-n">Step ' + n + '</div><div class="step-title">' + title + '</div><div class="step-val">' + value + '</div><div class="step-sub">' + sub + '</div>' + (untracked ? '<div class="untracked-badge">Not tracked yet</div>' : '') + '</div>';
+  }
+  function renderEvents(){
+    var agg = ga4Agg();
+    var has = agg.hasData;
+    var kpv = servicePageViews();
+    var html = '';
+    html += ga4Notice();
+    html += sourceErrorsHTML();
+    html += '<div class="card" style="margin-bottom:16px"><div class="sec-head"><div><h2>Conversion path</h2><p>The tracked steps a visitor takes toward sending an enquiry — and the one step that happens off-site</p></div></div>' +
+      '<div class="path-grid">' +
+        stepHTML(1, 'Sector &amp; service page views', has ? fmtInt(kpv) : '—', 'Sector pages, vacancies &amp; about') +
+        '<div class="path-arrow">→</div>' +
+        stepHTML(2, 'Contact clicks', has ? fmtInt(contactClicks()) : '—', 'contact_click event · email, phone or WhatsApp') +
+        '<div class="path-arrow">→</div>' +
+        stepHTML(3, 'Answered enquiry / placement', '—', 'Handled in the inbox or on the phone — no CRM, no on-site confirmation', true) +
+      '</div>' +
+      '<div style="margin-top:14px">' + callout('<strong>Why is the final step not shown?</strong> The contact click is the last thing that happens on this site. The message is sent from the visitor’s own email or phone, and there is no CRM and no confirmation page behind it, so GA4 never sees whether it was answered. Step 2 is the strongest tracked signal of intent, but it is <strong>not</strong> an answered enquiry, a placed candidate or a signed employer.') + '</div>' +
+    '</div>';
+
+    var evMap = {};
+    (GA4.events || []).forEach(function(r){ if (inRange(r.date)) evMap[r.eventName] = (evMap[r.eventName] || 0) + r.count; });
+    var evNames = Object.keys(evMap).sort(function(a, b){ return evMap[b] - evMap[a]; });
+    var evTotal = evNames.reduce(function(a, n){ return a + evMap[n]; }, 0);
+    var evTable;
+    if (!evNames.length) { evTable = '<div class="mini-empty">No events recorded in the selected dates.</div>'; }
+    else {
+      evTable = '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Event</th><th>What it measures</th><th class="num">Count</th><th class="num">Share</th></tr></thead><tbody>' +
+        evNames.map(function(n){
+          var meta = eventMeta(n);
+          var share = evTotal > 0 ? evMap[n] / evTotal * 100 : 0;
+          return '<tr><td class="ev-name">' + esc(meta[0]) + '<small class="mono">' + esc(n) + '</small></td><td style="font-size:12.5px;color:var(--body)">' + esc(meta[1]) + '</td><td class="num">' + fmtInt(evMap[n]) + '</td><td class="num" style="color:var(--muted)">' + share.toFixed(0) + '%</td></tr>';
+        }).join('') + '</tbody></table></div>';
+    }
+    var keyEventsTotal = agg.sums.keyEvents;
+    var cRows = contactByPage();
+    var contactPageCard = '';
+    if ((GA4.contactEvents || []).length) {
+      if (!cRows.length) {
+        contactPageCard = '<div class="card mt16"><div class="sec-head"><div><h2>Contact clicks by page</h2><p>' + esc(rangeLabel()) + '</p></div></div><div class="mini-empty">No contact clicks recorded in the selected dates.</div></div>';
+      } else {
+        var cTotal = cRows.reduce(function(a, r){ return a + r.count; }, 0);
+        var cTable = '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Page</th><th class="num">Contact clicks</th><th>Share of clicks</th></tr></thead><tbody>' +
+          cRows.map(function(r){
+            var share = cTotal > 0 ? r.count / cTotal * 100 : 0;
+            return '<tr><td class="page-cell"><span class="mono">' + esc(r.pagePath === '/' ? '/ (homepage)' : r.pagePath) + '</span></td><td class="num">' + fmtInt(r.count) + '</td><td><div class="share-cell"><div class="mini-track"><div class="mini-fill" style="width:' + Math.max(share, 0) + '%"></div></div><span>' + share.toFixed(0) + '%</span></div></td></tr>';
+          }).join('') + '</tbody></table></div>';
+        contactPageCard = '<div class="card mt16"><div class="sec-head"><div><h2>Contact clicks by page</h2><p>' + esc(rangeLabel()) + ' · email, phone and WhatsApp clicks</p></div></div>' + cTable +
+          '<div class="table-foot"><span>A click is the hand-off — the conversation happens in the inbox or on the phone.</span><span>Source: Google Analytics 4</span></div></div>';
+      }
+    }
+
+    var iRows = contactByIntent();
+    var contactIntentCard = '';
+    if ((GA4.contactIntents || []).length) {
+      if (!iRows.length) {
+        contactIntentCard = '<div class="card mt16"><div class="sec-head"><div><h2>Contact clicks by intent</h2><p>' + esc(rangeLabel()) + '</p></div></div><div class="mini-empty">No contact intents recorded in the selected dates.</div></div>';
+      } else {
+        var iTotal = iRows.reduce(function(a, r){ return a + r.count; }, 0);
+        var iTable = '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Intent</th><th>Channel</th><th class="num">Clicks</th><th>Share</th></tr></thead><tbody>' +
+          iRows.map(function(r){
+            var share = iTotal > 0 ? r.count / iTotal * 100 : 0;
+            return '<tr><td class="ev-name">' + esc(r.intent) + '</td><td style="font-size:12.5px">' + esc(r.channel || '—') + '</td><td class="num">' + fmtInt(r.count) + '</td><td><div class="share-cell"><div class="mini-track"><div class="mini-fill" style="width:' + Math.max(share, 0) + '%"></div></div><span>' + share.toFixed(0) + '%</span></div></td></tr>';
+          }).join('') + '</tbody></table></div>';
+        contactIntentCard = '<div class="card mt16"><div class="sec-head"><div><h2>Contact clicks by intent</h2><p>' + esc(rangeLabel()) + ' · what the visitor was trying to do</p></div></div>' + iTable +
+          '<div class="table-foot"><span>Intent comes from the contact_click event parameters, set by the site’s GTM tag.</span><span>Source: Google Analytics 4</span></div></div>';
+      }
+    }
+
+    html += '<div class="card">' +
+      '<div class="sec-head"><div><h2>Events recorded</h2><p>' + esc(rangeLabel()) + ' · every GA4 event collected on the site</p></div></div>' +
+      evTable +
+      '<div class="table-foot"><span>' + (has ? 'Key events (GA4): <strong style="color:var(--ink)">' + fmtInt(keyEventsTotal) + '</strong>' : '—') + '</span><span>Source: Google Analytics 4</span></div>' +
+    '</div>';
+    html += contactPageCard;
+    html += contactIntentCard;
+    return html;
+  }
+
+  /* ================= Search Console ================= */
+  function renderSearch(){
+    var daily = (GSC.daily || []).filter(function(r){ return inRange(r.date); });
+    var hasAny = (GSC.daily && GSC.daily.length > 0);
+    if (!hasAny) {
+      return '<div class="card"><div class="empty">' +
+        '<div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/><path d="M8 13l2-2 2 1.5 2.5-3"/></svg></div>' +
+        '<h3>No Search Console data yet</h3>' +
+        '<p>The Search Console property for <strong>creed-recruitment.co.uk</strong> is connected as an owner, but Google returned <strong>0 rows</strong> for ' + esc(fmtRange(GSC.checkedFrom, GSC.checkedTo)) + ' when checked on ' + esc(fmtDate(GSC.checkedAt)) + '.</p>' +
+        '<p class="muted">This typically happens when a property was verified recently: Google needs a few days before it starts reporting search performance. Once rows arrive, this page will show clicks, impressions, click-through rate, average position, top queries and top pages for whichever dates you select.</p>' +
+        '<div class="pill-row"><span class="pill">Property: creed-recruitment.co.uk</span><span class="pill">Rows returned: 0</span><span class="pill">Last checked: ' + esc(fmtDate(GSC.checkedAt)) + '</span></div>' +
+        '<div class="def-grid">' +
+          '<div class="def-box"><b>Clicks</b><span>How many times people clicked the site\'s listing in Google Search results.</span></div>' +
+          '<div class="def-box"><b>Impressions</b><span>How many times the site\'s pages appeared in Search results for a query.</span></div>' +
+          '<div class="def-box"><b>CTR</b><span>Clicks divided by impressions — how often an appearance earns a click.</span></div>' +
+          '<div class="def-box"><b>Average position</b><span>The average ranking of the site\'s pages in Search results.</span></div>' +
+        '</div>' +
+      '</div></div>';
+    }
+    if (!daily.length) {
+      return '<div class="card"><div class="empty"><div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></div><h3>No Search Console data in these dates</h3><p>The property has Search Console data for other periods — adjust the date range above.</p></div></div>';
+    }
+    var clicks = 0, impressions = 0, posWeighted = 0;
+    daily.forEach(function(r){ clicks += r.clicks; impressions += r.impressions; posWeighted += r.position * r.impressions; });
+    var ctr = impressions > 0 ? clicks / impressions : 0;
+    var avgPos = impressions > 0 ? posWeighted / impressions : 0;
+    var kpis = [
+      kpiHTML('Clicks', fmtInt(clicks), 'Google Search clicks'),
+      kpiHTML('Impressions', fmtInt(impressions), 'Times pages appeared in Search'),
+      kpiHTML('CTR', fmtPct(ctr), 'Clicks ÷ impressions'),
+      kpiHTML('Avg. position', avgPos > 0 ? avgPos.toFixed(1) : '—', 'Lower is better')
+    ].join('');
+    var metric = state.gscMetric;
+    var dates = daily.map(function(r){ return r.date; });
+    var vals = daily.map(function(r){ return r[metric] || 0; });
+    var chart = chartSVG(dates, vals, { color: metric === 'clicks' ? '#806397' : '#A98CB8', gradId: 'gSc', height: 250, label: metric === 'clicks' ? 'Search clicks' : 'Search impressions' });
+    var q = (GSC.queries || []).slice().sort(function(a, b){ return b.clicks - a.clicks; }).slice(0, 25);
+    var pg = (GSC.pages || []).slice().sort(function(a, b){ return b.clicks - a.clicks; }).slice(0, 25);
+    function tbl(rows, firstKey, firstLabel){
+      if (!rows.length) return '<div class="mini-empty">No rows available for this window.</div>';
+      return '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>' + firstLabel + '</th><th class="num">Clicks</th><th class="num">Impressions</th><th class="num">CTR</th><th class="num">Position</th></tr></thead><tbody>' +
+        rows.map(function(r){
+          return '<tr><td class="page-cell">' + (firstKey === 'query' ? esc(r.query) : '<span class="mono">' + esc(r.page) + '</span>') + '</td><td class="num">' + fmtInt(r.clicks) + '</td><td class="num">' + fmtInt(r.impressions) + '</td><td class="num">' + fmtPct(r.ctr) + '</td><td class="num">' + (r.position != null ? r.position.toFixed(1) : '—') + '</td></tr>';
+        }).join('') + '</tbody></table></div>';
+    }
+    return '<div class="kpi-grid">' + kpis + '</div>' +
+      '<div class="card"><div class="sec-head"><div><h2>Search performance</h2><p>' + esc(rangeLabel()) + ' · Google Search Console</p></div>' + seg('set-gsc-metric', [{ k: 'clicks', l: 'Clicks' }, { k: 'impressions', l: 'Impressions' }], state.gscMetric) + '</div><div class="chart-box">' + chart + '</div></div>' +
+      '<div class="grid-2 mt16"><div class="card"><div class="sec-head"><div><h2>Top queries</h2><p>Whole reporting window (' + esc(fmtRange(GSC.daily[0].date, GSC.daily[GSC.daily.length - 1].date)) + ')</p></div></div>' + tbl(q, 'query', 'Query') + '</div>' +
+      '<div class="card"><div class="sec-head"><div><h2>Top pages</h2><p>Whole reporting window (' + esc(fmtRange(GSC.daily[0].date, GSC.daily[GSC.daily.length - 1].date)) + ')</p></div></div>' + tbl(pg, 'page', 'Page') + '</div></div>';
+  }
+
+  /* ================= Keywords ================= */
+  function shortLocation(loc){
+    if (!loc) return '';
+    var partsL = loc.split(',');
+    if (partsL.length <= 1) return loc;
+    var country = partsL[partsL.length - 1].trim();
+    if (country === 'United States') return partsL[0].trim() === 'United States' ? 'United States' : partsL[0].trim() + ', US';
+    if (country === 'United Kingdom') return partsL[0].trim() + ', UK';
+    return partsL[0].trim() + ', ' + country;
+  }
+  function top3(d){ return d.b1 + d.b3; }
+  function top10(d){ return d.b1 + d.b3 + d.b10; }
+  function top20(d){ return d.b1 + d.b3 + d.b10 + d.b20; }
+  function rankHTML(v){
+    if (v == null) return '—';
+    if (v <= 100) return '<span class="rank-pill' + (v <= 3 ? ' top3' : (v <= 10 ? ' top10' : '')) + '">#' + v + '</span>';
+    return '<span class="rank-na">&gt;100</span>';
+  }
+  function changeHTML(ch){
+    if (!ch) return '<span class="chg flat" title="No change since the previous sample">—</span>';
+    if (ch < 0) return '<span class="chg up" title="Moved up ' + Math.abs(ch) + ' positions since the previous sample">▲ ' + Math.abs(ch) + '</span>';
+    return '<span class="chg down" title="Moved down ' + ch + ' positions since the previous sample">▼ ' + ch + '</span>';
+  }
+  function sparklineSVG(history, sampleDates){
+    var w = 86, h = 24, padX = 5, padY = 4;
+    var n = (history || []).length;
+    if (!n) return '';
+    var vals = history.map(function(v){ return (v >= 101 || v <= 0) ? 101 : v; });
+    function yFor(v){ return padY + ((Math.min(v, 101) - 1) / 100) * (h - 2 * padY); }
+    function xFor(i){ return n === 1 ? w / 2 : padX + i * (w - 2 * padX) / (n - 1); }
+    var pts = vals.map(function(v, i){ return { x: xFor(i), y: yFor(v), v: v }; });
+    var s = '<svg class="spark" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + ' ' + h + '" aria-hidden="true">';
+    if (n > 1) {
+      s += '<polyline points="' + pts.map(function(p){ return p.x.toFixed(1) + ',' + p.y.toFixed(1); }).join(' ') + '" fill="none" stroke="#A98CB8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>';
+    }
+    pts.forEach(function(p, i){
+      var ranked = p.v <= 100;
+      var title = (sampleDates && sampleDates[i] ? fmtDate(sampleDates[i]) : 'Sample ' + (i + 1)) + ': ' + (ranked ? '#' + p.v : '>100');
+      s += '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + (ranked ? 2.5 : 1.9) + '" fill="' + (ranked ? '#806397' : '#D8CEE0') + '"><title>' + esc(title) + '</title></circle>';
+    });
+    s += '</svg>';
+    return s;
+  }
+  function filteredKeywords(p){
+    var q = state.kwQuery.trim().toLowerCase();
+    var list = p.keywords.filter(function(k){
+      if (q && k.kw.toLowerCase().indexOf(q) === -1) return false;
+      if (state.kwRankingOnly && k.rank > 100) return false;
+      return true;
+    });
+    list.sort(function(a, b){
+      var ar = a.rank <= 100 ? 0 : 1, br = b.rank <= 100 ? 0 : 1;
+      if (ar !== br) return ar - br;
+      if (ar === 0 && a.rank !== b.rank) return a.rank - b.rank;
+      if (b.volume !== a.volume) return b.volume - a.volume;
+      return a.kw.localeCompare(b.kw);
+    });
+    return list;
+  }
+  function keywordRowsHTML(p){
+    var list = filteredKeywords(p);
+    if (!list.length) return '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:22px">No keywords match your filter.</td></tr>';
+    return list.map(function(k){
+      var pend = !!k.pending || !!(p.daily && !p.daily.length);
+      return '<tr><td class="kw-cell">' + esc(k.kw) + '</td>' +
+        '<td class="num">' + (k.volume ? fmtInt(k.volume) : '—') + '</td>' +
+        '<td class="num">' + (pend ? '<span class="rank-na" title="Awaiting the first Mangools rank crawl">Pending</span>' : rankHTML(k.rank)) + '</td>' +
+        '<td class="num">' + (pend ? '<span class="chg flat">—</span>' : changeHTML(k.change)) + '</td>' +
+        '<td class="num">' + (pend ? '<span class="rank-na">—</span>' : rankHTML(k.best)) + '</td>' +
+        '<td class="spark-cell">' + (!pend && k.history.some(function(v){ return v <= 100; }) ? sparklineSVG(k.history, p.sampleDates) : '<span class="rank-na">—</span>') + '</td></tr>';
+    }).join('');
+  }
+  function keywordCountText(p, shown){
+    return 'Showing ' + shown + ' of ' + p.keywordCount + ' tracked keywords';
+  }
+  function refreshKeywordTable(){
+    var p = PROJECTS[state.project];
+    if (!p) return;
+    var tb = document.getElementById('kwTbody');
+    if (tb) tb.innerHTML = keywordRowsHTML(p);
+    var cnt = document.getElementById('kwCount');
+    if (cnt) cnt.textContent = keywordCountText(p, filteredKeywords(p).length);
+  }
+  function renderKeywords(){
+    if (!PROJECTS.length) return '<div class="card"><div class="empty"><h3>No keyword tracking yet</h3><p>No Mangools SERPWatcher tracking is available in this build.</p></div></div>';
+    var p = PROJECTS[state.project] || PROJECTS[0];
+    var live = !!(p.daily && p.daily.length > 0);
+    var banner = '';
+    if (!live) {
+      banner = callout('<strong>Tracking is live — first rank crawl pending.</strong> ' + fmtInt(p.keywordCount) + ' keywords are now tracked in Mangools SERPWatcher for <strong>' + esc(p.domain) + '</strong> (' + esc(shortLocation(p.location)) + ', ' + esc(p.platform) + ')' + (p.createdAt ? ', added ' + esc(fmtDate(p.createdAt)) : '') + '. Search volumes are shown now; Google positions and visibility will appear automatically after Mangools completes the first crawl.', 'warn');
+    }
+    var metaLine = '<div><div class="kw-meta"><strong>Tracking:</strong> ' + esc(p.domain) + ' · ' + esc(shortLocation(p.location)) + ' · ' + esc(p.platform) + ' · ' + (live ? esc(fmtRange(p.firstDate, p.lastDate)) : 'first crawl pending' + (p.createdAt ? ' (added ' + esc(fmtDate(p.createdAt)) + ')' : '')) + '</div></div>';
+    var selector = '<div class="sel-row">' + metaLine + (PROJECTS.length > 1
+      ? '<div class="seg projects" role="group" aria-label="Mangools projects">' + PROJECTS.map(function(pr, i){ return '<button type="button" data-action="set-project" data-val="' + i + '" class="' + (i === state.project ? 'active' : '') + '">' + esc(pr.platform || pr.domain) + ' · ' + fmtInt(pr.keywordCount || 0) + '</button>'; }).join('') + '</div>'
+      : '') + '</div>';
+
+    var kStart = (live && state.start > p.firstDate) ? state.start : p.firstDate;
+    var kEnd = (live && state.end < p.lastDate) ? state.end : p.lastDate;
+    var rows = (live && kStart <= kEnd) ? p.daily.filter(function(d){ return d.date >= kStart && d.date <= kEnd; }) : [];
+    var endDay = rows.length ? rows[rows.length - 1] : null;
+
+    var note = '';
+    if (live && !rows.length) {
+      note = callout('<strong>No keyword data in these dates.</strong> Rank tracking for ' + esc(p.domain) + ' covers ' + esc(fmtRange(p.firstDate, p.lastDate)) + '. Adjust the date range above to include that period.', 'warn');
+    } else if (live && (state.start < p.firstDate || state.end > p.lastDate)) {
+      note = '<div class="inline-note"><span class="cd test"></span>Keyword metrics below cover ' + esc(fmtRange(kStart, kEnd)) + ' (tracking data ends ' + esc(fmtDate(p.lastDate)) + ').</div>';
+    }
+
+    var visits = rows.reduce(function(a, r){ return a + (r.visits || 0); }, 0);
+    var trackedVol = 0;
+    p.keywords.forEach(function(k){ trackedVol += (k.volume || 0); });
+    var kpis = [
+      kpiHTML('Keywords tracked', fmtInt(p.keywordCount), esc(shortLocation(p.location)) + ' · ' + esc(p.platform)),
+      kpiHTML('Search volume / mo', trackedVol ? fmtInt(trackedVol) : '—', 'Combined Mangools volume'),
+      kpiHTML('Top 3', endDay ? fmtInt(top3(endDay)) : '—', endDay ? 'On ' + esc(fmtDate(endDay.date)) : (live ? 'No data in range' : 'Pending first crawl')),
+      kpiHTML('Top 10', endDay ? fmtInt(top10(endDay)) : '—', endDay ? 'On ' + esc(fmtDate(endDay.date)) : (live ? 'No data in range' : 'Pending first crawl')),
+      kpiHTML('Top 20', endDay ? fmtInt(top20(endDay)) : '—', endDay ? 'On ' + esc(fmtDate(endDay.date)) : (live ? 'No data in range' : 'Pending first crawl')),
+      kpiHTML('Est. SEO visits', endDay ? fmtInt(visits) : '—', endDay ? 'Mangools estimate for selected dates' : 'Pending first crawl')
+    ].join('');
+
+    var chartHtml;
+    if (rows.length) {
+      chartHtml = chartSVG(rows.map(function(r){ return r.date; }), rows.map(function(r){ return r.visibility; }), {
+        color: '#5C4370', gradId: 'gKw', height: 236, label: 'Visibility index',
+        fmt: function(v){ return (Math.round(v * 100) / 100).toString(); }
+      });
+    } else {
+      chartHtml = '<div class="mini-empty">' + (live ? 'No visibility data in the selected dates.' : 'Visibility index will appear after the first Mangools crawl.') + '</div>';
+    }
+
+    var distItems = [];
+    if (endDay) {
+      distItems = [
+        { label: 'Positions 1–3', value: endDay.b1 + endDay.b3 },
+        { label: 'Positions 4–10', value: endDay.b10 },
+        { label: 'Positions 11–20', value: endDay.b20 },
+        { label: 'Positions 21–100', value: endDay.b100 },
+        { label: 'Outside top 100', value: endDay.rest }
+      ];
+    }
+    var distTotal = distItems.reduce(function(a, d){ return a + d.value; }, 0);
+
+    var tbody = keywordRowsHTML(p);
+    var tableSub = live
+      ? 'Latest rank as of ' + esc(fmtDate(p.lastDate)) + ' · sparkline shows sampled positions on ' + p.sampleDates.map(function(d){ return esc(fmtDate(d)); }).join(', ')
+      : 'Awaiting first Mangools crawl · search volumes are live';
+    var tableCard = '<div class="card"><div class="sec-head"><div><h2>Tracked keywords</h2><p>' + tableSub + '</p></div>' +
+      '<div class="kw-tools"><input id="kwSearch" type="search" placeholder="Search keywords…" value="' + esc(state.kwQuery) + '" aria-label="Search keywords"><label class="chk"><input id="kwRankingOnly" type="checkbox"' + (state.kwRankingOnly ? ' checked' : '') + '> Ranking only</label></div></div>' +
+      '<div class="tbl-wrap"><table class="tbl kw-tbl"><thead><tr><th>Keyword</th><th class="num">Search volume</th><th class="num">Latest rank</th><th class="num">Change</th><th class="num">Best</th><th class="num">Trend</th></tr></thead><tbody id="kwTbody">' + tbody + '</tbody></table></div>' +
+      '<div class="table-foot"><span id="kwCount">' + esc(keywordCountText(p, filteredKeywords(p).length)) + '</span><span>‘Pending’ = awaiting first crawl · ‘&gt;100’ = not in the top 100 · ▲ moved up · ▼ moved down · Source: Mangools SERPWatcher</span></div></div>';
+
+    var distHtml = endDay ? barList(distItems, distTotal, 'keywords') : '<div class="mini-empty">' + (live ? 'No data in the selected dates.' : 'Rank distribution will appear after the first Mangools crawl.') + '</div>';
+    return banner + selector + note + '<div class="kpi-grid">' + kpis + '</div>' +
+      '<div class="grid-2">' +
+        '<div class="card"><div class="sec-head"><div><h2>Visibility index</h2><p>Daily · higher is better' + (rows.length ? ' · ' + esc(fmtRange(kStart, kEnd)) : '') + '</p></div></div><div class="chart-box">' + chartHtml + '</div></div>' +
+        '<div class="card"><div class="sec-head"><div><h2>Rank distribution</h2><p>' + (endDay ? esc(fmtDate(endDay.date)) : (live ? 'No data' : 'Pending first crawl')) + ' · ' + fmtInt(p.keywordCount) + ' keywords</p></div></div>' + distHtml + '</div>' +
+      '</div>' +
+      '<div class="mt16">' + tableCard + '</div>';
+  }
+
+  /* ================= Notes & definitions ================= */
+  var METRIC_DEFS = [
+    ['Visitors / day', 'Average number of people active on the site each day (GA4 active users). Shown as a daily average rather than a total so repeat visits across days are not double-counted. “New visitors / day” is the same average for first-time users.', 'Google Analytics 4'],
+    ['Sessions', 'A visit to the site. A session ends after 30 minutes of inactivity or when the visitor leaves.', 'Google Analytics 4'],
+    ['Page views', 'Total number of pages viewed on the site.', 'Google Analytics 4'],
+    ['Engaged sessions', 'Sessions lasting 10+ seconds, with 2+ page views, or with a conversion event.', 'Google Analytics 4'],
+    ['Key events', 'Actions marked as important conversions in GA4. See the Events tab for what is recorded.', 'Google Analytics 4'],
+    ['Sector &amp; service page views', 'Page views of the pages that carry the commercial intent — /sectors/…, /vacancies/ and /about/.', 'Google Analytics 4'],
+    ['Contact clicks', 'The contact_click event fired by GTM whenever a visitor clicks an email, phone or WhatsApp link, carrying contact_channel, contact_subject and contact_intent. This is the tracked conversion signal on this site.', 'Google Analytics 4'],
+    ['Contact intent', 'What the visitor was trying to do: employer staffing request, candidate CV submission, general email, phone call or WhatsApp.', 'Google Analytics 4'],
+    ['Answered enquiry / placement', 'An enquiry actually answered and turned into work. This is the real conversion goal, but it happens in an inbox and on a phone with no CRM behind it, so it is NOT tracked; it is shown as “not tracked” throughout this dashboard.', 'Not tracked yet'],
+    ['Clicks / Impressions', 'Clicks on the site\'s Google Search listing / times its pages appeared in Search results.', 'Google Search Console'],
+    ['CTR / Avg. position', 'Clicks ÷ impressions / average ranking position in Search results (lower is better).', 'Google Search Console'],
+    ['Search volume / mo', 'Combined monthly Google search volume for the tracked keywords in the tracking location and device shown on the Keywords page.', 'Mangools SERPWatcher'],
+    ['Visibility index', 'Mangools SERPWatcher measure of how visible the tracked keywords are in Google. Higher is better.', 'Mangools SERPWatcher'],
+    ['Est. SEO visits', 'Mangools’ estimate of organic visits from the tracked keywords.', 'Mangools SERPWatcher']
+  ];
+  function renderNotes(){
+    var gscHas = (GSC.daily && GSC.daily.length > 0);
+    var kc = allProjectCoverage();
+    var kLive = keywordsLive();
+    var dataNote = D.live
+      ? '<li><strong>Data is fetched live.</strong> This page requests fresh data from each connected platform when it loads (cached for up to 10 minutes). Last fetched ' + esc(fmtDate(genDate())) + '.</li>'
+      : (D.partialLive
+        ? '<li><strong>Data is partly live.</strong> Live sources refresh when the page loads; sources that are unavailable fall back to the snapshot last built on ' + esc(fmtDate(genDate())) + '.</li>'
+        : '<li><strong>Data is a snapshot.</strong> This page was last built on ' + esc(fmtDate(genDate())) + '. Refresh the build to pull the latest numbers from each platform.</li>');
+    var rows = METRIC_DEFS.map(function(r){
+      return '<tr><td class="kcol">' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td style="color:var(--muted);white-space:nowrap">' + esc(r[2]) + '</td></tr>';
+    }).join('');
+    var srcRows = [
+      ['Google Analytics 4', 'creed-recruitment.co.uk (property 571501430)', GA4.firstDate ? 'From ' + fmtDate(GA4.firstDate) : 'No data', 'Google Analytics Data API'],
+      ['Google Search Console', 'https://creed-recruitment.co.uk/', gscHas ? fmtRange(GSC.daily[0].date, GSC.daily[GSC.daily.length - 1].date) : 'No rows yet (checked ' + fmtRange(GSC.checkedFrom, GSC.checkedTo) + ')', 'Search Console'],
+      ['Mangools SERPWatcher', 'creed-recruitment.co.uk', kLive ? (kc ? fmtRange(kc[0], kc[1]) : '—') : fmtInt(uniqueKeywordCount()) + ' keywords tracked · first crawl pending', 'Mangools SERPWatcher']
+    ].map(function(r){
+      return '<tr><td class="kcol">' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td><td style="color:var(--muted);white-space:nowrap">' + esc(r[3]) + '</td></tr>';
+    }).join('');
+    return '<div class="notes-grid">' +
+      '<div class="card notes-card"><h3>How to read this dashboard</h3>' +
+        '<p>Every number on this page is pulled directly from the connected platform shown next to it — nothing is modelled or estimated, except Mangools’ own “Est. SEO visits” figure. Use the date picker at the top and each section recalculates for the dates you select.</p>' +
+        '<p>Each section notes the dates its source actually covers, so a gap in one platform is never mistaken for zero results.</p>' +
+      '</div>' +
+      '<div class="card notes-card"><h3>The conversion we care about</h3>' +
+        '<p>The primary goal for creed-recruitment.co.uk is <strong>enquiries from employers and candidates</strong> — a staffing request from a business, or a CV submitted by someone looking for work.</p>' +
+        '<p>The site has no form endpoint and no CRM, so both routes run through one GA4 event, <span class="mono">contact_click</span>, fired by GTM when the visitor clicks an email, phone or WhatsApp link, with the channel and the intent attached. This dashboard reports that click, the pages it happens on and the traffic that leads to it. It cannot report what happens next, because the conversation happens in an inbox and on a phone, with no system recording the outcome. <strong>Use these numbers as intent, not as won work.</strong></p>' +
+      '</div>' +
+      '<div class="card notes-card"><h3>Metric definitions</h3><div class="tbl-wrap"><table class="tbl plain"><thead><tr><th>Metric</th><th>Definition</th><th>Source</th></tr></thead><tbody>' + rows + '</tbody></table></div></div>' +
+      '<div class="card notes-card"><h3>Data sources &amp; coverage</h3><div class="tbl-wrap"><table class="tbl plain"><thead><tr><th>Source</th><th>Property / account</th><th>Coverage</th><th>Feed</th></tr></thead><tbody>' + srcRows + '</tbody></table></div>' +
+        '<p style="font-size:12px;color:var(--muted);margin-top:10px">GA4 dates follow the property time zone (' + esc(GA4.timeZone || 'Europe/London') + '). Search Console dates follow Google\'s Pacific-time reporting. Keyword dates follow Mangools tracking dates.</p>' +
+      '</div>' +
+      '<div class="card notes-card"><h3>Things to know</h3><ul>' +
+        '<li><strong>GA4 coverage.</strong> ' + (GA4.firstDate ? 'GA4 data in this view runs from ' + esc(fmtDate(GA4.firstDate)) + ' to ' + esc(fmtDate(GA4.lastDate)) + (GA4.propertyCreatedUtc ? ' (property created ' + esc(fmtDate(String(GA4.propertyCreatedUtc).slice(0, 10))) + ')' : '') + '. The live feed requests the last six months.' : 'No GA4 data has been returned yet.') + '</li>' +
+        '<li><strong>Search Console coverage.</strong> ' + (gscHas ? 'Search Console returned data from ' + esc(fmtDate(GSC.daily[0].date)) + ' to ' + esc(fmtDate(GSC.daily[GSC.daily.length - 1].date)) + ' when checked on ' + esc(fmtDate(GSC.checkedAt)) + ' (query window ' + esc(fmtRange(GSC.checkedFrom, GSC.checkedTo)) + ').' : 'The property is connected, but Google returned 0 rows for ' + esc(fmtRange(GSC.checkedFrom, GSC.checkedTo)) + ' when checked on ' + esc(fmtDate(GSC.checkedAt)) + '.') + '</li>' +
+        '<li><strong>Contact clicks are not confirmed leads.</strong> A contact_click is the visitor clicking an email, phone or WhatsApp link. The message is sent from the visitor’s own device, and nothing downstream records whether it was answered, so this dashboard reports intent rather than enquiries won.</li>' +
+        '<li><strong>There is no CRM behind the site.</strong> Creed runs on an inbox and a WhatsApp number, both currently placeholders — a hello@example.com address and a reserved 07700 900xxx number. Until a CRM or a confirmed-success event exists, the last step of the conversion path cannot be measured.</li>' +
+        '<li><strong>Search Console is brand new.</strong> The property was verified on 25 Dec 2026, so Google had not reported impressions or clicks when this dashboard was built. The Search Console tab fills in as data arrives.</li>' +
+        '<li><strong>Keywords are one per page.</strong> The Keywords tab tracks the single primary search term for each of the site\'s eight indexable pages, in the United Kingdom on desktop. Volumes and difficulty are Mangools KWFinder estimates pulled on 25 Dec 2026.</li>' +
+        '<li><strong>Keyword tracking is live.</strong> The Keywords page shows ' + fmtInt(uniqueKeywordCount()) + ' unique keywords tracked in Mangools SERPWatcher for creed-recruitment.co.uk across ' + PROJECTS.length + ' project' + (PROJECTS.length === 1 ? '' : 's') + ' (' + keywordPlatformSummary() + ', ' + esc(shortLocation((PROJECTS[0] || {}).location)) + ')' + (kLive ? '.' : '. The first rank crawl is pending, so Google positions and the visibility index are not shown yet; search volumes are live.') + '</li>' +
+        dataNote +
+      '</ul></div>' +
+    '</div>';
+  }
+
+  /* ================= Controls & render orchestration ================= */
+  var RENDERERS = { overview: renderOverview, traffic: renderTraffic, events: renderEvents, search: renderSearch, keywords: renderKeywords, notes: renderNotes };
+  var PANELS = ['overview', 'traffic', 'events', 'search', 'keywords', 'notes'];
+
+  function updateControls(){
+    var si = document.getElementById('dateStart'), ei = document.getElementById('dateEnd');
+    if (si) { si.min = bounds.min; si.max = bounds.max; si.value = state.start; }
+    if (ei) { ei.min = bounds.min; ei.max = bounds.max; ei.value = state.end; }
+    var pb = document.querySelectorAll('#presetGroup button');
+    for (var i = 0; i < pb.length; i++) pb[i].classList.toggle('active', pb[i].getAttribute('data-val') === state.preset);
+    var cl = document.getElementById('coverageLine');
+    if (cl) cl.innerHTML = coverageLineHTML();
+    var up = document.getElementById('updatedPill');
+    if (up) up.textContent = D.live ? 'Live data' : (D.partialLive ? 'Live + cached' : 'Last updated ' + fmtDate(genDate()));
+    var foot = document.getElementById('footNote');
+    if (foot) foot.innerHTML = '<span>Creed Recruitment · Website &amp; search performance dashboard</span><span>' + (D.live ? 'Live data fetched ' : (D.partialLive ? 'Live + cached data ' : 'Last built ')) + esc(fmtDate(genDate())) + ' · Sources: Google Analytics 4 · Search Console · Mangools SERPWatcher</span>';
+  }
+  function render(){
+    var tabs = document.querySelectorAll('.tab');
+    for (var i = 0; i < tabs.length; i++) tabs[i].classList.toggle('active', tabs[i].getAttribute('data-val') === state.tab);
+    for (var j = 0; j < PANELS.length; j++) {
+      var name = PANELS[j];
+      var el = document.getElementById('panel-' + name);
+      if (!el) continue;
+      el.classList.toggle('active', name === state.tab);
+      try {
+        el.innerHTML = RENDERERS[name]();
+      } catch (err) {
+        el.innerHTML = '<div class="card"><div class="mini-empty">This section could not be rendered: ' + esc(err && err.message ? err.message : String(err)) + '</div></div>';
+      }
+    }
+    updateControls();
+  }
+  function applyPreset(k){
+    if (k === 'all') { state.start = bounds.min; state.end = bounds.max; }
+    else {
+      var n = parseInt(k, 10) || 7;
+      state.end = bounds.max;
+      state.start = addDays(bounds.max, -(n - 1));
+      if (state.start < bounds.min) state.start = bounds.min;
+    }
+    state.preset = k;
+    render();
+  }
+  function initPresets(){
+    var pg = document.getElementById('presetGroup');
+    if (!pg) return;
+    var presets = [{ k: '7', l: '7 days' }, { k: '14', l: '14 days' }, { k: '30', l: '30 days' }, { k: 'all', l: 'All time' }];
+    pg.innerHTML = presets.map(function(p){ return '<button type="button" data-action="set-preset" data-val="' + p.k + '">' + p.l + '</button>'; }).join('');
+    pg.title = 'Presets end on the latest data date (' + fmtDate(bounds.max) + ')';
+  }
+  function onDateChange(which){
+    var si = document.getElementById('dateStart'), ei = document.getElementById('dateEnd');
+    var s = si.value, e = ei.value;
+    if (!DATE_RE.test(s) || !DATE_RE.test(e)) return;
+    if (s < bounds.min) s = bounds.min; if (s > bounds.max) s = bounds.max;
+    if (e < bounds.min) e = bounds.min; if (e > bounds.max) e = bounds.max;
+    if (s > e) {
+      if (which === 'start') { e = s; } else { s = e; }
+    }
+    state.start = s; state.end = e; state.preset = 'custom';
+    render();
+  }
+
+  document.addEventListener('click', function(ev){
+    var btn = ev.target && ev.target.closest ? ev.target.closest('[data-action]') : null;
+    if (!btn) return;
+    var action = btn.getAttribute('data-action');
+    var val = btn.getAttribute('data-val');
+    if (action === 'set-tab') { state.tab = val; try { history.replaceState(null, '', '#' + val); } catch (e) {} render(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    else if (action === 'set-metric-overview') { state.metricOverview = val; render(); }
+    else if (action === 'set-metric-traffic') { state.metricTraffic = val; render(); }
+    else if (action === 'set-gsc-metric') { state.gscMetric = val; render(); }
+    else if (action === 'set-project') { state.project = parseInt(val, 10) || 0; render(); }
+    else if (action === 'set-preset') { applyPreset(val); }
+  });
+  document.addEventListener('input', function(ev){
+    if (ev.target && ev.target.id === 'kwSearch') { state.kwQuery = ev.target.value; refreshKeywordTable(); }
+  });
+  document.addEventListener('change', function(ev){
+    if (!ev.target) return;
+    if (ev.target.id === 'kwRankingOnly') { state.kwRankingOnly = ev.target.checked; refreshKeywordTable(); }
+  });
+  var dsEl = document.getElementById('dateStart'), deEl = document.getElementById('dateEnd');
+  if (dsEl) dsEl.addEventListener('change', function(){ onDateChange('start'); });
+  if (deEl) deEl.addEventListener('change', function(){ onDateChange('end'); });
+  var pr = document.getElementById('printBtn');
+  if (pr) pr.addEventListener('click', function(){ window.print(); });
+
+  window.addEventListener('hashchange', function(){ var h = (location.hash || '').replace('#', ''); if (RENDERERS[h] && h !== state.tab) { state.tab = h; render(); } });
+  var initialHash = (location.hash || '').replace('#', '');
+  if (RENDERERS[initialHash]) state.tab = initialHash;
+  initPresets();
+  render();
+  }
+
+  var snapshot = window.DASHBOARD_DATA || {};
+  var booted = false;
+  function boot(data){ if (booted) return; booted = true; start(data); }
+  if (window.location.protocol === 'file:') {
+    boot(snapshot);
+  } else {
+    var settled = false;
+    var timer = setTimeout(function(){ if (!settled) { settled = true; boot(snapshot); } }, 15000);
+    fetch('/api/clients/creed-recruitment', { cache: 'no-store' })
+      .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function(live){
+        if (settled) return;
+        settled = true; clearTimeout(timer);
+        var srcs = live.sources || {};
+        var allLive = live.live !== false && live.ga4 != null && live.gsc != null && live.mangools != null && srcs.ga4 === 'live' && srcs.gsc === 'live' && srcs.mangools === 'live';
+        var out = {
+          generatedAt: live.generatedAt || snapshot.generatedAt,
+          client: live.client || snapshot.client,
+          live: allLive,
+          partialLive: !allLive && (live.ga4 != null || live.gsc != null || live.mangools != null),
+          errors: live.errors || {}
+        };
+        ['ga4', 'gsc', 'mangools'].forEach(function(k){ out[k] = live[k] != null ? live[k] : snapshot[k]; });
+        boot(out);
+      })
+      .catch(function(){
+        if (settled) return;
+        settled = true; clearTimeout(timer);
+        boot(snapshot);
+      });
+  }
+})();
+</script>
+</body>
+</html>
